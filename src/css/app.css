@@ -284,3 +284,23 @@ a{color:var(--emerald);text-decoration:none}
 .shadow-box{cursor:pointer;text-align:center}
 .shadow-box .sh-demo{height:70px;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-md);margin:6px 6px 9px}
 .shadow-box .sh-name{font-family:var(--mono);font-size:var(--text-xs);color:var(--ink-dim)}
+
+/* ---- Playbooks ---- */
+.pb-grid{display:flex;flex-direction:column;gap:16px}
+.pb-card{padding:20px 20px 16px}
+.pb-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.pb-head .pb-ico{font-size:22px;line-height:1;color:var(--emerald);flex:0 0 auto;width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:var(--well);border:1px solid var(--line-soft);border-radius:var(--r-md)}
+.pb-title{font-size:var(--text-lg);font-weight:700;letter-spacing:.2px}
+.pb-tag{font-size:var(--text-xs);color:var(--ink-faint);margin-top:1px}
+.pb-blurb{font-size:var(--text-sm);color:var(--ink-dim);line-height:1.6;margin-bottom:14px}
+.pb-steps{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.pb-step{display:flex;gap:12px;align-items:flex-start}
+.pb-step-n{font-family:var(--mono);font-size:10px;color:var(--ink-faint);letter-spacing:1px;padding-top:5px;flex:0 0 auto;width:20px}
+.pb-step-body{flex:1;min-width:0}
+.pb-step-t{font-size:var(--text-sm);font-weight:600;color:var(--ink);margin-bottom:5px}
+.pb-cmd{display:flex;gap:8px;align-items:flex-start}
+.pb-cmd code{font-family:var(--mono);font-size:11px;background:var(--well);border:1px solid var(--line-soft);border-radius:8px;padding:8px 10px;color:var(--emerald);flex:1;white-space:pre-wrap;word-break:break-word;line-height:1.5}
+.pb-cmd .btn{flex:0 0 auto}
+.pb-foot{display:flex;gap:9px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line-soft);padding-top:13px}
+.pb-ref{font-size:11px;color:var(--ink-faint)}
+.pb-foot .btn.primary{margin-left:auto}

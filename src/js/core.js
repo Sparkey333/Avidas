@@ -39,6 +39,16 @@ document.addEventListener('click', (e)=>{
   }
 });
 
+/* ---- connector: open a sibling mac app and/or a local file/folder (native only) ---- */
+async function osOpen(opts){
+  if(!Avidas.isTauri){ toast('Open Avidas as the app to launch that','err'); return false; }
+  try{
+    const r = await invoke('os_open', opts||{});
+    if(r && r.ok){ toast('Opening…'); return true; }
+    toast(r?.message||'Open failed','err'); return false;
+  }catch(e){ toast(String(e.message||e),'err'); return false; }
+}
+
 /* ---- local storage helpers ---- */
 const Store = {
   get(key, fallback){
@@ -87,7 +97,7 @@ function initTheme(){ document.documentElement.setAttribute('data-theme', curren
 function go(view){
   Avidas.view = view;
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
-  const titles = { dashboard:'Dashboard', armory:'Armory', vault:'Key Vault', studio:'Studio', pipeline:'Pipeline', research:'Research', tokens:'Design', settings:'Settings' };
+  const titles = { dashboard:'Dashboard', armory:'Armory', vault:'Key Vault', studio:'Studio', pipeline:'Pipeline', playbooks:'Playbooks', research:'Research', tokens:'Design', settings:'Settings' };
   document.getElementById('view-title').textContent = titles[view] || view;
   document.getElementById('topbar-actions').innerHTML = '';
   const fn = Views[view];

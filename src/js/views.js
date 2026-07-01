@@ -231,6 +231,15 @@ Views.pipeline = function(){
     <div class="section-head"><h2>Console</h2><button class="btn sm ghost" id="pipe-clear">Clear</button></div>
     <div class="console" id="pipe-console"><span class="dim">Pick a target folder and run a stage. Output streams here.</span></div>
     ${Avidas.isTauri?'':'<div class="note" style="margin-top:14px"><b>Web preview.</b> The pipeline shells out to git / cargo / notarytool — run Avidas as the app to execute it.</div>'}
+
+    <div class="section-head" style="margin-top:22px"><h2>Hand off</h2><span class="hint">Avidas inspects & delivers · Drydock ships & sells</span></div>
+    <div class="note">
+      The <b>Notarize</b> and <b>Ship</b> stages here only <i>inspect</i> and <i>copy</i> the dmg — they never store Apple credentials or run <code class="code-inline">notarytool</code>. For the real Developer-ID notarize, landing page, storefront &amp; revenue, hand off to <b>Drydock</b>, the fleet ship-and-sell command center.
+      <div style="margin-top:12px;display:flex;gap:9px;flex-wrap:wrap">
+        <button class="btn primary" data-drydock>Open Drydock →</button>
+        <button class="btn ghost" data-goto="playbooks">Ship &amp; Notarize playbook</button>
+      </div>
+    </div>
   `;
 };
 Views.after_pipeline = function(){
@@ -251,7 +260,87 @@ Views.after_pipeline = function(){
     }catch(e){ log('✗ '+(e.message||e),'err'); }
     b.disabled=false;
   });
+  bindGoto();
+  bindDrydock();
 };
+
+/* ---------------- PLAYBOOKS ---------------- */
+// Verified, reusable process logs. Full write-ups live in docs/CASE-STUDY-*.md;
+// these render the essence in-app with copy buttons + the Drydock connector.
+const DOCS_DIR = '/Users/ansom/Avidas/docs';
+const PLAYBOOKS = [
+  {
+    id:'repo-setup', icon:'⎇', title:'Repo Setup', tag:'git init → private GitHub backup',
+    blurb:'Put a project under version control and back it up to its own <b>private</b> Sparkey333/&lt;name&gt; repo. Private push is the standing default; still ask for public / gist / 3rd-party. Scan exactly what will commit before the first push.',
+    log:'CASE-STUDY-repo-setup.md', skill:'repo-setup',
+    steps:[
+      { t:'Init on main (if not already a repo)', c:'git -C "$APP" rev-parse --git-dir 2>/dev/null || git -C "$APP" init -b main' },
+      { t:'Stage, then scan EXACTLY what will commit', c:'git -C "$APP" add -A && git -C "$APP" ls-files --cached | grep -iE \'(^|/)\\.env($|\\.local$)|\\.pem$|credential|\\.(key|gb|gba|nes|iso|state|sav)$|bios\' || echo CLEAN' },
+      { t:'Commit (with the co-author trailer)', c:'git -C "$APP" commit -q -m "$NAME v0.1.0 — initial import"' },
+      { t:'Create the PRIVATE repo + push in one shot', c:'gh repo create "$NAME" --private --source="$APP" --remote=origin --push' },
+      { t:'Verify private + in sync', c:'gh repo view "Sparkey333/$NAME" --json visibility,isPrivate,url' },
+    ],
+  },
+  {
+    id:'ship-notarize', icon:'✦', title:'Ship & Notarize', tag:'Developer-ID → double-clickable dmg',
+    blurb:'Turn a Tauri build into a real, Gatekeeper-passing, notarized dmg — the fleet’s #1 shipping gate. Credentials live only in the Keychain profile <code class="code-inline">darkhearts-notary</code>, never in code. <b>Drydock</b> runs this across the whole fleet.',
+    log:'CASE-STUDY-ship-notarize.md', skill:'ship-notarized',
+    connector:{ name:'Drydock', label:'Open Drydock — run the real notarize + launch →', fallback:'/Users/ansom/Drydock/src-tauri/target/release/bundle/macos/Drydock.app' },
+    steps:[
+      { t:'Preflight (read-only) — checks cert + profile + tools', c:'~/.claude/skills/ship-notarized/scripts/doctor.sh' },
+      { t:'Ship it — one command per app', c:'~/.claude/skills/ship-notarized/scripts/ship.sh /Users/ansom/<App>' },
+      { t:'…notarize (foreground, ~5–10 min)', c:'xcrun notarytool submit "$DMG" --keychain-profile darkhearts-notary --wait' },
+      { t:'…staple the ticket into the dmg', c:'xcrun stapler staple "$DMG"' },
+      { t:'…verify the honest gate', c:'spctl -a -t open --context context:primary-signature -v "$DMG"   # accepted' },
+    ],
+  },
+];
+
+Views.playbooks = function(){
+  const cards = PLAYBOOKS.map(p=>{
+    const steps = p.steps.map((s,i)=>`
+      <div class="pb-step">
+        <div class="pb-step-n">${String(i+1).padStart(2,'0')}</div>
+        <div class="pb-step-body">
+          <div class="pb-step-t">${s.t}</div>
+          <div class="pb-cmd"><code>${esc(s.c)}</code><button class="btn sm ghost" data-copy="${esc(s.c)}">Copy</button></div>
+        </div>
+      </div>`).join('');
+    const allCmds = p.steps.map(s=>s.c).join('\n');
+    const connector = p.connector
+      ? `<button class="btn primary" data-drydock>${esc(p.connector.label)}</button>` : '';
+    return `<div class="card pb-card">
+      <div class="pb-head"><span class="pb-ico">${p.icon}</span>
+        <div><div class="pb-title">${esc(p.title)}</div><div class="pb-tag">${esc(p.tag)}</div></div>
+      </div>
+      <div class="pb-blurb">${p.blurb}</div>
+      <div class="pb-steps">${steps}</div>
+      <div class="pb-foot">
+        <button class="btn sm" data-copy="${esc(allCmds)}">Copy all commands</button>
+        <button class="btn sm ghost" data-openlog="${esc(p.log)}">Open full log ↗</button>
+        <span class="pb-ref">skill: <span class="kbd">${esc(p.skill)}</span> · log: <span class="kbd">docs/${esc(p.log)}</span></span>
+        ${connector}
+      </div>
+    </div>`;
+  }).join('');
+  return `
+    <div class="note" style="margin-bottom:18px">
+      <b>Playbooks</b> are the verified, reusable processes we’ve run and logged — copy the commands to run them by hand, or open the full case-study log. The heavy lifting (real notarize, launch, sell) hands off to <b>Drydock</b>; Avidas keeps the developer-side console.
+    </div>
+    <div class="pb-grid">${cards}</div>
+  `;
+};
+Views.after_playbooks = function(){
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+  document.querySelectorAll('[data-openlog]').forEach(b=>b.onclick=()=>osOpen({ path:`${DOCS_DIR}/${b.dataset.openlog}` }));
+  bindDrydock();
+};
+
+// shared: the direct connector to the Drydock ship-and-sell app
+function bindDrydock(){
+  const conn = PLAYBOOKS.find(p=>p.connector)?.connector || { name:'Drydock', fallback:'/Users/ansom/Drydock/src-tauri/target/release/bundle/macos/Drydock.app' };
+  document.querySelectorAll('[data-drydock]').forEach(b=>b.onclick=()=>osOpen({ app:conn.name, path:conn.fallback }));
+}
 
 /* ---------------- RESEARCH ---------------- */
 Views.research = function(){

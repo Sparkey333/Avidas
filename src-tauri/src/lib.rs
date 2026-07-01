@@ -197,6 +197,33 @@ async fn run_stage(stage: String, dir: String) -> Value {
     }
 }
 
+/// Direct connector: open a sibling mac app by name (`open -a Drydock`) and/or a
+/// local file/folder path. Tries the app first, then the path fallback. No creds,
+/// no state — just LaunchServices. Used by the Pipeline hand-off + Playbooks.
+#[tauri::command]
+async fn os_open(app: Option<String>, path: Option<String>) -> Value {
+    if let Some(a) = app {
+        let r = tauri::async_runtime::spawn_blocking(move || {
+            Command::new("open").arg("-a").arg(&a).output()
+        })
+        .await;
+        if let Ok(Ok(o)) = r {
+            if o.status.success() {
+                return json!({ "ok": true });
+            }
+        }
+    }
+    if let Some(p) = path {
+        let r = tauri::async_runtime::spawn_blocking(move || Command::new("open").arg(&p).output()).await;
+        if let Ok(Ok(o)) = r {
+            if o.status.success() {
+                return json!({ "ok": true });
+            }
+        }
+    }
+    err("Could not open — is the app installed / the path valid?")
+}
+
 #[tauri::command]
 async fn claude_research(prompt: String) -> Value {
     let home = std::env::var("HOME").unwrap_or_default();
@@ -239,6 +266,7 @@ pub fn run() {
             test_key,
             gen_image,
             run_stage,
+            os_open,
             claude_research
         ])
         .run(tauri::generate_context!())
