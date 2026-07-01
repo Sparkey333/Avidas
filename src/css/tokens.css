@@ -1,0 +1,280 @@
+/* ============================================================
+   Avidas — DESIGN TOKENS  (single source of truth)
+   DarkHearts / Forge house style · v1
+
+   Three layers, in cascade order:
+     1. PRIMITIVES  raw, theme-independent values (the house palette + scales)
+     2. SEMANTIC    role tokens that components consume; SWITCH per [data-theme]
+     3. COMPONENT   a few per-component knobs derived from semantic
+
+   Rule of thumb when writing CSS:
+     • never hardcode a hex / rgba / shadow — reach for a semantic token
+     • never reference a primitive directly in a component — go through semantic
+     • a new theme only ever overrides SEMANTIC tokens (layer 2)
+
+   Themes:  forge (default) · obsidian · crimson · daybreak (light)
+   Loaded BEFORE app.css.  Mirror in src/data/tokens.json.  Docs: DESIGN-TOKENS.md
+   ============================================================ */
+
+/* ===========================================================================
+   LAYER 1 — PRIMITIVES   (the forge house palette + global scales)
+   These do not change between themes. Themes may add their own ramps.
+   =========================================================================== */
+:root{
+  /* --- green ramp: deepest well → lit edge --- */
+  --green-950:#020a06;   /* console / abyss        */
+  --green-900:#03110b;   /* input & code wells      */
+  --green-880:#04110a;   /* app base background     */
+  --green-850:#06160e;   /* raised base / rail top  */
+  --green-800:#0a1d14;   /* panel                   */
+  --green-750:#0c2218;   /* panel raised            */
+  --green-700:#102a1f;   /* hairline (soft)         */
+  --green-650:#15392a;   /* hairline                */
+
+  /* --- mint inks (text on dark) --- */
+  --mint-50:#e8fff4;     /* primary ink             */
+  --mint-300:#9fc7b4;    /* dimmed ink              */
+  --mint-500:#5f8773;    /* faint ink / captions    */
+
+  /* --- jewel accents --- */
+  --emerald-400:#2fe6a0; --emerald-600:#16a473;   /* primary  */
+  --ember-500:#ff7a3c;                            /* secondary*/
+  --gold-400:#ffd166;                             /* tertiary */
+  --rose-400:#ff5d6c;                             /* danger   */
+
+  /* --- deep tinted borders (warm/cool/gold/rose darks) --- */
+  --emerald-900:#12352a;
+  --ember-900:#3a241a;
+  --gold-900:#3a3318;
+  --rose-900:#3a1e22;
+
+  /* --- spacing scale (≈4px base, captured from layout) --- */
+  --space-1:2px;  --space-2:4px;  --space-3:6px;  --space-4:8px;
+  --space-5:10px; --space-6:12px; --space-7:14px; --space-8:16px;
+  --space-9:18px; --space-10:20px; --space-12:24px; --space-14:30px;
+  --space-16:38px; --space-20:60px;
+
+  /* --- type scale --- */
+  --text-2xs:10.5px;  --text-xs:11.5px;  --text-sm:12.5px;  --text-base:13.5px;
+  --text-md:14.5px;   --text-lg:16px;    --text-xl:18px;    --text-2xl:21px;
+  --text-3xl:27px;    --text-4xl:34px;
+
+  /* weights */
+  --weight-regular:500; --weight-medium:600; --weight-semibold:650;
+  --weight-bold:700;    --weight-black:800;
+
+  /* tracking (letter-spacing) */
+  --tracking-tight:.2px; --tracking-wide:1.2px; --tracking-wider:1.4px;
+
+  /* line-height */
+  --leading-tight:1.1; --leading-snug:1.5; --leading-relaxed:1.6;
+
+  /* --- radius --- */
+  --r-2xs:5px; --r-xs:6px; --r-sm:8px; --r-md:10px; --r-lg:12px;
+  --r-xl:14px; --r-pill:999px; --r-circle:50%;
+
+  /* --- motion --- */
+  --t-fast:.14s; --t-med:.2s; --t-slow:.7s;
+  --ease:cubic-bezier(.4,0,.2,1);
+
+  /* --- z-index --- */
+  --z-base:1; --z-titlebar:50; --z-toast:100;
+
+  /* --- type families --- */
+  --font-sans:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-mono:"SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+/* ===========================================================================
+   LAYER 2 — SEMANTIC (theme-agnostic derivations)
+   These read the per-theme accent triplets/surfaces and derive everything
+   that should re-compute when the theme changes (tints, glow, gradient).
+   Defined once; the var() refs are resolved at use-time against the active
+   theme's --accent-rgb etc., so overriding the theme cascades through here.
+   =========================================================================== */
+:root{
+  /* legacy aliases — keep older component CSS working unchanged */
+  --emerald:var(--accent);
+  --emerald-deep:var(--accent-deep);
+  --ember:var(--accent-2);
+  --gold:var(--accent-3);
+
+  /* accent tints (alpha, derived from the active theme's accent triplets) */
+  --tint-accent-weak:rgba(var(--accent-rgb),.03);
+  --tint-accent-soft:rgba(var(--accent-rgb),.10);
+  --tint-accent:rgba(var(--accent-rgb),.14);
+  --tint-accent-strong:rgba(var(--accent-rgb),.16);
+  --glow-accent:rgba(var(--accent-rgb),.6);
+  --tint-2-soft:rgba(var(--accent-2-rgb),.07);
+  --tint-2:rgba(var(--accent-2-rgb),.10);
+  --tint-3:rgba(var(--accent-3-rgb),.12);
+
+  /* signature gradient + elevation */
+  --grad:linear-gradient(135deg,var(--accent),var(--accent-2));
+  --shadow-sm:0 6px 18px -6px var(--glow-accent);
+  --shadow-md:0 18px 50px -20px var(--shadow-color);
+  --shadow-glow:0 0 8px var(--accent);
+  --shadow:var(--shadow-md);             /* legacy alias */
+
+  /* interaction */
+  --focus:var(--accent-deep);
+
+  /* radius aliases used by existing CSS */
+  --radius:var(--r-xl);
+  --radius-sm:var(--r-md);
+
+  /* family aliases used by existing CSS */
+  --font:var(--font-sans);
+  --mono:var(--font-mono);
+}
+
+/* ---------------------------------------------------------------------------
+   LAYER 2 — SEMANTIC (per-theme surfaces, inks, accents)
+   Each theme sets only these. forge is the exemplar that maps to primitives;
+   sibling themes inline their own palette (self-contained & easy to read).
+   --------------------------------------------------------------------------- */
+
+/* FORGE — emerald → ember on green-black (default; byte-identical to v0.1) */
+:root,
+:root[data-theme="forge"]{
+  --bg:var(--green-880);
+  --bg-2:var(--green-850);
+  --panel:var(--green-800);
+  --panel-2:var(--green-750);
+  --well:var(--green-900);
+  --console-bg:var(--green-950);
+  --line:var(--green-650);
+  --line-soft:var(--green-700);
+
+  --ink:var(--mint-50);
+  --ink-dim:var(--mint-300);
+  --ink-faint:var(--mint-500);
+
+  --accent:var(--emerald-400);   --accent-deep:var(--emerald-600); --accent-rgb:47,230,160;
+  --accent-2:var(--ember-500);   --accent-2-rgb:255,122,60;
+  --accent-3:var(--gold-400);    --accent-3-rgb:255,209,102;
+  --danger:var(--rose-400);
+
+  --on-accent:#04110a;           /* text/glyph drawn on an accent fill */
+  --shadow-color:rgba(0,0,0,.8);
+
+  --border-warm:var(--ember-900);
+  --border-cool:var(--emerald-900);
+  --border-gold:var(--gold-900);
+  --border-danger:var(--rose-900);
+
+  --halo-1:var(--tint-2);        /* top-right body glow (warm)  */
+  --halo-2:var(--tint-accent-soft); /* bottom-left body glow (cool) */
+}
+
+/* OBSIDIAN — sapphire → violet on blue-black (cool jewel sibling) */
+:root[data-theme="obsidian"]{
+  --bg:#070b14;
+  --bg-2:#0a1020;
+  --panel:#0e1530;
+  --panel-2:#121a3a;
+  --well:#060a16;
+  --console-bg:#04060f;
+  --line:#26315a;
+  --line-soft:#1a2342;
+
+  --ink:#e9edff;
+  --ink-dim:#a6b0d8;
+  --ink-faint:#5f6a95;
+
+  /* deep sapphire → amethyst jewel (deepened from candy; AA-safe with light label) */
+  --accent:#3f63d6;   --accent-deep:#2f54c9; --accent-rgb:63,99,214;
+  --accent-2:#7a4fd0; --accent-2-rgb:122,79,208;
+  --accent-3:#2bb8ad; --accent-3-rgb:43,184,173;
+  --danger:#ff5d6c;
+
+  --on-accent:#eaf0ff;
+  --shadow-color:rgba(0,0,6,.85);
+
+  --border-warm:#2a2356;
+  --border-cool:#1f2f6a;
+  --border-gold:#143a3a;
+  --border-danger:#3a1e2c;
+
+  --halo-1:var(--tint-2);
+  --halo-2:var(--tint-accent-soft);
+}
+
+/* CRIMSON — ruby → ember on warm near-black (warm jewel sibling) */
+:root[data-theme="crimson"]{
+  --bg:#120608;
+  --bg-2:#170a0c;
+  --panel:#1f0e11;
+  --panel-2:#261216;
+  --well:#100506;
+  --console-bg:#0b0304;
+  --line:#43222a;
+  --line-soft:#311a20;
+
+  --ink:#fdeef0;
+  --ink-dim:#d3a6ad;
+  --ink-faint:#8f636b;
+
+  --accent:#ff3b62;   --accent-deep:#b51e3f; --accent-rgb:255,59,98;
+  --accent-2:#ff8a3c; --accent-2-rgb:255,138,60;
+  --accent-3:#ffcf5a; --accent-3-rgb:255,207,90;
+  --danger:#ff5d6c;
+
+  --on-accent:#120608;
+  --shadow-color:rgba(8,0,2,.85);
+
+  --border-warm:#4a2a1a;
+  --border-cool:#3a2330;
+  --border-gold:#473518;
+  --border-danger:#4a1e22;
+
+  --halo-1:var(--tint-2);
+  --halo-2:var(--tint-accent-soft);
+}
+
+/* DAYBREAK — restrained light: bone surface, deep forest ink, same jewel
+   accents darkened for contrast. Serious "blueprint" light, not pastel. */
+:root[data-theme="daybreak"]{
+  --bg:#f3efe6;
+  --bg-2:#eae5d8;
+  --panel:#fbf8f1;
+  --panel-2:#f1ece0;
+  --well:#ffffff;
+  --console-bg:#12201a;          /* console stays dark on purpose */
+  --line:#cfc7b4;
+  --line-soft:#ded7c6;
+
+  --ink:#15241d;
+  --ink-dim:#4c5a50;
+  --ink-faint:#7d8a7f;
+
+  /* accents darkened so the near-white button label clears WCAG AA (4.5) */
+  --accent:#0c724f;   --accent-deep:#0a6647; --accent-rgb:12,114,79;
+  --accent-2:#b8470f; --accent-2-rgb:184,71,15;
+  --accent-3:#b9851a; --accent-3-rgb:185,133,26;
+  --danger:#c12338;
+
+  --on-accent:#fbf8f1;
+  --shadow-color:rgba(20,30,24,.18);
+
+  --border-warm:#e3c3ad;
+  --border-cool:#bfe0d0;
+  --border-gold:#e7d8a8;
+  --border-danger:#e7bcc2;
+
+  --halo-1:var(--tint-2);
+  --halo-2:var(--tint-accent-soft);
+}
+
+/* ===========================================================================
+   LAYER 3 — COMPONENT  (a few knobs derived from semantic; demonstrates the
+   third tier. Components may read these instead of raw semantic where useful.)
+   =========================================================================== */
+:root{
+  --rail-w:236px;
+  --card-radius:var(--radius);
+  --card-pad:var(--space-9);
+  --control-bg:var(--well);
+  --control-border:var(--line-soft);
+  --btn-radius:var(--r-md);
+}

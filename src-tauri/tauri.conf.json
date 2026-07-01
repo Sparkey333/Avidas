@@ -1,0 +1,57 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Avidas",
+  "version": "0.1.0",
+  "identifier": "com.darkhearts.avidas",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Avidas",
+        "label": "main",
+        "width": 1240,
+        "height": 820,
+        "minWidth": 940,
+        "minHeight": 640,
+        "resizable": true,
+        "fullscreen": false,
+        "transparent": false,
+        "decorations": true,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "backgroundColor": "#04110a"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' tauri: data: blob:; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost https://generativelanguage.googleapis.com https://api.openai.com https://api.anthropic.com https://fal.run https://api.replicate.com"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app", "dmg"],
+    "category": "DeveloperTool",
+    "copyright": "© 2026 DarkHearts",
+    "shortDescription": "Command center for Claude Code power-ups.",
+    "longDescription": "Avidas is the in-app command center for Claude Code: an Armory of the best, highest-rated skills, plugins, MCP servers and hooks; a BYOK Key Vault for Gemini and other creative providers; a Studio for image & design generation; and a Pipeline that drives any app from setup to test to notarize to ship without leaving the window.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "exceptionDomain": "",
+      "entitlements": "entitlements.plist",
+      "providerShortName": null
+    },
+    "iOS": {
+      "minimumSystemVersion": "14.0",
+      "developmentTeam": "WYUV6QMULK"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# tauri / rust build output
+src-tauri/target/
+src-tauri/gen/
+
+# secrets — BYOK keys are stored locally per-machine, never committed
+.env
+.env.*
+*.local
+src/data/keys.local.json
+
+# macOS
+.DS_Store
+
+# build artifacts
+*.dmg
+*.app
+dist/
+out/
+
+# logs
+*.log
+npm-debug.log*

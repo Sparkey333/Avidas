@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avidas</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <!-- drag region for the overlay titlebar -->
+  <div class="titlebar" data-tauri-drag-region></div>
+
+  <div class="shell">
+    <!-- LEFT RAIL -->
+    <aside class="rail">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div class="brand-text">
+          <span class="brand-name">Avidas</span>
+          <span class="brand-sub">Forge · Power-Ups</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item" data-view="dashboard"><span class="ni-ico">◉</span> Dashboard</button>
+        <button class="nav-item" data-view="armory"><span class="ni-ico">⚔</span> Armory</button>
+        <button class="nav-item" data-view="vault"><span class="ni-ico">🗝</span> Key Vault</button>
+        <button class="nav-item" data-view="studio"><span class="ni-ico">✦</span> Studio</button>
+        <button class="nav-item" data-view="pipeline"><span class="ni-ico">▲</span> Pipeline</button>
+        <button class="nav-item" data-view="research"><span class="ni-ico">⌕</span> Research</button>
+        <button class="nav-item" data-view="tokens"><span class="ni-ico">◈</span> Design</button>
+        <button class="nav-item" data-view="settings"><span class="ni-ico">⚙</span> Settings</button>
+      </nav>
+
+      <div class="rail-foot">
+        <div class="status-pill" id="env-pill"><span class="dot"></span> <span id="env-label">Web preview</span></div>
+        <div class="rail-version">v0.1.0 · DarkHearts</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title" id="view-title">Dashboard</div>
+        <div class="topbar-actions" id="topbar-actions"></div>
+      </header>
+      <section class="view" id="view"></section>
+    </main>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
