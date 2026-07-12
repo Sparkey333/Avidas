@@ -199,7 +199,7 @@ Views.after_skillmaster = function(){
       return String(a.name||'').localeCompare(String(b.name||''));
     });
     document.getElementById('sm-count').textContent = `${items.length} key${items.length===1?'':'s'}`;
-    document.getElementById('sm-list').innerHTML = items.map(smKeyCard).join('') || `<div class="empty"><div class="big">鍵</div>No keys match. Refresh with <span class="kbd">python3 scripts/refresh-keychain.py</span>.</div>`;
+    document.getElementById('sm-list').innerHTML = items.map(smKeyCard).join('') || `<div class="empty"><div class="big">❖</div>No keys match. Refresh with <span class="kbd">python3 scripts/refresh-keychain.py</span>.</div>`;
     document.querySelectorAll('[data-sm-check]').forEach(btn=>{
       btn.onclick = ()=>{
         const id = btn.dataset.smCheck;
@@ -635,7 +635,7 @@ Views.settings = function(){
     <div class="grid cols-2">
       <div class="card">
         <h3>About Avidas</h3>
-        <div class="muted">The in-app command center for Claude Code power-ups, creative keys, and the ship pipeline. DarkHearts · Forge pillar · <span class="kbd">com.darkhearts.avidas</span> · v0.1.0.</div>
+        <div class="muted">The in-app command center for Claude Code power-ups, creative keys, Skillmaster keychain, and the ship pipeline. DarkHearts · Forge pillar · <span class="kbd">com.darkhearts.avidas</span> · v0.1.0.</div>
       </div>
       <div class="card">
         <h3>Anonymous usage</h3>
