@@ -16,7 +16,7 @@
     btn.onclick = ()=>go(btn.dataset.view);
   });
 
-  // load catalog (research output) then render home
-  await loadCatalog();
+  // load catalog + skillmaster keychain, then render home
+  await Promise.all([loadCatalog(), loadKeychain()]);
   go('dashboard');
 })();

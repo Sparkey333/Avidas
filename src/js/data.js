@@ -27,6 +27,7 @@ const AvidasData = {
     { id:'a_gemini',   title:'Add your Gemini key',          desc:'Drop your Imagen 4 / Nano Banana key into the Vault so Studio can generate art & icons.', tags:['vault','setup'], view:'vault' },
     { id:'a_icon',     title:'Generate the Avidas app icon', desc:'Use Studio to mint a 1024×1024 icon, then wire it with `npm run icon`.', tags:['studio','design'], view:'studio' },
     { id:'a_armory',   title:'Install your starter pack',    desc:'Browse the Armory and one-click copy install commands for the must-have skills, plugins & MCP servers.', tags:['armory'], view:'armory' },
+    { id:'a_skillmaster', title:'Open the Skillmaster keychain', desc:'Ranked skills keychain — DarkHearts minted keys, catalog links, Cursor plugin skills, power tiers.', tags:['skillmaster','★ keys'], view:'skillmaster' },
     { id:'a_ship',     title:'Walk an app through the Pipeline', desc:'Setup → test → notarize → ship. Drive any DarkHearts app to a signed dmg without leaving Avidas.', tags:['pipeline','ship'], view:'pipeline' },
     { id:'a_backup',   title:'Back up Avidas to a private repo', desc:'git init + private GitHub repo so this command center is safe (repo-setup standard).', tags:['safety'], view:'pipeline' },
   ],
@@ -44,6 +45,14 @@ const AvidasData = {
 };
 
 let CATALOG = AvidasData.catalogSeed;
+let KEYCHAIN = {
+  generated: null,
+  master: 'skillmaster',
+  keys: [],
+  stats: { total: 0, byRing: {}, byTier: {} },
+  rings: {},
+  note: 'Keychain not loaded yet.',
+};
 
 async function loadCatalog(){
   try{
@@ -54,6 +63,17 @@ async function loadCatalog(){
     }
   }catch(e){ /* use seed */ }
   return CATALOG;
+}
+
+async function loadKeychain(){
+  try{
+    const res = await fetch('data/keychain.json', { cache:'no-store' });
+    if (res.ok){
+      const json = await res.json();
+      if (json && Array.isArray(json.keys)) { KEYCHAIN = json; return KEYCHAIN; }
+    }
+  }catch(e){ /* keep empty */ }
+  return KEYCHAIN;
 }
 
 /* ---- key store (local only — never bundled, gitignored) ---- */

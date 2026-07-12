@@ -25,8 +25,8 @@ Views.dashboard = function(){
   return `
     <div class="stats">
       <div class="stat"><div class="k">Power-ups</div><div class="v">${CATALOG.items.length}</div><div class="sub">in the Armory</div></div>
+      <div class="stat"><div class="k">Skill keys</div><div class="v">${(KEYCHAIN.stats&&KEYCHAIN.stats.total)||KEYCHAIN.keys.length||0}</div><div class="sub">on the keychain</div></div>
       <div class="stat"><div class="k">Keys set</div><div class="v">${Keys.count()}</div><div class="sub">of ${AvidasData.providers.length} providers</div></div>
-      <div class="stat"><div class="k">Pipeline</div><div class="v">4</div><div class="sub">setup · test · notarize · ship</div></div>
       <div class="stat"><div class="k">Next steps</div><div class="v">${AvidasData.actions.length-done}</div><div class="sub">${done} done</div></div>
     </div>
 
@@ -108,6 +108,121 @@ function bindArmoryCards(){
   document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openExternal(b.dataset.open));
 }
+
+/* ---------------- SKILLMASTER ---------------- */
+const SM_TIER_ORDER = ['Mythic','Masterwork','Forge','Flame','Ember','Spark'];
+function smPowerBar(power){
+  const p = Math.max(0, Math.min(100, Number(power)||0));
+  return `<div class="sm-bar" title="Power ${p}"><i style="width:${p}%"></i></div>`;
+}
+function smKeyCard(k){
+  const seen = Store.get('skillmasterSeen', {});
+  const on = !!seen[k.id];
+  const evidence = (k.evidence||[]).slice(0,2).map(e=>`<li>${esc(e)}</li>`).join('');
+  const path = k.path || k.macPath || '';
+  const meta = [
+    k.ring, k.family, k.status, k.calls!=null?`${k.calls} calls`:null, k.xp!=null?`${k.xp} XP`:null
+  ].filter(Boolean).map(x=>`<span class="tag">${esc(String(x))}</span>`).join('');
+  return `<div class="sm-key ${on?'seen':''}" data-sm-id="${esc(k.id)}">
+    <div class="sm-key-top">
+      <button class="action-check ${on?'on':''}" data-sm-check="${esc(k.id)}" title="Mark inspected">${on?'✓':''}</button>
+      <div class="sm-key-main">
+        <div class="sm-key-tier tier-${esc((k.tier||'Spark').toLowerCase())}">${esc(k.tier||'Spark')} · ${esc(String(k.power??0))}</div>
+        <div class="sm-key-name">${esc(k.name||k.slug)}</div>
+        <div class="sm-key-focus">${esc(k.focus||'')}</div>
+        ${smPowerBar(k.power)}
+        <div class="sm-key-meta">${meta}</div>
+        ${evidence?`<ul class="sm-evidence">${evidence}</ul>`:''}
+        <div class="sm-key-origin">${esc(k.origin||'')}</div>
+      </div>
+    </div>
+    <div class="sm-key-foot">
+      ${path?`<code class="code-inline" title="${esc(path)}">${esc(path)}</code><button class="btn sm" data-copy="${esc(path)}">Copy path</button>`:''}
+      ${k.source_url?`<button class="btn sm ghost" data-open="${esc(k.source_url)}">Source</button>`:''}
+      ${k.playbook?`<span class="sm-ref">log: ${esc(k.playbook)}</span>`:''}
+      ${k.pairsWith?`<span class="sm-ref">pairs: ${esc(k.pairsWith)}</span>`:''}
+    </div>
+  </div>`;
+}
+Views.skillmaster = function(){
+  const stats = KEYCHAIN.stats || {};
+  const total = stats.total || KEYCHAIN.keys.length || 0;
+  const byRing = stats.byRing || {};
+  const byTier = stats.byTier || {};
+  const rings = ['All', ...Object.keys(KEYCHAIN.rings||{ darkhearts:1, playbook:1, catalog:1, 'cursor-plugins':1 })];
+  const tiers = ['All', ...SM_TIER_ORDER];
+  const ringChips = rings.map((r,i)=>`<button class="chip ${i===0?'active':''}" data-sm-ring="${esc(r)}">${esc(r)}${r!=='All'&&byRing[r]!=null?` · ${byRing[r]}`:''}</button>`).join('');
+  const tierChips = tiers.map((t,i)=>`<button class="chip ${i===0?'active':''}" data-sm-tier="${esc(t)}">${esc(t)}${t!=='All'&&byTier[t]!=null?` · ${byTier[t]}`:''}</button>`).join('');
+  const ringStats = Object.entries(byRing).map(([k,v])=>`<div class="stat"><div class="k">${esc(k)}</div><div class="v">${v}</div><div class="sub">keys</div></div>`).join('');
+  const fresh = KEYCHAIN.generated ? `Keychain · ${esc(KEYCHAIN.generated)}` : 'Keychain seed';
+  return `
+    <div class="sm-hero">
+      <div>
+        <div class="sm-kicker">Keymaster · skills first</div>
+        <h2>Skillmaster</h2>
+        <p>Every skill on the chain — DarkHearts minted keys, Armory catalog links, Cursor plugin skills — ranked by power. Mint when an agent does a job more than once. Charter: <span class="kbd">docs/SKILLMASTER.md</span></p>
+      </div>
+      <div class="sm-hero-stats">
+        <div class="stat"><div class="k">On chain</div><div class="v">${total}</div><div class="sub">${esc(KEYCHAIN.master||'skillmaster')}</div></div>
+        <div class="stat"><div class="k">DarkHearts</div><div class="v">${byRing.darkhearts||0}</div><div class="sub">owned / minted</div></div>
+        <div class="stat"><div class="k">Cursor</div><div class="v">${byRing['cursor-plugins']||0}</div><div class="sub">plugin skills</div></div>
+      </div>
+    </div>
+    <div class="section-head"><h2>Rings</h2><span class="hint">${fresh}</span></div>
+    <div class="stats" style="grid-template-columns:repeat(${Math.max(2,Object.keys(byRing).length||2)},1fr)">${ringStats||'<div class="muted">No rings loaded.</div>'}</div>
+    <div class="toolbar" style="margin-top:8px">
+      <input class="search" id="sm-search" placeholder="Search keys by name, focus, origin, path…" />
+      <button class="btn sm ghost" id="sm-sort-power">Sort by power</button>
+      <button class="btn sm ghost" data-goto="research">Armory research →</button>
+      <button class="btn sm ghost" data-goto="playbooks">Playbooks →</button>
+    </div>
+    <div class="chips" id="sm-rings" style="margin:12px 0 8px">${ringChips}</div>
+    <div class="chips" id="sm-tiers" style="margin-bottom:16px">${tierChips}</div>
+    <div class="section-head"><h2 id="sm-count"></h2><span class="hint">inspect checks persist locally</span></div>
+    <div class="sm-list" id="sm-list"></div>
+  `;
+};
+Views.after_skillmaster = function(){
+  let sortPower = true;
+  const render = ()=>{
+    const q = (document.getElementById('sm-search').value||'').toLowerCase();
+    const ring = document.querySelector('#sm-rings .chip.active')?.dataset.smRing || 'All';
+    const tier = document.querySelector('#sm-tiers .chip.active')?.dataset.smTier || 'All';
+    let items = (KEYCHAIN.keys||[]).filter(k=>{
+      const inRing = ring==='All' || k.ring===ring;
+      const inTier = tier==='All' || k.tier===tier;
+      const hay = `${k.name} ${k.slug} ${k.focus} ${k.origin} ${k.path} ${k.family} ${k.id}`.toLowerCase();
+      return inRing && inTier && (!q || hay.includes(q));
+    });
+    items = items.slice().sort((a,b)=>{
+      if(sortPower) return (b.power||0)-(a.power||0) || String(a.name).localeCompare(String(b.name));
+      return String(a.name||'').localeCompare(String(b.name||''));
+    });
+    document.getElementById('sm-count').textContent = `${items.length} key${items.length===1?'':'s'}`;
+    document.getElementById('sm-list').innerHTML = items.map(smKeyCard).join('') || `<div class="empty"><div class="big">鍵</div>No keys match. Refresh with <span class="kbd">python3 scripts/refresh-keychain.py</span>.</div>`;
+    document.querySelectorAll('[data-sm-check]').forEach(btn=>{
+      btn.onclick = ()=>{
+        const id = btn.dataset.smCheck;
+        const seen = Store.get('skillmasterSeen', {});
+        seen[id] = !seen[id];
+        Store.set('skillmasterSeen', seen);
+        render();
+      };
+    });
+    document.querySelectorAll('#sm-list [data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+    document.querySelectorAll('#sm-list [data-open]').forEach(b=>b.onclick=()=>openExternal(b.dataset.open));
+  };
+  document.getElementById('sm-search').oninput = render;
+  document.getElementById('sm-sort-power').onclick = ()=>{ sortPower=!sortPower; document.getElementById('sm-sort-power').textContent = sortPower?'Sort by power':'Sort A–Z'; render(); };
+  document.querySelectorAll('#sm-rings .chip').forEach(c=>{
+    c.onclick = ()=>{ document.querySelectorAll('#sm-rings .chip').forEach(x=>x.classList.remove('active')); c.classList.add('active'); render(); };
+  });
+  document.querySelectorAll('#sm-tiers .chip').forEach(c=>{
+    c.onclick = ()=>{ document.querySelectorAll('#sm-tiers .chip').forEach(x=>x.classList.remove('active')); c.classList.add('active'); render(); };
+  });
+  bindGoto();
+  render();
+};
 
 /* ---------------- KEY VAULT ---------------- */
 Views.vault = function(){

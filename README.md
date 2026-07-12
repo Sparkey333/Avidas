@@ -14,6 +14,9 @@ Part of the **DarkHearts** fleet · `com.darkhearts.avidas` · **local & private
 
 - **Power-ups catalog** — a curated, browsable catalog of Claude Code plugins, skills, MCP
   servers, and marketplaces (`src/data/catalog.json`), so the good stuff is one click away.
+- **Skillmaster** — the skills **keychain**: DarkHearts minted skills, catalog links, and
+  Cursor plugin skills, ranked with a gamified power system (`src/data/keychain.json`,
+  `skills/`, `docs/SKILLMASTER.md`). Mint when an agent does a job more than once.
 - **Creative keys (BYOK)** — manage your own API keys locally. Keys are stored **per-machine
   and never committed** (`src/data/keys.local.json` is gitignored). Nothing works from a
   bundled key.
@@ -29,10 +32,19 @@ Part of the **DarkHearts** fleet · `com.darkhearts.avidas` · **local & private
 ## Layout
 
 ```
-src/          static webview frontend (UI, css tokens, data catalog)
+src/          static webview frontend (UI, css tokens, data catalog + keychain)
 src-tauri/    Tauri 2 Rust backend + config
-scripts/      build / ship helpers
+skills/       DarkHearts minted Agent Skills (Skillmaster ring)
+scripts/      build / ship / keychain refresh helpers
+docs/         playbook case studies + Skillmaster charter
 DESIGN-TOKENS.md   the token architecture
+```
+
+Refresh the Skillmaster linked rings (catalog + Cursor plugin cache) without wiping
+DarkHearts keys:
+
+```bash
+python3 scripts/refresh-keychain.py
 ```
 
 ## Develop
