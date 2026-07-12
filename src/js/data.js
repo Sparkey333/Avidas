@@ -1,9 +1,7 @@
 /* ============================================================
-   Avidas seed data
-   - providers: BYOK creative + research keys (Brandon's picks + my recs)
-   - actions:   Dashboard action board
-   - catalog:   loaded from data/catalog.json (filled by the research engine);
-                this seed shows until the real catalog lands.
+   Avidas seed data — v0.2 mission-aligned
+   Pillars: Armory · Key Vault · Research
+   Amplifiers: Studio · Handoff · Playbooks · Design
    ============================================================ */
 const AvidasData = {
   providers: [
@@ -22,19 +20,19 @@ const AvidasData = {
     { id:'anthropic',  name:'Anthropic',          glyph:'✳',  color:'#d9a679', use:'Claude — the brain behind Avidas advisor features',   keyEnv:'ANTHROPIC_API_KEY',  getKey:'https://console.anthropic.com/settings/keys', test:false, tag:'llm' },
   ],
 
+  // Dashboard action board — pillars first, amplifiers second
   actions: [
-    { id:'a_research', title:'Run the deep-research engine', desc:'Scan for the newest, highest-rated Claude Code power-ups and creative tools to test.', tags:['research','★ start here'], view:'research' },
-    { id:'a_gemini',   title:'Add your Gemini key',          desc:'Drop your Imagen 4 / Nano Banana key into the Vault so Studio can generate art & icons.', tags:['vault','setup'], view:'vault' },
-    { id:'a_icon',     title:'Generate the Avidas app icon', desc:'Use Studio to mint a 1024×1024 icon, then wire it with `npm run icon`.', tags:['studio','design'], view:'studio' },
-    { id:'a_armory',   title:'Install your starter pack',    desc:'Browse the Armory and one-click copy install commands for the must-have skills, plugins & MCP servers.', tags:['armory'], view:'armory' },
-    { id:'a_ship',     title:'Walk an app through the Pipeline', desc:'Setup → test → notarize → ship. Drive any DarkHearts app to a signed dmg without leaving Avidas.', tags:['pipeline','ship'], view:'pipeline' },
-    { id:'a_backup',   title:'Back up Avidas to a private repo', desc:'git init + private GitHub repo so this command center is safe (repo-setup standard).', tags:['safety'], view:'pipeline' },
+    { id:'a_armory',   title:'Install a starter pack from the Armory', desc:'Browse the verified catalog and mark (or run) installs for the must-have skills, plugins & MCP servers.', tags:['armory','★ start here'], view:'armory' },
+    { id:'a_research', title:'Refresh the Research catalog',           desc:'Re-scan for the newest, highest-rated Claude Code power-ups and write a verified catalog.json.', tags:['research'], view:'research' },
+    { id:'a_gemini',   title:'Add your Gemini key',                    desc:'Drop an Imagen / Nano Banana key into the Vault so Studio can generate art & icons.', tags:['vault'], view:'vault' },
+    { id:'a_icon',     title:'Generate the Avidas app icon',           desc:'Use Studio to mint a 1024×1024 icon, then wire it with `npm run icon`.', tags:['studio'], view:'studio' },
+    { id:'a_handoff',  title:'Inspect an app, then open Drydock',      desc:'Handoff inspects setup/test/build. Drydock runs Developer-ID notarize and sell.', tags:['handoff','drydock'], view:'pipeline' },
   ],
 
   // Replaced at runtime by data/catalog.json when the research engine finishes.
   catalogSeed: {
     generated: null,
-    note: 'Seed catalog — run the Research engine to replace this with verified, current picks.',
+    note: 'Seed catalog — run Research to replace this with verified, current picks.',
     items: [
       { name:'anthropics/skills', kind:'skill', category:'Skills', what:'Anthropic\'s official Agent Skills collection (pptx, xlsx, pdf, docx, mcp-builder, skill-creator…).', why_great:'First-party, battle-tested, the canonical reference for writing your own.', install_or_access:'/plugin marketplace add anthropics/skills', source_url:'https://github.com/anthropics/skills', badge:'Official', confidence:'high' },
       { name:'Playwright MCP', kind:'mcp', category:'Dev & Test', what:'Drives a real browser so Claude can click, fill, and screenshot to verify the app.', why_great:'The gold standard for closing the "did it actually work" loop on UI changes.', install_or_access:'claude mcp add playwright npx @playwright/mcp@latest', source_url:'https://github.com/microsoft/playwright-mcp', badge:'Popular', confidence:'high' },
@@ -44,6 +42,13 @@ const AvidasData = {
 };
 
 let CATALOG = AvidasData.catalogSeed;
+
+/** Resolved at boot when running native (docs dir, project root). */
+const Paths = {
+  docs: null,
+  project: null,
+  home: null,
+};
 
 async function loadCatalog(){
   try{
@@ -56,10 +61,44 @@ async function loadCatalog(){
   return CATALOG;
 }
 
+async function resolvePaths(){
+  if (!Avidas.isTauri) return Paths;
+  try{
+    const r = await invoke('resolve_paths');
+    if (r && r.ok){
+      Paths.docs = r.docs || null;
+      Paths.project = r.project || null;
+      Paths.home = r.home || null;
+      if (r.project && !Store.get('researchRoot', '')) Store.set('researchRoot', r.project);
+    }
+  }catch(e){ /* keep nulls */ }
+  return Paths;
+}
+
+/* ---- installed power-ups (local tracking) ---- */
+const Installed = {
+  all(){ return Store.get('installed', {}); },
+  has(name){ return !!Store.get('installed', {})[name]; },
+  set(name, on){
+    const m = Store.get('installed', {});
+    if (on) m[name] = { at: Date.now() }; else delete m[name];
+    Store.set('installed', m);
+  },
+  count(){ return Object.keys(Store.get('installed', {})).length; },
+};
+
 /* ---- key store (local only — never bundled, gitignored) ---- */
 const Keys = {
   all(){ return Store.get('keys', {}); },
   get(id){ return (Store.get('keys', {})[id]) || ''; },
-  set(id, val){ const k = Store.get('keys', {}); if(val){ k[id]=val; } else { delete k[id]; } Store.set('keys', k); },
+  set(id, val){
+    const k = Store.get('keys', {});
+    if (val){ k[id]=val; } else { delete k[id]; }
+    Store.set('keys', k);
+    // Best-effort mirror to keys.local.json via native layer (gitignored).
+    if (Avidas.isTauri){
+      invoke('vault_sync', { keys: k }).catch(()=>{});
+    }
+  },
   count(){ return Object.values(Store.get('keys', {})).filter(Boolean).length; },
 };

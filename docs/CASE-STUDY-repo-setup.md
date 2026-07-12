@@ -3,7 +3,7 @@
 > **What this is.** A worked, reproducible log of how we put a DarkHearts project
 > under version control and backed it up to a **private** GitHub repo — using the real
 > **Avidas** run (2026‑06‑30) as the example. Follow this by hand any time, or drive the
-> safe local half from Avidas → **Pipeline → Setup** and **Playbooks → Repo Setup**.
+> safe local half from Avidas → **Handoff → Setup** and **Playbooks → Repo Setup**.
 >
 > Pairs with the `repo-setup` skill (`~/.claude/skills/repo-setup/`). The skill is the
 > automation; this doc is the human-readable log + the "do it myself" manual.
@@ -126,7 +126,7 @@ git -C "$APP" status -sb | head -1
 ## References
 - Skill: `~/.claude/skills/repo-setup/SKILL.md`
 - Standing rule: memory `feedback_github_push_default` (private push = default, no ask).
-- In Avidas: **Pipeline → Setup** (safe local half) · **Playbooks → Repo Setup** (this log).
+- In Avidas: **Handoff → Setup** (safe local half) · **Playbooks → Repo Setup** (this log).
 - GitHub account: **Sparkey333** (`repo` + `workflow` scopes).
 
 *DarkHearts · local & private. 🤖 Built with Claude Code.*

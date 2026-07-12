@@ -1,8 +1,8 @@
 {
   "name": "avidas",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Avidas — the in-app command center for Claude Code power-ups, creative keys, and the ship pipeline.",
+  "description": "Avidas — Forge pillar: Claude Code power-up command center (Armory, BYOK Vault, Research). Hands notarize/sell to Drydock.",
   "author": "DarkHearts",
   "license": "UNLICENSED",
   "scripts": {

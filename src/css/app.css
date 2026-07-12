@@ -49,11 +49,16 @@ a{color:var(--emerald);text-decoration:none}
 .brand-name{font-weight:700;font-size:17px;letter-spacing:.2px}
 .brand-sub{font-size:var(--text-2xs);color:var(--ink-faint);text-transform:uppercase;letter-spacing:1.4px;margin-top:2px}
 
-.nav{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.nav{display:flex;flex-direction:column;gap:2px;margin-top:4px;overflow-y:auto;flex:1;padding-right:2px}
+.nav-group{
+  font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--ink-faint);
+  padding:14px 12px 5px;font-weight:600;
+}
+.nav-group:first-child{padding-top:6px}
 .nav-item{
   display:flex;align-items:center;gap:11px;
   background:transparent;border:0;color:var(--ink-dim);
-  padding:10px 12px;border-radius:10px;font-size:var(--text-base);font-weight:500;
+  padding:9px 12px;border-radius:10px;font-size:var(--text-base);font-weight:500;
   text-align:left;transition:var(--t-fast);
 }
 .nav-item .ni-ico{width:18px;text-align:center;font-size:14px;opacity:.85}
@@ -63,6 +68,40 @@ a{color:var(--emerald);text-decoration:none}
   color:var(--ink);
   box-shadow:inset 2px 0 0 var(--emerald);
 }
+
+/* mission home */
+.mission-hero{
+  margin-bottom:22px;padding:22px 24px 20px;
+  border-radius:var(--radius);
+  background:
+    linear-gradient(135deg, var(--tint-accent-strong), transparent 55%),
+    linear-gradient(180deg, var(--panel), var(--panel-2));
+  border:1px solid var(--line-soft);
+  animation:mh-in .55s ease both;
+}
+@keyframes mh-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mh-kicker{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-faint);font-weight:600}
+.mh-title{font-size:var(--text-3xl);font-weight:750;letter-spacing:.2px;margin-top:8px;line-height:1.15}
+.mh-lede{margin-top:10px;max-width:62ch;color:var(--ink-dim);font-size:var(--text-md);line-height:1.55}
+.mh-ctas{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+
+.pillar-card{
+  text-align:left;cursor:pointer;
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  border:1px solid var(--line-soft);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);transition:var(--t-fast);
+  color:inherit;font:inherit;
+}
+.pillar-card:hover{border-color:var(--emerald-deep);transform:translateY(-1px)}
+.pc-ico{font-size:18px;opacity:.9}
+.pc-name{font-weight:700;font-size:var(--text-md);margin-top:8px}
+.pc-desc{margin-top:6px;font-size:var(--text-sm);color:var(--ink-dim);line-height:1.5}
+
+.pwr-badges{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.pwr-badge.on{background:var(--tint-accent);color:var(--accent);border-color:var(--border-cool)}
+.pwr-card.is-installed{box-shadow:inset 0 0 0 1px var(--tint-accent)}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.toolbar .search{flex:1}
 
 .rail-foot{margin-top:auto;padding:8px}
 .status-pill{

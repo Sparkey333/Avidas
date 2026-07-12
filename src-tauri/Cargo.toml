@@ -1,7 +1,7 @@
 [package]
 name = "avidas"
-version = "0.1.0"
-description = "Avidas — command center for Claude Code power-ups"
+version = "0.2.0"
+description = "Avidas — Forge pillar: Claude Code power-up command center"
 authors = ["DarkHearts"]
 license = ""
 repository = ""
