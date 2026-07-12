@@ -1,50 +1,54 @@
 # Avidas
 
-**The in-app command center for Claude Code power-ups, creative keys, and the ship pipeline.**
+**Forge pillar · Claude Code power-up command center.**
 
-Avidas is a local, private macOS (Apple Silicon) cockpit that brings the tools you actually
-use — Claude Code plugins & skills, creative API keys, and the build → sign → ship pipeline —
-into one native window, so you're not juggling a terminal and ten browser tabs.
+Avidas is a local, private macOS (Apple Silicon) cockpit for three jobs: **find and install the best Claude Code power-ups**, **hold your own creative/research keys**, and **keep the catalog fresh** — then hand notarize-and-sell work to Drydock.
 
 Part of the **DarkHearts** fleet · `com.darkhearts.avidas` · **local & private.**
 
+See [`MISSION.md`](MISSION.md) for the sharpened scope.
+
 ---
 
-## What it does
+## Pillars
 
-- **Power-ups catalog** — a curated, browsable catalog of Claude Code plugins, skills, MCP
-  servers, and marketplaces (`src/data/catalog.json`), so the good stuff is one click away.
-- **Creative keys (BYOK)** — manage your own API keys locally. Keys are stored **per-machine
-  and never committed** (`src/data/keys.local.json` is gitignored). Nothing works from a
-  bundled key.
-- **Ship pipeline** — the build → Developer-ID sign → notarize → dmg lane, surfaced in-app.
+1. **Armory** — curated catalog of Claude Code plugins, skills, MCP servers, hooks (`src/data/catalog.json`). Search, filter, copy or run install commands, mark what’s installed.
+2. **Key Vault (BYOK)** — manage API keys on this Mac only. Never bundled, never committed (`src/data/keys.local.json` is gitignored).
+3. **Research** — refresh the Armory via the local `claude` CLI into a verified catalog.
+
+## Amplifiers
+
+- **Studio** — generate icons / art with Vault keys.
+- **Handoff** — inspect setup → test → build state for a target app; open Drydock for real notarize / ship / sell.
+- **Playbooks** — worked process logs (repo-setup, ship/notarize) with copy buttons.
+- **Design** — three-layer token system (see [`DESIGN-TOKENS.md`](DESIGN-TOKENS.md)).
 
 ## Stack
 
-- **Tauri 2 shell** — static frontend (`src/`) + Rust backend (`src-tauri/`).
-- **Design tokens** — three-layer token system (`src/css/tokens.css`, mirrored in
-  `src/data/tokens.json`); deep jewel-tone-on-dark theme. See [`DESIGN-TOKENS.md`](DESIGN-TOKENS.md).
-- **BYOK** — creative keys live in the local key store, never bundled or committed.
+- **Tauri 2** — static frontend (`src/`) + Rust backend (`src-tauri/`).
+- **Design tokens** — `src/css/tokens.css` + `src/data/tokens.json`.
+- **BYOK** — local key store only.
 
 ## Layout
 
 ```
-src/          static webview frontend (UI, css tokens, data catalog)
-src-tauri/    Tauri 2 Rust backend + config
-scripts/      build / ship helpers
-DESIGN-TOKENS.md   the token architecture
+MISSION.md         scope & altitude (Forge vs Drydock)
+src/               webview UI, CSS tokens, catalog
+src-tauri/         Tauri 2 Rust commands
+docs/              playbook case studies
+DESIGN-TOKENS.md   token architecture
 ```
 
 ## Develop
 
 ```bash
 npm install
-npm run dev     # live dev window (tauri dev)
+npm run dev     # live native window (tauri dev)
 npm run build   # → src-tauri/target/release/bundle/dmg/
 ```
 
-For a sellable, notarized build, use the `ship-notarized` skill.
+For a sellable, notarized build, hand off to **Drydock** / the `ship-notarized` skill — Avidas does not run `notarytool`.
 
 ---
 
-*DarkHearts fleet · BYOK, never bundle a key · local & private. 🤖 Built with Claude Code.*
+*DarkHearts fleet · BYOK, never bundle a key · local & private.*

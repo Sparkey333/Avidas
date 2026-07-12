@@ -23,27 +23,34 @@
       </div>
 
       <nav class="nav" id="nav">
-        <button class="nav-item" data-view="dashboard"><span class="ni-ico">◉</span> Dashboard</button>
+        <div class="nav-group">Core</div>
+        <button class="nav-item" data-view="dashboard"><span class="ni-ico">◉</span> Home</button>
         <button class="nav-item" data-view="armory"><span class="ni-ico">⚔</span> Armory</button>
         <button class="nav-item" data-view="vault"><span class="ni-ico">🗝</span> Key Vault</button>
-        <button class="nav-item" data-view="studio"><span class="ni-ico">✦</span> Studio</button>
-        <button class="nav-item" data-view="pipeline"><span class="ni-ico">▲</span> Pipeline</button>
-        <button class="nav-item" data-view="playbooks"><span class="ni-ico">▤</span> Playbooks</button>
         <button class="nav-item" data-view="research"><span class="ni-ico">⌕</span> Research</button>
+
+        <div class="nav-group">Create</div>
+        <button class="nav-item" data-view="studio"><span class="ni-ico">✦</span> Studio</button>
+
+        <div class="nav-group">Ship</div>
+        <button class="nav-item" data-view="pipeline"><span class="ni-ico">▲</span> Handoff</button>
+        <button class="nav-item" data-view="playbooks"><span class="ni-ico">▤</span> Playbooks</button>
+
+        <div class="nav-group">Meta</div>
         <button class="nav-item" data-view="tokens"><span class="ni-ico">◈</span> Design</button>
         <button class="nav-item" data-view="settings"><span class="ni-ico">⚙</span> Settings</button>
       </nav>
 
       <div class="rail-foot">
         <div class="status-pill" id="env-pill"><span class="dot"></span> <span id="env-label">Web preview</span></div>
-        <div class="rail-version">v0.1.0 · DarkHearts</div>
+        <div class="rail-version">v0.2.0 · DarkHearts</div>
       </div>
     </aside>
 
     <!-- MAIN -->
     <main class="main">
       <header class="topbar">
-        <div class="topbar-title" id="view-title">Dashboard</div>
+        <div class="topbar-title" id="view-title">Home</div>
         <div class="topbar-actions" id="topbar-actions"></div>
       </header>
       <section class="view" id="view"></section>

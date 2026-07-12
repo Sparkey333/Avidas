@@ -1,9 +1,11 @@
 /* ============================================================
-   Avidas views
+   Avidas views — v0.2 mission
+   Pillars: Armory · Vault · Research
+   Amplifiers: Studio · Handoff · Playbooks · Design
    ============================================================ */
 const Views = {};
 
-/* ---------------- DASHBOARD ---------------- */
+/* ---------------- HOME / DASHBOARD ---------------- */
 Views.dashboard = function(){
   const checks = Store.get('actionChecks', {});
   const done = AvidasData.actions.filter(a=>checks[a.id]).length;
@@ -23,18 +25,52 @@ Views.dashboard = function(){
   }).join('');
 
   return `
+    <div class="mission-hero">
+      <div class="mh-kicker">DarkHearts · Forge</div>
+      <h1 class="mh-title">Keep Claude Code sharp.</h1>
+      <p class="mh-lede">Avidas is the power-up command center — Armory, Vault, Research. Studio mints assets. Handoff inspects builds and opens Drydock for notarize &amp; sell.</p>
+      <div class="mh-ctas">
+        <button class="btn primary" data-goto="armory">Open Armory</button>
+        <button class="btn ghost" data-goto="research">Refresh catalog</button>
+        <button class="btn ghost" data-goto="pipeline">Handoff → Drydock</button>
+      </div>
+    </div>
+
     <div class="stats">
       <div class="stat"><div class="k">Power-ups</div><div class="v">${CATALOG.items.length}</div><div class="sub">in the Armory</div></div>
+      <div class="stat"><div class="k">Installed</div><div class="v">${Installed.count()}</div><div class="sub">tracked locally</div></div>
       <div class="stat"><div class="k">Keys set</div><div class="v">${Keys.count()}</div><div class="sub">of ${AvidasData.providers.length} providers</div></div>
-      <div class="stat"><div class="k">Pipeline</div><div class="v">4</div><div class="sub">setup · test · notarize · ship</div></div>
       <div class="stat"><div class="k">Next steps</div><div class="v">${AvidasData.actions.length-done}</div><div class="sub">${done} done</div></div>
+    </div>
+
+    <div class="section-head"><h2>Pillars</h2><span class="hint">the job of Avidas</span></div>
+    <div class="grid cols-3">
+      <button class="pillar-card" data-goto="armory">
+        <div class="pc-ico">⚔</div>
+        <div class="pc-name">Armory</div>
+        <div class="pc-desc">Discover, install, and track Claude Code skills, plugins, MCP servers, and hooks.</div>
+      </button>
+      <button class="pillar-card" data-goto="vault">
+        <div class="pc-ico">🗝</div>
+        <div class="pc-name">Key Vault</div>
+        <div class="pc-desc">BYOK only. Keys stay on this Mac — never bundled, never committed.</div>
+      </button>
+      <button class="pillar-card" data-goto="research">
+        <div class="pc-ico">⌕</div>
+        <div class="pc-name">Research</div>
+        <div class="pc-desc">Refresh the verified catalog via the local Claude CLI.</div>
+      </button>
     </div>
 
     <div class="section-head"><h2>Action board</h2><span class="hint">checks persist locally</span></div>
     <div class="grid cols-2">${cards}</div>
 
-    <div class="section-head"><h2>Feedback</h2><span class="hint">ships with every build</span></div>
-    ${feedbackCard()}
+    <div class="section-head"><h2>Altitude</h2><span class="hint">connector, not merge</span></div>
+    <div class="note">
+      <b>Avidas</b> = power-ups + keys + research + inspect.
+      <b>Drydock</b> = Developer-ID notarize + launch + revenue.
+      See <span class="kbd">MISSION.md</span>.
+    </div>
   `;
 };
 Views.after_dashboard = function(){
@@ -48,20 +84,20 @@ Views.after_dashboard = function(){
     };
   });
   bindGoto();
-  bindFeedback();
 };
 
 /* ---------------- ARMORY ---------------- */
 Views.armory = function(){
-  const cats = ['All', ...Array.from(new Set(CATALOG.items.map(i=>i.category||'Other')))];
+  const cats = ['All', 'Installed', ...Array.from(new Set(CATALOG.items.map(i=>i.category||'Other')))];
   const chips = cats.map((c,i)=>`<button class="chip ${i===0?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
   const fresh = CATALOG.generated ? `Verified catalog · ${esc(CATALOG.generated)}` : (CATALOG.note || 'Seed catalog');
   return `
     <div class="toolbar">
       <input class="search" id="armory-search" placeholder="Search skills, plugins, MCP servers, hooks…" />
+      <button class="btn sm ghost" id="armory-starter" title="Mark Context7, Playwright, anthropics/skills as installed">Starter pack ✓</button>
     </div>
     <div class="chips" id="armory-chips" style="margin-bottom:16px">${chips}</div>
-    <div class="section-head"><h2 id="armory-count"></h2><span class="hint">${fresh}</span></div>
+    <div class="section-head"><h2 id="armory-count"></h2><span class="hint">${fresh} · ${Installed.count()} marked installed</span></div>
     <div class="grid cols-3" id="armory-grid"></div>
   `;
 };
@@ -70,36 +106,58 @@ Views.after_armory = function(){
     const q = (document.getElementById('armory-search').value||'').toLowerCase();
     const cat = document.querySelector('#armory-chips .chip.active')?.dataset.cat || 'All';
     const items = CATALOG.items.filter(i=>{
-      const inCat = cat==='All' || (i.category||'Other')===cat;
+      const on = Installed.has(i.name);
+      const inCat = cat==='All' || (cat==='Installed' ? on : (i.category||'Other')===cat);
       const hay = `${i.name} ${i.what} ${i.why_great} ${i.kind}`.toLowerCase();
       return inCat && (!q || hay.includes(q));
     });
     document.getElementById('armory-count').textContent = `${items.length} power-up${items.length===1?'':'s'}`;
-    document.getElementById('armory-grid').innerHTML = items.map(pwrCard).join('') || `<div class="empty"><div class="big">⌕</div>No matches. Run the Research engine for more.</div>`;
+    document.getElementById('armory-grid').innerHTML = items.map(pwrCard).join('') || `<div class="empty"><div class="big">⌕</div>No matches. Run Research for more.</div>`;
     bindArmoryCards();
   };
   document.getElementById('armory-search').oninput = render;
   document.querySelectorAll('#armory-chips .chip').forEach(c=>{
     c.onclick = ()=>{ document.querySelectorAll('#armory-chips .chip').forEach(x=>x.classList.remove('active')); c.classList.add('active'); render(); };
   });
+  document.getElementById('armory-starter').onclick = ()=>{
+    const seeds = ['Context7 MCP','Playwright MCP','anthropics/skills'];
+    seeds.forEach(n=>{
+      const hit = CATALOG.items.find(i=>i.name===n || i.name.toLowerCase().includes(n.toLowerCase().split(' ')[0]));
+      if (hit) Installed.set(hit.name, true);
+    });
+    // also mark common name variants
+    CATALOG.items.filter(i=>/context7|playwright|anthropics\/skills/i.test(i.name)).forEach(i=>Installed.set(i.name, true));
+    toast('Starter pack marked installed');
+    render();
+  };
   render();
 };
+function isInstallCmd(cmd){
+  if (!cmd) return false;
+  if (/^https?:/i.test(cmd)) return false;
+  return /[\s/]/.test(cmd) || /^(claude|npm|npx|pip|uv|brew)\b/i.test(cmd);
+}
 function pwrCard(i){
+  const on = Installed.has(i.name);
   const badge = i.badge ? `<span class="pwr-badge">${esc(i.badge)}</span>` : '';
+  const installed = on ? `<span class="pwr-badge on">Installed</span>` : '';
   const why = i.why_great ? `<div class="pwr-why">“${esc(i.why_great)}”</div>` : '';
   const cmd = i.install_or_access || '';
-  const isCmd = /[\s/]/.test(cmd) && !/^https?:/.test(cmd);
-  return `<div class="card pwr-card">
+  const canRun = isInstallCmd(cmd);
+  return `<div class="card pwr-card ${on?'is-installed':''}">
     <div class="pwr-top">
       <div><div class="pwr-kind">${esc(i.kind||'tool')} · ${esc(i.category||'')}</div><div class="pwr-name">${esc(i.name)}</div></div>
-      ${badge}
+      <div class="pwr-badges">${installed}${badge}</div>
     </div>
     <div class="pwr-what">${esc(i.what||'')}</div>
     ${why}
     <div class="pwr-foot">
-      ${isCmd ? `<code class="code-inline" title="${esc(cmd)}">${esc(cmd)}</code>
-        <button class="btn sm" data-copy="${esc(cmd)}">Copy</button>` :
-        `<button class="btn sm" data-open="${esc(i.source_url||cmd)}" style="flex:1">Open access →</button>`}
+      ${canRun
+        ? `<code class="code-inline" title="${esc(cmd)}">${esc(cmd)}</code>
+           <button class="btn sm" data-copy="${esc(cmd)}">Copy</button>
+           <button class="btn sm primary" data-run="${esc(cmd)}" data-name="${esc(i.name)}">Run</button>`
+        : `<button class="btn sm" data-open="${esc(i.source_url||cmd)}" style="flex:1">Open access →</button>`}
+      <button class="btn sm ghost" data-toggle-install="${esc(i.name)}">${on?'Unmark':'Mark ✓'}</button>
       ${i.source_url ? `<button class="btn sm ghost" data-open="${esc(i.source_url)}">Source</button>`:''}
     </div>
   </div>`;
@@ -107,6 +165,31 @@ function pwrCard(i){
 function bindArmoryCards(){
   document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openExternal(b.dataset.open));
+  document.querySelectorAll('[data-toggle-install]').forEach(b=>b.onclick=()=>{
+    const name = b.dataset.toggleInstall;
+    Installed.set(name, !Installed.has(name));
+    go('armory');
+  });
+  document.querySelectorAll('[data-run]').forEach(b=>b.onclick=async()=>{
+    const cmd = b.dataset.run;
+    const name = b.dataset.name;
+    if (!Avidas.isTauri){ toast('Open Avidas as the app to run installs','err'); return; }
+    b.disabled = true; b.textContent = '…';
+    try{
+      const r = await invoke('run_install', { command: cmd });
+      if (r && r.ok){
+        Installed.set(name, true);
+        toast('Install finished');
+        go('armory');
+      } else {
+        toast(r?.message || r?.output || 'Install failed','err');
+        b.disabled = false; b.textContent = 'Run';
+      }
+    }catch(e){
+      toast(String(e.message||e),'err');
+      b.disabled = false; b.textContent = 'Run';
+    }
+  });
 }
 
 /* ---------------- KEY VAULT ---------------- */
@@ -130,7 +213,7 @@ Views.vault = function(){
   }).join('');
   return `
     <div class="note" style="margin-bottom:18px">
-      <b>BYOK — bring your own key.</b> Keys live only on this Mac (local storage now, OS keychain next) and are <b>never</b> bundled into a shipped build or committed to git. Core features work without any key; image-gen & advisor features unlock as you add them.
+      <b>BYOK — bring your own key.</b> Keys live only on this Mac (local storage + mirrored <span class="kbd">keys.local.json</span> when native). They are <b>never</b> bundled into a shipped build or committed to git. Core features work without any key; Studio &amp; research unlock as you add them. Next hardening: OS Keychain.
     </div>
     ${rows}
   `;
@@ -177,7 +260,7 @@ Views.studio = function(){
           </select>
         </div>
         <button class="btn primary" id="st-go" style="width:100%">Generate art</button>
-        <div class="muted" style="margin-top:10px">Routes through Avidas' native layer using your stored key. ${Avidas.isTauri?'':'<b style="color:var(--ember)">Web preview — run the app to generate.</b>'}</div>
+        <div class="muted" style="margin-top:10px">Amplifier — routes through Avidas' native layer using your Vault key. ${Avidas.isTauri?'':'<b style="color:var(--ember)">Web preview — run the app to generate.</b>'}</div>
       </div>
       <div class="card">
         <h3>Canvas</h3>
@@ -187,8 +270,8 @@ Views.studio = function(){
   `;
 };
 Views.after_studio = function(){
-  const go = document.getElementById('st-go');
-  go.onclick = async ()=>{
+  const goBtn = document.getElementById('st-go');
+  goBtn.onclick = async ()=>{
     const provider = document.getElementById('st-provider').value;
     const prompt = document.getElementById('st-prompt').value.trim();
     const size = document.getElementById('st-size').value;
@@ -197,7 +280,7 @@ Views.after_studio = function(){
     if(!prompt){ toast('Write a prompt','err'); return; }
     if(!Avidas.isTauri){ toast('Open Avidas as the app to generate (browser CORS blocks provider APIs).','err'); return; }
     canvas.innerHTML='<span class="loading"></span> conjuring…';
-    go.disabled=true;
+    goBtn.disabled=true;
     try{
       const key = Keys.get(provider);
       const r = await invoke('gen_image',{ provider, prompt, apiKey:key, size });
@@ -206,35 +289,38 @@ Views.after_studio = function(){
         toast('Art generated');
       } else { throw new Error(r?.message||'No image returned'); }
     }catch(e){ canvas.textContent='⚠ '+(e.message||e); toast('Generation failed','err'); }
-    go.disabled=false;
+    goBtn.disabled=false;
   };
 };
 
-/* ---------------- PIPELINE ---------------- */
+/* ---------------- HANDOFF (was Pipeline) ---------------- */
 Views.pipeline = function(){
   const target = Store.get('pipelineTarget', '');
   const steps = [
-    { n:'01', t:'Setup', d:'git init, .gitignore, deps, private GitHub repo (repo-setup standard).', cmd:'setup' },
-    { n:'02', t:'Test',  d:'Run typecheck / unit / Playwright. Keep it green before shipping.', cmd:'test' },
-    { n:'03', t:'Notarize', d:'Build, Developer-ID sign, notarytool submit + staple (ship-notarized).', cmd:'notarize' },
-    { n:'04', t:'Ship',  d:'Package the signed .dmg, copy to ~/Desktop, open it. The finish line.', cmd:'ship' },
+    { n:'01', t:'Setup', d:'Local git init + status. Private GitHub push stays in the repo-setup playbook / skill.', cmd:'setup' },
+    { n:'02', t:'Test',  d:'Run typecheck / unit / cargo test. Keep it green before notarize.', cmd:'test' },
+    { n:'03', t:'Inspect', d:'Check codesign / Gatekeeper on the built .app — no notarytool, no Apple creds.', cmd:'notarize' },
+    { n:'04', t:'Deliver',  d:'Copy the latest .dmg to Desktop if present. Real notarize lives in Drydock.', cmd:'ship' },
   ].map(s=>`<div class="pipe-step">
       <div class="ps-n">${s.n}</div><div class="ps-t">${s.t}</div><div class="ps-d">${s.d}</div>
       <div class="ps-run"><button class="btn sm primary" data-pipe="${s.cmd}">Run ${s.t}</button></div>
     </div>`).join('');
   return `
+    <div class="note" style="margin-bottom:18px">
+      <b>Handoff, not ship.</b> These stages <i>inspect</i> a target app folder. Avidas never stores Apple credentials or runs <code class="code-inline">notarytool</code>. For Developer-ID notarize, landing page, storefront &amp; revenue, open <b>Drydock</b>.
+    </div>
     <div class="field" style="max-width:560px">
       <label>Target app folder</label>
-      <input id="pipe-target" placeholder="/Users/ansom/SomeApp" value="${esc(target)}" />
+      <input id="pipe-target" placeholder="/path/to/SomeApp" value="${esc(target)}" />
     </div>
     <div class="pipe-steps" style="margin-top:14px">${steps}</div>
     <div class="section-head"><h2>Console</h2><button class="btn sm ghost" id="pipe-clear">Clear</button></div>
     <div class="console" id="pipe-console"><span class="dim">Pick a target folder and run a stage. Output streams here.</span></div>
-    ${Avidas.isTauri?'':'<div class="note" style="margin-top:14px"><b>Web preview.</b> The pipeline shells out to git / cargo / notarytool — run Avidas as the app to execute it.</div>'}
+    ${Avidas.isTauri?'':'<div class="note" style="margin-top:14px"><b>Web preview.</b> Handoff shells out to git / cargo — run Avidas as the app to execute it.</div>'}
 
-    <div class="section-head" style="margin-top:22px"><h2>Hand off</h2><span class="hint">Avidas inspects & delivers · Drydock ships & sells</span></div>
+    <div class="section-head" style="margin-top:22px"><h2>Open Drydock</h2><span class="hint">the fleet ship-and-sell command center</span></div>
     <div class="note">
-      The <b>Notarize</b> and <b>Ship</b> stages here only <i>inspect</i> and <i>copy</i> the dmg — they never store Apple credentials or run <code class="code-inline">notarytool</code>. For the real Developer-ID notarize, landing page, storefront &amp; revenue, hand off to <b>Drydock</b>, the fleet ship-and-sell command center.
+      Hand the build to Drydock when Setup and Test are green and you need a Gatekeeper-passing dmg.
       <div style="margin-top:12px;display:flex;gap:9px;flex-wrap:wrap">
         <button class="btn primary" data-drydock>Open Drydock →</button>
         <button class="btn ghost" data-goto="playbooks">Ship &amp; Notarize playbook</button>
@@ -251,7 +337,7 @@ Views.after_pipeline = function(){
   document.querySelectorAll('[data-pipe]').forEach(b=>b.onclick=async()=>{
     const stage=b.dataset.pipe; const dir=tgt.value.trim();
     if(!dir){ toast('Set a target app folder','err'); return; }
-    if(!Avidas.isTauri){ toast('Run Avidas as the app to execute the pipeline','err'); return; }
+    if(!Avidas.isTauri){ toast('Run Avidas as the app to execute Handoff','err'); return; }
     log(`\n▲ ${stage.toUpperCase()} → ${dir}`, 'ok'); b.disabled=true;
     try{
       const r = await invoke('run_stage',{ stage, dir });
@@ -265,9 +351,6 @@ Views.after_pipeline = function(){
 };
 
 /* ---------------- PLAYBOOKS ---------------- */
-// Verified, reusable process logs. Full write-ups live in docs/CASE-STUDY-*.md;
-// these render the essence in-app with copy buttons + the Drydock connector.
-const DOCS_DIR = '/Users/ansom/Avidas/docs';
 const PLAYBOOKS = [
   {
     id:'repo-setup', icon:'⎇', title:'Repo Setup', tag:'git init → private GitHub backup',
@@ -285,10 +368,10 @@ const PLAYBOOKS = [
     id:'ship-notarize', icon:'✦', title:'Ship & Notarize', tag:'Developer-ID → double-clickable dmg',
     blurb:'Turn a Tauri build into a real, Gatekeeper-passing, notarized dmg — the fleet’s #1 shipping gate. Credentials live only in the Keychain profile <code class="code-inline">darkhearts-notary</code>, never in code. <b>Drydock</b> runs this across the whole fleet.',
     log:'CASE-STUDY-ship-notarize.md', skill:'ship-notarized',
-    connector:{ name:'Drydock', label:'Open Drydock — run the real notarize + launch →', fallback:'/Users/ansom/Drydock/src-tauri/target/release/bundle/macos/Drydock.app' },
+    connector:{ name:'Drydock', label:'Open Drydock — run the real notarize + launch →', fallback:null },
     steps:[
       { t:'Preflight (read-only) — checks cert + profile + tools', c:'~/.claude/skills/ship-notarized/scripts/doctor.sh' },
-      { t:'Ship it — one command per app', c:'~/.claude/skills/ship-notarized/scripts/ship.sh /Users/ansom/<App>' },
+      { t:'Ship it — one command per app', c:'~/.claude/skills/ship-notarized/scripts/ship.sh /path/to/<App>' },
       { t:'…notarize (foreground, ~5–10 min)', c:'xcrun notarytool submit "$DMG" --keychain-profile darkhearts-notary --wait' },
       { t:'…staple the ticket into the dmg', c:'xcrun stapler staple "$DMG"' },
       { t:'…verify the honest gate', c:'spctl -a -t open --context context:primary-signature -v "$DMG"   # accepted' },
@@ -325,32 +408,48 @@ Views.playbooks = function(){
   }).join('');
   return `
     <div class="note" style="margin-bottom:18px">
-      <b>Playbooks</b> are the verified, reusable processes we’ve run and logged — copy the commands to run them by hand, or open the full case-study log. The heavy lifting (real notarize, launch, sell) hands off to <b>Drydock</b>; Avidas keeps the developer-side console.
+      <b>Playbooks</b> are verified, reusable processes — copy commands to run by hand, or open the full case-study log. Real notarize / launch / sell hands off to <b>Drydock</b>.
     </div>
     <div class="pb-grid">${cards}</div>
   `;
 };
 Views.after_playbooks = function(){
   document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
-  document.querySelectorAll('[data-openlog]').forEach(b=>b.onclick=()=>osOpen({ path:`${DOCS_DIR}/${b.dataset.openlog}` }));
+  document.querySelectorAll('[data-openlog]').forEach(b=>b.onclick=()=>{
+    const base = Paths.docs || (Paths.project ? Paths.project + '/docs' : null);
+    if (!base){ toast('Docs path unknown — open docs/ in the repo','err'); return; }
+    osOpen({ path:`${base}/${b.dataset.openlog}` });
+  });
   bindDrydock();
 };
 
-// shared: the direct connector to the Drydock ship-and-sell app
 function bindDrydock(){
-  const conn = PLAYBOOKS.find(p=>p.connector)?.connector || { name:'Drydock', fallback:'/Users/ansom/Drydock/src-tauri/target/release/bundle/macos/Drydock.app' };
-  document.querySelectorAll('[data-drydock]').forEach(b=>b.onclick=()=>osOpen({ app:conn.name, path:conn.fallback }));
+  const conn = PLAYBOOKS.find(p=>p.connector)?.connector || { name:'Drydock' };
+  const fallback = Paths.home ? `${Paths.home}/Drydock/src-tauri/target/release/bundle/macos/Drydock.app` : null;
+  document.querySelectorAll('[data-drydock]').forEach(b=>b.onclick=()=>osOpen({ app:conn.name, path: fallback || undefined }));
 }
 
 /* ---------------- RESEARCH ---------------- */
+const RESEARCH_PROMPT = `Research the best, highest-rated Claude Code skills, plugins, MCP servers, hooks, subagents, statuslines, shipping automation, and BYOK creative providers as of today.
+For each item provide: name, kind, category, what, why_great, popularity_signal, install_or_access, source_url, badge, confidence.
+Verify each exists and is current.
+Respond with ONLY a JSON object (no markdown fences) shaped as:
+{"generated":"YYYY-MM-DD","note":"","count":N,"items":[{"name":"","kind":"","category":"","what":"","why_great":"","popularity_signal":"","install_or_access":"","source_url":"","badge":"","confidence":"high|medium|low"}]}
+Avidas will write this to src/data/catalog.json.`;
+
 Views.research = function(){
   const fresh = CATALOG.generated ? `Last verified: ${esc(CATALOG.generated)}` : 'Not yet run — showing seed picks';
   const cats = Array.from(new Set(CATALOG.items.map(i=>i.category||'Other')));
   const catChips = cats.map(c=>`<span class="tag">${esc(c)} · ${CATALOG.items.filter(i=>(i.category||'Other')===c).length}</span>`).join(' ');
+  const root = Store.get('researchRoot', Paths.project || '');
   return `
     <div class="research-hero">
-      <h2>⌕ The Research Engine</h2>
-      <p>Avidas hunts the newest, highest-rated Claude Code power-ups and creative tools — fans out parallel searches, adversarially fact-checks every find, and writes a verified catalog the Armory loads. Keep it running to always have <b>new options to test</b>.</p>
+      <h2>⌕ Research Engine</h2>
+      <p>Refresh the Armory catalog — parallel search, adversarial fact-check, write verified JSON. This is a <b>pillar</b>: keep it current so you always have new options to test.</p>
+      <div class="field" style="margin-top:14px;max-width:560px">
+        <label>Project root (where catalog.json lives)</label>
+        <input id="rs-root" placeholder="/path/to/Avidas" value="${esc(root)}" />
+      </div>
       <div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap">
         <button class="btn primary" id="rs-run">Refresh catalog via Claude</button>
         <button class="btn ghost" id="rs-copy">Copy research prompt</button>
@@ -364,20 +463,30 @@ Views.research = function(){
 Views.after_research = function(){
   bindGoto();
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openExternal(b.dataset.open));
+  const rootEl = document.getElementById('rs-root');
+  rootEl.onchange = ()=>Store.set('researchRoot', rootEl.value.trim());
   document.getElementById('rs-copy').onclick=()=>copy(RESEARCH_PROMPT);
   document.getElementById('rs-run').onclick=async()=>{
     const b=document.getElementById('rs-run');
+    const root = rootEl.value.trim() || Paths.project || '';
     if(!Avidas.isTauri){ toast('Run Avidas as the app to refresh via the Claude CLI','err'); return; }
+    if(!root){ toast('Set the project root (Avidas folder)','err'); return; }
+    Store.set('researchRoot', root);
     b.innerHTML='<span class="loading"></span> researching…'; b.disabled=true;
     try{
-      const r = await invoke('claude_research',{ prompt:RESEARCH_PROMPT });
-      if(r && r.ok){ await loadCatalog(); toast('Catalog refreshed'); go('research'); }
-      else { toast(r?.message||'Research failed — is the `claude` CLI installed?','err'); }
+      const r = await invoke('claude_research',{ prompt:RESEARCH_PROMPT, project: root });
+      if(r && r.ok){
+        if (r.wrote) toast(`Catalog refreshed · ${r.count||'?'} items`);
+        else toast('Claude finished — reload if catalog did not update');
+        await loadCatalog();
+        go('research');
+      } else {
+        toast(r?.message||'Research failed — is the `claude` CLI installed?','err');
+      }
     }catch(e){ toast(String(e.message||e),'err'); }
     b.textContent='Refresh catalog via Claude'; b.disabled=false;
   };
 };
-const RESEARCH_PROMPT = 'Research the best, highest-rated Claude Code skills, plugins, MCP servers, hooks, subagents, statuslines, shipping automation, and BYOK creative providers as of today. For each: name, kind, what it does, why it is great, popularity signal, install/access command or URL, source URL. Verify each exists and is current. Write the result as JSON {generated, items:[{name,kind,category,what,why_great,install_or_access,source_url,badge,confidence}]} to src/data/catalog.json.';
 
 /* ---------------- DESIGN / TOKENS ---------------- */
 const TOK = {
@@ -477,7 +586,6 @@ Views.tokens = function(){
   `;
 };
 Views.after_tokens = function(){
-  // resolve color values for the labels (forces var() substitution via a real property)
   const probe = document.createElement('span');
   probe.style.cssText = 'position:absolute;left:-9999px;top:-9999px;visibility:hidden';
   document.body.appendChild(probe);
@@ -485,21 +593,16 @@ Views.after_tokens = function(){
   document.querySelectorAll('[data-resolve]').forEach(el=>{ const v=resolve(el.dataset.resolve); if(v) el.textContent=v; });
   probe.remove();
 
-  // theme switch
   document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{
     applyTheme(b.dataset.themeSet);
     toast('Theme: '+(THEMES.find(t=>t.id===b.dataset.themeSet)?.name||b.dataset.themeSet));
     go('tokens');
   });
 
-  // copy-on-click for every token swatch/row/box
   document.querySelectorAll('[data-copy]').forEach(el=>el.onclick=()=>copy(el.dataset.copy));
 
-  // export
   const active = currentTheme();
   document.getElementById('tok-copy-active').onclick=()=>{
-    // export the theme-specific COLOR tokens resolved; type/space/radius are
-    // theme-independent so we point to the canonical source instead of guessing.
     const names = TOK.colors.flatMap(g=>g.items);
     const p = document.createElement('span'); p.style.cssText='position:absolute;left:-9999px';
     document.body.appendChild(p);
@@ -520,7 +623,8 @@ Views.settings = function(){
     <div class="grid cols-2">
       <div class="card">
         <h3>About Avidas</h3>
-        <div class="muted">The in-app command center for Claude Code power-ups, creative keys, and the ship pipeline. DarkHearts · Forge pillar · <span class="kbd">com.darkhearts.avidas</span> · v0.1.0.</div>
+        <div class="muted">Forge pillar — Claude Code power-up command center (Armory · Vault · Research). Hands notarize &amp; sell to Drydock. DarkHearts · <span class="kbd">com.darkhearts.avidas</span> · v0.2.0.</div>
+        <div style="margin-top:12px"><button class="btn sm ghost" data-goto="dashboard">Mission home →</button></div>
       </div>
       <div class="card">
         <h3>Anonymous usage</h3>
@@ -529,6 +633,11 @@ Views.settings = function(){
           <input type="checkbox" id="usage-toggle" ${usage?'checked':''}/> Enable anonymous usage
         </label>
       </div>
+    </div>
+    <div class="section-head"><h2>Scope</h2></div>
+    <div class="note">
+      <b>In:</b> Armory · Key Vault · Research · Studio · Handoff inspect · Playbooks · Design tokens.<br/>
+      <b>Out:</b> notarize credentials, storefront, payments (→ Drydock). See <span class="kbd">MISSION.md</span>.
     </div>
     <div class="section-head"><h2>Feedback</h2></div>
     ${feedbackCard()}
@@ -544,8 +653,8 @@ Views.after_settings = function(){
 
 /* ---------------- shared bits ---------------- */
 function feedbackCard(){
-  const repo = 'darkhearts/avidas';
-  const diag = `\n\n---\nAvidas v0.1.0 · ${navigator.platform||'mac'} · ${navigator.language||''}`;
+  const repo = 'sparkey333/avidas';
+  const diag = `\n\n---\nAvidas v0.2.0 · ${navigator.platform||'mac'} · ${navigator.language||''}`;
   const issue = `https://github.com/${repo}/issues/new?title=${encodeURIComponent('[feedback] ')}&body=${encodeURIComponent('What happened / what would make Avidas better:\n\n'+diag)}`;
   const mail = `mailto:brandonlbarkey@gmail.com?subject=${encodeURIComponent('Avidas feedback')}&body=${encodeURIComponent('Thoughts:'+diag)}`;
   return `<div class="card">
@@ -554,7 +663,7 @@ function feedbackCard(){
     <div style="display:flex;gap:9px;margin-top:13px;flex-wrap:wrap">
       <button class="btn primary" data-open="${esc(issue)}">Open GitHub issue ↗</button>
       <button class="btn ghost" data-open="${esc(mail)}">Email instead</button>
-      <button class="btn ghost" data-copy="${esc('Avidas v0.1.0 — feedback: ')}">Copy template</button>
+      <button class="btn ghost" data-copy="${esc('Avidas v0.2.0 — feedback: ')}">Copy template</button>
     </div>
   </div>`;
 }

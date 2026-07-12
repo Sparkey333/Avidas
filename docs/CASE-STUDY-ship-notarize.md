@@ -134,7 +134,7 @@ TeamIdentifier=WYUV6QMULK
 
 ## Where this lives in the apps
 - **Avidas → Playbooks → Ship & Notarize** = this log + a **Copy ship command** button +
-  **Open Drydock →** connector. Avidas' *Pipeline → Notarize/Ship* stages only *inspect &
+  **Open Drydock →** connector. Avidas' *Handoff → Inspect/Deliver* stages only *inspect &
   deliver* (they never store creds or run notarytool) — they point here.
 - **Drydock → Notarize Runbook / Ship Queue** = the app that actually **runs** `ship.sh`
   in-app across the fleet, then takes over for landing page → launch → revenue.

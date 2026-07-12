@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Avidas",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "identifier": "com.darkhearts.avidas",
   "build": {
     "frontendDist": "../src"
@@ -34,8 +34,8 @@
     "targets": ["app", "dmg"],
     "category": "DeveloperTool",
     "copyright": "© 2026 DarkHearts",
-    "shortDescription": "Command center for Claude Code power-ups.",
-    "longDescription": "Avidas is the in-app command center for Claude Code: an Armory of the best, highest-rated skills, plugins, MCP servers and hooks; a BYOK Key Vault for Gemini and other creative providers; a Studio for image & design generation; and a Pipeline that drives any app from setup to test to notarize to ship without leaving the window.",
+    "shortDescription": "Forge pillar — Claude Code power-up command center.",
+    "longDescription": "Avidas is the DarkHearts Forge cockpit: Armory (verified Claude Code skills, plugins, MCP servers, hooks), BYOK Key Vault, and a Research engine that refreshes the catalog. Studio mints icons with your keys. Handoff inspects build state and opens Drydock for Developer-ID notarize and sell — Avidas never stores Apple credentials.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
