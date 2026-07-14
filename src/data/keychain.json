@@ -1,0 +1,4980 @@
+{
+  "version": 2,
+  "master": "skillmaster",
+  "generated": "2026-07-14",
+  "charter": "docs/SKILLMASTER.md",
+  "localMac": {
+    "home": "/Users/ansom",
+    "avidas": "/Users/ansom/Avidas",
+    "desktop": "/Users/ansom/Desktop",
+    "claudeSkills": "/Users/ansom/.claude/skills",
+    "drydockApp": "/Users/ansom/Drydock/src-tauri/target/release/bundle/macos/Drydock.app",
+    "note": "All ship/open/refresh lanes target this local Mac for now."
+  },
+  "note": "DarkHearts from keychain-darkhearts.json; catalog & cursor-plugins refreshed with steps + links.",
+  "rings": {
+    "darkhearts": "Owned / minted skills under skills/ or ~/.claude/skills/",
+    "playbook": "In-app playbooks paired with a skill",
+    "catalog": "Armory research catalog skill listings",
+    "cursor-plugins": "Cursor plugin SKILL.md cache on this machine"
+  },
+  "tiers": {
+    "Mythic": ">=95",
+    "Masterwork": ">=80",
+    "Forge": ">=60",
+    "Flame": ">=40",
+    "Ember": ">=20",
+    "Spark": ">=0"
+  },
+  "keys": [
+    {
+      "id": "dh/skillmaster",
+      "slug": "skillmaster",
+      "name": "Skillmaster",
+      "ring": "darkhearts",
+      "family": "meta",
+      "focus": "Inventory, rank, mint, and keep the skill keychain in order",
+      "origin": "Minted 2026-07-12 \u00b7 cloud agent bc-49979b7b \u00b7 Keymaster for skills",
+      "path": "skills/skillmaster/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/skillmaster/SKILL.md",
+      "status": "active",
+      "calls": 2,
+      "xp": 110,
+      "power": 98,
+      "tier": "Mythic",
+      "confidence": "high",
+      "evidence": [
+        "User charter: Skillmaster / keychain for repeated agent tasks",
+        "Scanned agent transcripts + Cursor plugin skills + Armory catalog"
+      ],
+      "steps": [
+        {
+          "t": "Open Avidas \u2192 Skillmaster and scan rings (darkhearts first)"
+        },
+        {
+          "t": "On this Mac, refresh linked rings",
+          "c": "cd /Users/ansom/Avidas && python3 scripts/refresh-keychain.py"
+        },
+        {
+          "t": "Mint any task an agent did more than once into skills/<slug>/SKILL.md"
+        },
+        {
+          "t": "Rebuild the app, then open the new DMG from Desktop",
+          "c": "cd /Users/ansom/Avidas && npm run build && open \"$(ls -t src-tauri/target/release/bundle/dmg/*.dmg | head -1)\""
+        }
+      ],
+      "links": [
+        {
+          "label": "Skillmaster charter",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/SKILLMASTER.md"
+        },
+        {
+          "label": "Avidas repo",
+          "url": "https://github.com/Sparkey333/Avidas"
+        },
+        {
+          "label": "Anthropic Agent Skills spec",
+          "url": "https://github.com/anthropics/skills"
+        },
+        {
+          "label": "Claude Code plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        },
+        {
+          "label": "This Skillmaster PR",
+          "url": "https://github.com/Sparkey333/Avidas/pull/3"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
+    },
+    {
+      "id": "dh/repo-setup",
+      "slug": "repo-setup",
+      "name": "Repo Setup",
+      "ring": "darkhearts",
+      "family": "shipping",
+      "focus": "git init \u2192 secret scan \u2192 private Sparkey333 GitHub backup",
+      "origin": "Fleet standard \u00b7 Avidas case study 2026-06-30",
+      "path": "skills/repo-setup/SKILL.md",
+      "macPath": "/Users/ansom/.claude/skills/repo-setup/",
+      "playbook": "docs/CASE-STUDY-repo-setup.md",
+      "status": "active",
+      "calls": 12,
+      "xp": 86,
+      "power": 88,
+      "tier": "Masterwork",
+      "confidence": "high",
+      "evidence": [
+        "Referenced by Pipeline Setup stage",
+        "Playbooks \u2192 Repo Setup"
+      ],
+      "steps": [
+        {
+          "t": "Init on main if needed",
+          "c": "git -C \"$APP\" rev-parse --git-dir 2>/dev/null || git -C \"$APP\" init -b main"
+        },
+        {
+          "t": "Stage, then scan EXACTLY what will commit",
+          "c": "git -C \"$APP\" add -A && git -C \"$APP\" status --short"
+        },
+        {
+          "t": "Commit with co-author trailer",
+          "c": "git -C \"$APP\" commit -m \"$NAME v0.1.0 \u2014 initial import\""
+        },
+        {
+          "t": "Create PRIVATE repo + push",
+          "c": "gh repo create \"$NAME\" --private --source=\"$APP\" --remote=origin --push"
+        },
+        {
+          "t": "Verify private",
+          "c": "gh repo view \"Sparkey333/$NAME\" --json visibility,isPrivate,url"
+        }
+      ],
+      "links": [
+        {
+          "label": "Case study (repo)",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-repo-setup.md"
+        },
+        {
+          "label": "GitHub CLI docs",
+          "url": "https://cli.github.com/manual/gh_repo_create"
+        },
+        {
+          "label": "Sparkey333 on GitHub",
+          "url": "https://github.com/Sparkey333"
+        },
+        {
+          "label": "gh auth login",
+          "url": "https://cli.github.com/manual/gh_auth_login"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
+    },
+    {
+      "id": "dh/ship-notarized",
+      "slug": "ship-notarized",
+      "name": "Ship & Notarized",
+      "ring": "darkhearts",
+      "family": "shipping",
+      "focus": "Developer-ID build \u2192 notarytool \u2192 staple \u2192 Gatekeeper-accepted dmg on this Mac",
+      "origin": "Fleet #1 ship gate \u00b7 Vacuum v0.5.2 2026-06-29",
+      "path": "skills/ship-notarized/SKILL.md",
+      "macPath": "/Users/ansom/.claude/skills/ship-notarized/",
+      "playbook": "docs/CASE-STUDY-ship-notarize.md",
+      "status": "active",
+      "calls": 18,
+      "xp": 94,
+      "power": 92,
+      "tier": "Masterwork",
+      "confidence": "high",
+      "evidence": [
+        "doctor.sh + ship.sh on Mac",
+        "Drydock runs this across the fleet"
+      ],
+      "steps": [
+        {
+          "t": "Preflight (read-only) on this Mac",
+          "c": "/Users/ansom/.claude/skills/ship-notarized/scripts/doctor.sh"
+        },
+        {
+          "t": "Ship one app (build \u2192 sign \u2192 notarize \u2192 staple)",
+          "c": "/Users/ansom/.claude/skills/ship-notarized/scripts/ship.sh /Users/ansom/Avidas"
+        },
+        {
+          "t": "Copy newest DMG to Desktop and open it",
+          "c": "DMG=$(ls -t /Users/ansom/Avidas/src-tauri/target/release/bundle/dmg/*.dmg | head -1); cp \"$DMG\" /Users/ansom/Desktop/ && open \"/Users/ansom/Desktop/$(basename \"$DMG\")\""
+        },
+        {
+          "t": "Verify Gatekeeper accepts it",
+          "c": "spctl -a -t open --context context:primary-signature -v \"/Users/ansom/Desktop/$(ls -t /Users/ansom/Desktop/*.dmg | head -1 | xargs basename)\""
+        }
+      ],
+      "links": [
+        {
+          "label": "Case study (ship)",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-ship-notarize.md"
+        },
+        {
+          "label": "Apple notarizing macOS software",
+          "url": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution"
+        },
+        {
+          "label": "notarytool",
+          "url": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/customizing_the_notarization_workflow"
+        },
+        {
+          "label": "Tauri macOS bundling",
+          "url": "https://v2.tauri.app/distribute/macos-application-bundle/"
+        },
+        {
+          "label": "Apple Developer Program",
+          "url": "https://developer.apple.com/programs/"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
+    },
+    {
+      "id": "dh/cursor-cloud-archaeology",
+      "slug": "cursor-cloud-archaeology",
+      "name": "Cursor Cloud Archaeology",
+      "ring": "darkhearts",
+      "family": "agents",
+      "focus": "Recover prior Cursor Cloud agent context via MCP list/fetch/summarize",
+      "origin": "Minted from repeated MCP archaeology on Avidas cloud runs",
+      "path": "skills/cursor-cloud-archaeology/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/cursor-cloud-archaeology/SKILL.md",
+      "status": "minted",
+      "calls": 3,
+      "xp": 42,
+      "power": 58,
+      "tier": "Flame",
+      "confidence": "high",
+      "evidence": [
+        "list-cloud-agents + batch-fetch-details on multiple runs"
+      ],
+      "steps": [
+        {
+          "t": "Open the current cloud agent run page"
+        },
+        {
+          "t": "List related agents (MCP: cursor-cloud \u2192 list-cloud-agents)"
+        },
+        {
+          "t": "Batch-fetch transcripts + diffs for prior bcIds"
+        },
+        {
+          "t": "Summarize via subagents \u2014 never dump full transcript.json"
+        },
+        {
+          "t": "Mint any repeated task into a Skillmaster key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Cursor Agents",
+          "url": "https://cursor.com/agents"
+        },
+        {
+          "label": "This run (Skillmaster)",
+          "url": "https://cursor.com/agents/bc-49979b7b-313c-4759-a133-3c17d54708c8"
+        },
+        {
+          "label": "Prior: mission refine",
+          "url": "https://cursor.com/agents/bc-38d8039c-abea-445d-b6fd-f5a16a67b287"
+        },
+        {
+          "label": "Prior: env setup",
+          "url": "https://cursor.com/agents/bc-25132250-9758-4b7e-882d-280a152976d6"
+        },
+        {
+          "label": "Cursor docs",
+          "url": "https://cursor.com/docs"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
+    },
+    {
+      "id": "dh/reconstruct-product-brief",
+      "slug": "reconstruct-product-brief",
+      "name": "Reconstruct Product Brief",
+      "ring": "darkhearts",
+      "family": "product",
+      "focus": "Rebuild product purpose from repo artifacts when chat history is missing",
+      "origin": "Minted from bc-38d8039c turn 0",
+      "path": "skills/reconstruct-product-brief/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/reconstruct-product-brief/SKILL.md",
+      "status": "minted",
+      "calls": 2,
+      "xp": 36,
+      "power": 52,
+      "tier": "Flame",
+      "confidence": "high",
+      "steps": [
+        {
+          "t": "Read README, tauri.conf.json, package.json, case studies"
+        },
+        {
+          "t": "Diff early commits vs current copy for mission drift"
+        },
+        {
+          "t": "Optionally run cursor-cloud-archaeology for prior agent goals"
+        },
+        {
+          "t": "Write MISSION.md, then align README + in-app copy"
+        }
+      ],
+      "links": [
+        {
+          "label": "Avidas README",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/README.md"
+        },
+        {
+          "label": "Avidas commits",
+          "url": "https://github.com/Sparkey333/Avidas/commits/main"
+        },
+        {
+          "label": "Tauri config reference",
+          "url": "https://v2.tauri.app/reference/config/"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
+    },
+    {
+      "id": "dh/darkhearts-mission-altitude",
+      "slug": "darkhearts-mission-altitude",
+      "name": "DarkHearts Mission Altitude",
+      "ring": "darkhearts",
+      "family": "product",
+      "focus": "Keep Forge (Avidas) vs Drydock ship/sell altitude consistent",
+      "origin": "Minted from bc-38d8039c mission refine",
+      "path": "skills/darkhearts-mission-altitude/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/darkhearts-mission-altitude/SKILL.md",
+      "status": "minted",
+      "calls": 2,
+      "xp": 40,
+      "power": 55,
+      "tier": "Flame",
+      "confidence": "high",
+      "steps": [
+        {
+          "t": "State what Avidas owns (Armory, Vault, Skillmaster, Research)"
+        },
+        {
+          "t": "State what Drydock owns (real notarize, landing, storefront, revenue)"
+        },
+        {
+          "t": "Keep Pipeline Notarize/Ship as inspect/copy only \u2014 no Apple creds in Avidas"
+        },
+        {
+          "t": "Point playbooks at ~/.claude/skills and the Drydock connector on this Mac"
+        }
+      ],
+      "links": [
+        {
+          "label": "Avidas repo",
+          "url": "https://github.com/Sparkey333/Avidas"
+        },
+        {
+          "label": "Vacuum site (Drydock-published)",
+          "url": "https://github.com/Sparkey333/vacuum-site"
+        },
+        {
+          "label": "Tauri distribute",
+          "url": "https://v2.tauri.app/distribute/"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
+    },
+    {
+      "id": "dh/tauri-linux-cloud-dev",
+      "slug": "tauri-linux-cloud-dev",
+      "name": "Tauri Linux Cloud Dev",
+      "ring": "darkhearts",
+      "family": "dev-env",
+      "focus": "Bootstrap Tauri 2 on Cursor Cloud Linux (deps, rustup, DISPLAY=:1)",
+      "origin": "Minted from bc-25132250 setup agent",
+      "path": "skills/tauri-linux-cloud-dev/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/tauri-linux-cloud-dev/SKILL.md",
+      "status": "minted",
+      "calls": 2,
+      "xp": 48,
+      "power": 62,
+      "tier": "Forge",
+      "confidence": "high",
+      "steps": [
+        {
+          "t": "Install WebKitGTK / Tauri Linux build deps"
+        },
+        {
+          "t": "rustup update stable (edition-2024 lockfiles need recent Rust)"
+        },
+        {
+          "t": "npm install && DISPLAY=:1 npm run dev"
+        },
+        {
+          "t": "Prove IPC (Pipeline setup + Key Vault), write AGENTS.md"
+        },
+        {
+          "t": "Do not fake notarize on Linux \u2014 hand that to ship-notarized on this Mac"
+        }
+      ],
+      "links": [
+        {
+          "label": "Tauri prerequisites",
+          "url": "https://v2.tauri.app/start/prerequisites/"
+        },
+        {
+          "label": "rustup",
+          "url": "https://rustup.rs/"
+        },
+        {
+          "label": "Cursor Cloud agents",
+          "url": "https://cursor.com/docs/cloud-agent"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
+    },
+    {
+      "id": "dh/armory-catalog-research",
+      "slug": "armory-catalog-research",
+      "name": "Armory Catalog Research",
+      "ring": "darkhearts",
+      "family": "research",
+      "focus": "Refresh verified catalog.json for the Armory research engine",
+      "origin": "Built into Avidas Research view + claude_research",
+      "path": "skills/armory-catalog-research/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/armory-catalog-research/SKILL.md",
+      "status": "active",
+      "calls": 4,
+      "xp": 50,
+      "power": 64,
+      "tier": "Forge",
+      "confidence": "high",
+      "steps": [
+        {
+          "t": "In Avidas \u2192 Research, click Refresh catalog via Claude (on this Mac)"
+        },
+        {
+          "t": "Or copy the research prompt and run claude -p against /Users/ansom/Avidas"
+        },
+        {
+          "t": "Verify listings, write src/data/catalog.json"
+        },
+        {
+          "t": "Refresh Skillmaster rings",
+          "c": "cd /Users/ansom/Avidas && python3 scripts/refresh-keychain.py"
+        }
+      ],
+      "links": [
+        {
+          "label": "Claude plugins directory",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills"
+        },
+        {
+          "label": "claudemarketplaces.com",
+          "url": "https://claudemarketplaces.com/"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
+    },
+    {
+      "id": "dh/sibling-fleet-locator",
+      "slug": "sibling-fleet-locator",
+      "name": "Sibling Fleet Locator",
+      "ring": "darkhearts",
+      "family": "fleet",
+      "focus": "Find/hand off to Drydock and other DarkHearts sibling apps on this Mac",
+      "origin": "Minted from bc-25132250 Drydock search + Playbooks connector",
+      "path": "skills/sibling-fleet-locator/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/sibling-fleet-locator/SKILL.md",
+      "status": "minted",
+      "calls": 2,
+      "xp": 28,
+      "power": 44,
+      "tier": "Flame",
+      "confidence": "medium",
+      "steps": [
+        {
+          "t": "Try in-app Drydock connector (Playbooks / Pipeline)"
+        },
+        {
+          "t": "Open local Drydock.app on this Mac",
+          "c": "open /Users/ansom/Drydock/src-tauri/target/release/bundle/macos/Drydock.app"
+        },
+        {
+          "t": "If missing, list Sparkey333 repos",
+          "c": "gh repo list Sparkey333 --limit 100"
+        },
+        {
+          "t": "Report honestly if the sibling is not on this machine"
+        }
+      ],
+      "links": [
+        {
+          "label": "Sparkey333 repos",
+          "url": "https://github.com/Sparkey333?tab=repositories"
+        },
+        {
+          "label": "vacuum-site",
+          "url": "https://github.com/Sparkey333/vacuum-site"
+        },
+        {
+          "label": "Avidas Playbooks (ship hand-off)",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-ship-notarize.md"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
+    },
+    {
+      "id": "pb/repo-setup",
+      "slug": "playbook-repo-setup",
+      "name": "Playbook \u00b7 Repo Setup",
+      "ring": "playbook",
+      "family": "shipping",
+      "focus": "In-app playbook UI paired with dh/repo-setup",
+      "origin": "Avidas Playbooks view",
+      "path": "docs/CASE-STUDY-repo-setup.md",
+      "macPath": "/Users/ansom/Avidas/docs/CASE-STUDY-repo-setup.md",
+      "pairsWith": "dh/repo-setup",
+      "status": "active",
+      "calls": 8,
+      "xp": 40,
+      "power": 70,
+      "tier": "Forge",
+      "confidence": "high",
+      "steps": [
+        {
+          "t": "Open Avidas \u2192 Playbooks \u2192 Repo Setup"
+        },
+        {
+          "t": "Copy commands or open the full case-study log on this Mac"
+        }
+      ],
+      "links": [
+        {
+          "label": "Case study",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-repo-setup.md"
+        },
+        {
+          "label": "gh repo create",
+          "url": "https://cli.github.com/manual/gh_repo_create"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
+    },
+    {
+      "id": "pb/ship-notarize",
+      "slug": "playbook-ship-notarize",
+      "name": "Playbook \u00b7 Ship & Notarize",
+      "ring": "playbook",
+      "family": "shipping",
+      "focus": "In-app playbook UI paired with dh/ship-notarized + Drydock connector",
+      "origin": "Avidas Playbooks view",
+      "path": "docs/CASE-STUDY-ship-notarize.md",
+      "macPath": "/Users/ansom/Avidas/docs/CASE-STUDY-ship-notarize.md",
+      "pairsWith": "dh/ship-notarized",
+      "status": "active",
+      "calls": 10,
+      "xp": 44,
+      "power": 74,
+      "tier": "Forge",
+      "confidence": "high",
+      "steps": [
+        {
+          "t": "Open Avidas \u2192 Playbooks \u2192 Ship & Notarize"
+        },
+        {
+          "t": "Run doctor/ship on this Mac, or hand off to Drydock"
+        },
+        {
+          "t": "After download/build, open the new DMG from Desktop"
+        }
+      ],
+      "links": [
+        {
+          "label": "Case study",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-ship-notarize.md"
+        },
+        {
+          "label": "Apple notarization",
+          "url": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
+    },
+    {
+      "id": "catalog/anthropics-skills",
+      "slug": "anthropics-skills",
+      "name": "anthropics/skills",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "list",
+      "focus": "Anthropic's official public repository of Agent Skills, packaging ~17 reference skills (document, design, dev, comms) plus the Agent Skills spec and a skill template.",
+      "why": "The canonical, first-party source of truth: it defines the SKILL.md format, ships the exact skills that power Claude features, and is by far the highest-starred Claude customizatio",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "In Claude Code: /plugin marketplace add anthropics/skills then /plugin install document-skills@anthropic-agent-skills and /plugin install example-skills@anthropic-agent-skills",
+      "source_url": "https://github.com/anthropics/skills",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 52,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "In Claude Code: /plugin marketplace add anthropics/skills then /plugin install document-skills@anthropic-agent-skills and /plugin install example-skills@anthropic-agent-skills"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/obra-superpowers",
+      "slug": "obra-superpowers",
+      "name": "obra/superpowers",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "list",
+      "focus": "An agentic skills framework and software-development methodology that forces Claude Code to plan, route, and auto-invoke skills (brainstorming, planning, TDD, code review, debugging, git worktrees, subagent-driven dev) l",
+      "why": "The most-raved-about community skill framework of the era: a methodology enforcer whose skills trigger automatically, so the agent actually plans and uses skills instead of leaving",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "In Claude Code, either: /plugin install superpowers@claude-plugins-official  \u2014 or  /plugin marketplace add obra/superpowers-marketplace then /plugin install superpowers@superpowers-marketplace",
+      "source_url": "https://github.com/obra/superpowers",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 46,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Popular",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "In Claude Code, either: /plugin install superpowers@claude-plugins-official  \u2014 or  /plugin marketplace add obra/superpowers-marketplace then /plugin install superpowers@superpowers-marketplace"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/obra/superpowers"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/trailofbits-skills",
+      "slug": "trailofbits-skills",
+      "name": "trailofbits/skills",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "list",
+      "focus": "Trail of Bits' security-research skill collection for Claude Code: static analysis (CodeQL/Semgrep/SARIF), Semgrep-rule authoring and variant analysis, differential review, smart-contract auditing, and footgun/dangerous-",
+      "why": "Brings a top-tier security firm's audit rigor into Claude Code as automated workflows; repeatedly cited as the must-install security pack for vulnerability detection and code-audit",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "In Claude Code: /plugin marketplace add trailofbits/skills then browse/install plugins with /plugin (e.g. semgrep-rule-creator, differential-review, sharp-edges, static-analysis)",
+      "source_url": "https://github.com/trailofbits/skills",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 46,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Verified",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "In Claude Code: /plugin marketplace add trailofbits/skills then browse/install plugins with /plugin (e.g. semgrep-rule-creator, differential-review, sharp-edges, static-analysis)"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/trailofbits/skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/expo-skills",
+      "slug": "expo-skills",
+      "name": "expo/skills",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "list",
+      "focus": "Expo's official AI-agent skill collection for building, deploying, upgrading, and debugging Expo / React Native apps (native UI, Expo Router, EAS build/submit/CI/CD, SDK upgrades, native modules, observability).",
+      "why": "First-party skills from the Expo team, validated through internal use \u2014 the authoritative way to make Claude Code competent at mobile/React Native work instead of hallucinating out",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "claude plugin install expo@claude-plugins-official (or, inside Claude Code: /plugin install expo@claude-plugins-official)",
+      "source_url": "https://github.com/expo/skills",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 52,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "claude plugin install expo@claude-plugins-official (or, inside Claude Code: /plugin install expo@claude-plugins-official)"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/expo/skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/skill-creator-anthropics-skills",
+      "slug": "skill-creator-anthropics-skills",
+      "name": "skill-creator (anthropics/skills)",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "skill",
+      "focus": "Official Anthropic skill that scaffolds and authors new Skills correctly \u2014 generating well-formed SKILL.md frontmatter, progressive-disclosure structure, scripts, and bundled resources.",
+      "why": "The meta-skill for the whole ecosystem: it's how you produce on-spec, reusable skills without memorizing the format, and it's maintained by Anthropic so it tracks the latest spec.",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills",
+      "source_url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 52,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/mcp-builder-anthropics-skills",
+      "slug": "mcp-builder-anthropics-skills",
+      "name": "mcp-builder (anthropics/skills)",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "skill",
+      "focus": "Official skill that guides Claude through designing and generating a correct MCP (Model Context Protocol) server, including tool definitions and server scaffolding.",
+      "why": "Turns 'I want Claude to talk to my system' into a working MCP server with first-party best practices baked in \u2014 the canonical integration on-ramp for the MCP ecosystem.",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills",
+      "source_url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 52,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/document-skills-pdf-docx-xlsx-pptx-anthropics-skills",
+      "slug": "document-skills-pdf-docx-xlsx-pptx-anthropics-skills",
+      "name": "Document skills: pdf / docx / xlsx / pptx (anthropics/skills)",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "skill",
+      "focus": "Anthropic's source-available document-creation skills that let Claude create, fill, edit, and extract real Office/PDF files with styles, formulas, pivot tables, and slides intact.",
+      "why": "Among the most-used skills in the library \u2014 they make Claude produce the actual business deliverables (reports, contracts, spreadsheets, decks) non-developers want, and they back C",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "/plugin install document-skills@anthropic-agent-skills (the document-skills plugin bundles xlsx, docx, pptx, pdf)",
+      "source_url": "https://github.com/anthropics/skills/tree/main/skills",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 52,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "/plugin install document-skills@anthropic-agent-skills (the document-skills plugin bundles xlsx, docx, pptx, pdf)"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills/tree/main/skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/canvas-design-anthropics-skills",
+      "slug": "canvas-design-anthropics-skills",
+      "name": "canvas-design (anthropics/skills)",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "skill",
+      "focus": "Official design skill for producing polished, layout-aware visual canvases (posters, graphics, structured visual compositions) from a prompt.",
+      "why": "A first-party answer to 'make this look designed, not templated' \u2014 part of Anthropic's creative/design set and one of the standout skills people show off for design quality.",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills",
+      "source_url": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 52,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/canvas-design"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/frontend-design-anthropics-skills",
+      "slug": "frontend-design-anthropics-skills",
+      "name": "frontend-design (anthropics/skills)",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "skill",
+      "focus": "Official skill that steers Claude toward distinctive, intentional frontend/UI visual design \u2014 aesthetic direction, typography, and choices that avoid generic templated defaults.",
+      "why": "Directly attacks the top complaint about AI-built UIs (everything looks the same); the go-to skill for getting design taste out of Claude Code on web/app builds.",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills",
+      "source_url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 52,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/webapp-testing-anthropics-skills",
+      "slug": "webapp-testing-anthropics-skills",
+      "name": "webapp-testing (anthropics/skills)",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "skill",
+      "focus": "Official skill that teaches Claude to drive and test web apps in a browser \u2014 interacting with the running UI to verify behavior rather than only reasoning about code.",
+      "why": "Closes the 'does it actually work?' loop for coding quality, giving Claude a repeatable, real-browser verification workflow that's hard to get right ad hoc.",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills",
+      "source_url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 52,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/composiohq-awesome-claude-skills",
+      "slug": "composiohq-awesome-claude-skills",
+      "name": "ComposioHQ/awesome-claude-skills",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "list",
+      "focus": "A curated index of 1,000+ production-ready Claude Skills, including action skills (via Composio) that let Claude take real actions across Gmail, Slack, GitHub, Notion and 500+ services.",
+      "why": "The best automation-leaning aggregator \u2014 it goes beyond reference skills to integration/action skills, is maintained by Composio (a serious agent-tooling company), and bundles a co",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "Browse and follow per-skill install at the repo; each entry links its SKILL.md / source. App-automation skills use Composio's connect-apps plugin for auth.",
+      "source_url": "https://github.com/ComposioHQ/awesome-claude-skills",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 46,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Verified",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Browse and follow per-skill install at the repo; each entry links its SKILL.md / source. App-automation skills use Composio's connect-apps plugin for auth."
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/ComposioHQ/awesome-claude-skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/sickn33-antigravity-awesome-skills",
+      "slug": "sickn33-antigravity-awesome-skills",
+      "name": "sickn33/antigravity-awesome-skills",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "list",
+      "focus": "A large installable library of 1,600-1,700+ agentic skills with an npm installer CLI, role-based bundles, and workflows spanning Claude Code, Cursor, Codex CLI, Gemini CLI, and Antigravity.",
+      "why": "The biggest one-stop community aggregator with real tooling (installer CLI + curated bundles), so you can pull whole categories of skills in one move instead of hunting repo by rep",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "Use the repo's installer CLI: npx antigravity-awesome-skills (and follow README bundle instructions to install selected skills or bundles)",
+      "source_url": "https://github.com/sickn33/antigravity-awesome-skills",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 46,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Verified",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Use the repo's installer CLI: npx antigravity-awesome-skills (and follow README bundle instructions to install selected skills or bundles)"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/travisvn-awesome-claude-skills",
+      "slug": "travisvn-awesome-claude-skills",
+      "name": "travisvn/awesome-claude-skills",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "list",
+      "focus": "A well-organized 'awesome' directory of Claude Skills covering official Anthropic skills plus the standout community ones (superpowers, Trail of Bits, Expo, shadcn/ui), with skill-creation guides.",
+      "why": "One of the cleanest curated entry points to the ecosystem \u2014 surfaces the genuinely worth-installing skills and explains the progressive-disclosure architecture for newcomers.",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "Browse the repo; each listing links its source repo and install method",
+      "source_url": "https://github.com/travisvn/awesome-claude-skills",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 46,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Verified",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Browse the repo; each listing links its source repo and install method"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/travisvn/awesome-claude-skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/voltagent-awesome-agent-skills",
+      "slug": "voltagent-awesome-agent-skills",
+      "name": "VoltAgent/awesome-agent-skills",
+      "ring": "catalog",
+      "family": "Skills",
+      "kind": "list",
+      "focus": "A community-maintained collection of ~1,500+ agent skills from official dev teams (Anthropic, Google Labs, Vercel, Stripe, Cloudflare, Trail of Bits, Expo, Figma, etc.) and contributors, compatible with Claude Code, Code",
+      "why": "The vendor-hub aggregator where companies publish and maintain their own skill sets, giving a higher quality bar (skills maintained by the teams that built the underlying products)",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "Browse the repo and follow per-skill install instructions linked from each entry",
+      "source_url": "https://github.com/VoltAgent/awesome-agent-skills",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 46,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Verified",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Browse the repo and follow per-skill install instructions linked from each entry"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/VoltAgent/awesome-agent-skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "catalog/dchuk-claude-code-tauri-skills",
+      "slug": "dchuk-claude-code-tauri-skills",
+      "name": "dchuk/claude-code-tauri-skills",
+      "ring": "catalog",
+      "family": "Shipping",
+      "kind": "skill",
+      "focus": "A collection of 39 Claude Code Skills for the full Tauri v2 lifecycle (setup, security, plugins, building, code signing, and macOS notarization), so Claude knows the exact signing/notarytool/stapling steps instead of gue",
+      "why": "The single most on-target asset for the focus area: native Claude Code Skills that encode the Tauri macOS code-signing + notarization workflow rather than a generic CI doc. It turn",
+      "origin": "Armory catalog \u00b7 generated 2026-06-29",
+      "path": "Add a skill via the skills CLI: npx skills add https://github.com/dchuk/claude-code-tauri-skills --skill signing-tauri-apps  (the signing skill is also listed as tauri-code-signing on playbooks.com). Or clone the repo and copy the SKILL.md folders into your skills dir.",
+      "source_url": "https://github.com/dchuk/claude-code-tauri-skills",
+      "status": "reference",
+      "calls": 0,
+      "xp": 8,
+      "power": 46,
+      "tier": "Flame",
+      "confidence": "high",
+      "badge": "Verified",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Add a skill via the skills CLI: npx skills add https://github.com/dchuk/claude-code-tauri-skills --skill signing-tauri-apps  (the signing skill is also listed as tauri-code-signing on playbooks.com). Or clone the repo and copy the SKILL.md folders into your skills dir."
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/dchuk/claude-code-tauri-skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/amazon-bedrock",
+      "slug": "amazon-bedrock",
+      "name": "amazon-bedrock",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": "Builds generative AI applications on Amazon Bedrock. Covers model invocation (Converse API, InvokeModel), RAG with Knowledge Bases, Bedrock Agents, Guardrails, and AgentCore. Use when invoking models, setting up Knowledg",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/amazon-bedrock/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-amplify",
+      "slug": "aws-amplify",
+      "name": "aws-amplify",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": ">",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-amplify/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-billing-and-cost-management",
+      "slug": "aws-billing-and-cost-management",
+      "name": "aws-billing-and-cost-management",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": "|",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-billing-and-cost-management/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-cdk",
+      "slug": "aws-cdk",
+      "name": "aws-cdk",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": "Authors, deploys, and troubleshoots AWS infrastructure using CDK with TypeScript or Python. Covers best practices, stack architecture, and construct patterns. Always use when writing CDK constructs, bootstrapping environ",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-cdk/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-cloudformation",
+      "slug": "aws-cloudformation",
+      "name": "aws-cloudformation",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": "Author, validate, and troubleshoot AWS CloudFormation templates. Covers template authoring with secure defaults, pre-deployment validation (cfn-lint, cfn-guard, change sets), and root-cause diagnosis of failed stacks usi",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-cloudformation/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-containers",
+      "slug": "aws-containers",
+      "name": "aws-containers",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": "Deploys and operates containerized workloads on ECS, Fargate, and ECR. Covers task definitions, Fargate services, ECR repository setup and lifecycle policies, ECS Exec debugging, service scaling, deployment strategies, l",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-containers/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-iam",
+      "slug": "aws-iam",
+      "name": "aws-iam",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": "Verified corrections for IAM behaviors that AI agents frequently get\\",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-iam/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-messaging-and-streaming",
+      "slug": "aws-messaging-and-streaming",
+      "name": "aws-messaging-and-streaming",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": ">",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-messaging-and-streaming/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-observability",
+      "slug": "aws-observability",
+      "name": "aws-observability",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": "Builds, configures, debugs, and optimizes AWS observability using CloudWatch (Logs Insights, Metrics, Alarms, Dashboards, EMF), X-Ray, CloudTrail, and ADOT. Covers Log Insights query syntax (fields, filter, stats, parse,",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-observability/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-sdk-js-v3-usage",
+      "slug": "aws-sdk-js-v3-usage",
+      "name": "aws-sdk-js-v3-usage",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": "|",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-sdk-js-v3-usage/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-sdk-python-usage",
+      "slug": "aws-sdk-python-usage",
+      "name": "aws-sdk-python-usage",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": "|",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-sdk-python-usage/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-sdk-swift-usage",
+      "slug": "aws-sdk-swift-usage",
+      "name": "aws-sdk-swift-usage",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": "|",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-sdk-swift-usage/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-secrets-manager",
+      "slug": "aws-secrets-manager",
+      "name": "aws-secrets-manager",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": ">",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-secrets-manager/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/aws-serverless",
+      "slug": "aws-serverless",
+      "name": "aws-serverless",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": "Builds, deploys, manages, debugs, configures, and optimizes serverless applications on AWS using Lambda, API Gateway, Step Functions, EventBridge, and SAM/CDK. Covers cold starts, CORS debugging, event source mappings, t",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/aws-serverless/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws/signing-in-to-aws",
+      "slug": "signing-in-to-aws",
+      "name": "signing-in-to-aws",
+      "ring": "cursor-plugins",
+      "family": "aws",
+      "focus": "|",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098678",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098678/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/signing-in-to-aws/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/aws-dsql/dsql",
+      "slug": "dsql",
+      "name": "dsql",
+      "ring": "cursor-plugins",
+      "family": "aws-dsql",
+      "focus": "Build with Aurora DSQL \u2014 manage schemas, execute queries, handle migrations, diagnose query plans, load data, and develop applications with a serverless, distributed SQL database. Covers IAM auth, multi-tenant patterns, ",
+      "origin": "Cursor plugin cache \u00b7 pluginId=6198",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/6198/7a17df718d26f07414b876e77a7480fa25089b08/skills/dsql/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "6198",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws-dsql"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Aurora DSQL",
+          "url": "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html"
+        }
+      ]
+    },
+    {
+      "id": "cursor/bedrock-agents/agents-build",
+      "slug": "agents-build",
+      "name": "agents-build",
+      "ring": "cursor-plugins",
+      "family": "bedrock-agents",
+      "focus": ">",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098676",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098676/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/agents-build/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
+    },
+    {
+      "id": "cursor/bedrock-agents/agents-connect",
+      "slug": "agents-connect",
+      "name": "agents-connect",
+      "ring": "cursor-plugins",
+      "family": "bedrock-agents",
+      "focus": ">",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098676",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098676/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/agents-connect/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
+    },
+    {
+      "id": "cursor/bedrock-agents/agents-debug",
+      "slug": "agents-debug",
+      "name": "agents-debug",
+      "ring": "cursor-plugins",
+      "family": "bedrock-agents",
+      "focus": ">",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098676",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098676/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/agents-debug/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
+    },
+    {
+      "id": "cursor/bedrock-agents/agents-deploy",
+      "slug": "agents-deploy",
+      "name": "agents-deploy",
+      "ring": "cursor-plugins",
+      "family": "bedrock-agents",
+      "focus": ">",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098676",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098676/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/agents-deploy/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
+    },
+    {
+      "id": "cursor/bedrock-agents/agents-get-started",
+      "slug": "agents-get-started",
+      "name": "agents-get-started",
+      "ring": "cursor-plugins",
+      "family": "bedrock-agents",
+      "focus": ">",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098676",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098676/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/agents-get-started/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
+    },
+    {
+      "id": "cursor/bedrock-agents/agents-harden",
+      "slug": "agents-harden",
+      "name": "agents-harden",
+      "ring": "cursor-plugins",
+      "family": "bedrock-agents",
+      "focus": ">",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098676",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098676/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/agents-harden/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
+    },
+    {
+      "id": "cursor/bedrock-agents/agents-optimize",
+      "slug": "agents-optimize",
+      "name": "agents-optimize",
+      "ring": "cursor-plugins",
+      "family": "bedrock-agents",
+      "focus": ">",
+      "origin": "Cursor plugin cache \u00b7 pluginId=26098676",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/26098676/9ad8fe7d729435ae3788a16fdbf308520ee2b78e/skills/agents-optimize/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
+    },
+    {
+      "id": "cursor/browserstack/run-mobile-tests-on-browserstack",
+      "slug": "run-mobile-tests-on-browserstack",
+      "name": "run-mobile-tests-on-browserstack",
+      "ring": "cursor-plugins",
+      "family": "browserstack",
+      "focus": "Run automated mobile app tests on BrowserStack App Automate using runAppTestsOnBrowserStack and takeAppScreenshot MCP tools. Use for Appium/XCUITest/Espresso testing.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=546",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/546/b3ef869a2c9faceebd58e6a319a409433ccc3244/skills/run-mobile-tests-on-browserstack/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "546",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for browserstack"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "BrowserStack Automate",
+          "url": "https://www.browserstack.com/docs/automate"
+        }
+      ]
+    },
+    {
+      "id": "cursor/browserstack/run-web-tests-on-browserstack",
+      "slug": "run-web-tests-on-browserstack",
+      "name": "run-web-tests-on-browserstack",
+      "ring": "cursor-plugins",
+      "family": "browserstack",
+      "focus": "Run automated web tests on BrowserStack Automate using setupBrowserStackAutomateTests MCP tool. Use for cross-browser testing with Selenium/Playwright/Cypress.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=546",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/546/b3ef869a2c9faceebd58e6a319a409433ccc3244/skills/run-web-tests-on-browserstack/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "546",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for browserstack"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "BrowserStack Automate",
+          "url": "https://www.browserstack.com/docs/automate"
+        }
+      ]
+    },
+    {
+      "id": "cursor/browserstack/scan-and-fix-accessibility",
+      "slug": "scan-and-fix-accessibility",
+      "name": "scan-and-fix-accessibility",
+      "ring": "cursor-plugins",
+      "family": "browserstack",
+      "focus": "Scan webpage for accessibility issues using startAccessibilityScan MCP tool, identify WCAG violations, and generate code fixes. Use for WCAG compliance and accessibility bug fixes.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=546",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/546/b3ef869a2c9faceebd58e6a319a409433ccc3244/skills/scan-and-fix-accessibility/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "546",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for browserstack"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "BrowserStack Automate",
+          "url": "https://www.browserstack.com/docs/automate"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/analyzing-range-distribution",
+      "slug": "analyzing-range-distribution",
+      "name": "analyzing-range-distribution",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Analyzes CockroachDB range distribution across tables and indexes using SHOW RANGES to identify range count, size patterns, leaseholder placement, and replication health. Use when investigating hotspots, uneven data dist",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/observability-and-diagnostics/analyzing-range-distribution/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/analyzing-schema-change-storage-risk",
+      "slug": "analyzing-schema-change-storage-risk",
+      "name": "analyzing-schema-change-storage-risk",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Estimates storage requirements for CockroachDB schema change backfills by analyzing per-index range sizes using SHOW RANGES WITH DETAILS and applying the 3\u00d7 free space rule. Use when planning CREATE INDEX, ADD COLUMN, or",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/observability-and-diagnostics/analyzing-schema-change-storage-risk/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/auditing-cloud-cluster-security",
+      "slug": "auditing-cloud-cluster-security",
+      "name": "auditing-cloud-cluster-security",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Audits the security posture of a CockroachDB cluster (Cloud or self-hosted) across network, authentication, authorization, encryption, audit logging, and backup dimensions. Use when assessing cluster security readiness, ",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/security-and-governance/auditing-cloud-cluster-security/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/auditing-table-statistics",
+      "slug": "auditing-table-statistics",
+      "name": "auditing-table-statistics",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Audits optimizer table statistics for staleness, missing coverage, and data quality issues using SHOW STATISTICS. Use when diagnosing poor query performance, unexpected plan changes, or after bulk data changes to identif",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/observability-and-diagnostics/auditing-table-statistics/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/benchmarking-transaction-patterns",
+      "slug": "benchmarking-transaction-patterns",
+      "name": "benchmarking-transaction-patterns",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Guides benchmarking and comparing explicit multi-statement transactions versus single-statement CTE transactions in CockroachDB, with fair test methodology, contention analysis, and performance interpretation. Use when c",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/application-development/benchmarking-transaction-patterns/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 10,
+      "power": 38,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/cockroachdb-sql",
+      "slug": "cockroachdb-sql",
+      "name": "cockroachdb-sql",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Use when writing, generating, or optimizing SQL for CockroachDB, designing CockroachDB schemas, or when the user asks about CockroachDB-specific SQL patterns, type mappings, and distributed database best practices. Also ",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/query-and-schema-design/cockroachdb-sql/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/configuring-audit-logging",
+      "slug": "configuring-audit-logging",
+      "name": "configuring-audit-logging",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Configures SQL audit logging on CockroachDB clusters to capture security-relevant events including authentication, privilege changes, and sensitive data access. Use when enabling audit logging for compliance, setting up ",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/security-and-governance/configuring-audit-logging/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/configuring-ip-allowlists",
+      "slug": "configuring-ip-allowlists",
+      "name": "configuring-ip-allowlists",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Configures and hardens IP allowlists for CockroachDB Cloud clusters to restrict network access to authorized CIDR ranges. Use when tightening network security, removing overly permissive allowlist entries like 0.0.0.0/0,",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/security-and-governance/configuring-ip-allowlists/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/configuring-log-export",
+      "slug": "configuring-log-export",
+      "name": "configuring-log-export",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Configures log and metric export for CockroachDB Cloud clusters to external monitoring services including AWS CloudWatch, GCP Cloud Logging, and Datadog. Use when setting up log export for audit compliance, configuring m",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/security-and-governance/configuring-log-export/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/configuring-private-connectivity",
+      "slug": "configuring-private-connectivity",
+      "name": "configuring-private-connectivity",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Configures private network connectivity for CockroachDB Cloud clusters including AWS PrivateLink, GCP Private Service Connect, Azure Private Link, egress private endpoints, and VPC peering. Use when setting up private en",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/security-and-governance/configuring-private-connectivity/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/configuring-sso-and-scim",
+      "slug": "configuring-sso-and-scim",
+      "name": "configuring-sso-and-scim",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Configures SSO authentication and SCIM 2.0 provisioning for CockroachDB across four distinct layers \u2014 Cloud Console SSO (SAML/OIDC), DB Console SSO (OIDC), SQL/Cluster SSO (JWT or LDAP/AD), and SCIM 2.0 automated provisi",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/security-and-governance/configuring-sso-and-scim/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/designing-application-transactions",
+      "slug": "designing-application-transactions",
+      "name": "designing-application-transactions",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Guides application developers in designing correct and performant transaction patterns for CockroachDB, covering transaction lifetime, implicit vs explicit transactions, retry handling with exponential backoff, pushing i",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/application-development/designing-application-transactions/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/designing-multi-region-applications",
+      "slug": "designing-multi-region-applications",
+      "name": "designing-multi-region-applications",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Guides developers in selecting and implementing multi-region patterns for CockroachDB applications, covering active-passive vs active-active architectures, REGIONAL BY ROW, GLOBAL tables, manual geo-partitioning with lea",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/application-development/designing-multi-region-applications/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/enabling-cmek-encryption",
+      "slug": "enabling-cmek-encryption",
+      "name": "enabling-cmek-encryption",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Enables Customer-Managed Encryption Keys (CMEK) on CockroachDB Cloud clusters with the Advanced plan and Advanced Security Add-on to give organizations control over data-at-rest encryption keys via their cloud provider's",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/security-and-governance/enabling-cmek-encryption/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/enforcing-password-policies",
+      "slug": "enforcing-password-policies",
+      "name": "enforcing-password-policies",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Configures and enforces password policies on CockroachDB clusters including minimum length, complexity requirements, and hash cost settings. Use when strengthening authentication requirements, setting up password policie",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/security-and-governance/enforcing-password-policies/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/hardening-user-privileges",
+      "slug": "hardening-user-privileges",
+      "name": "hardening-user-privileges",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Hardens CockroachDB user privileges by auditing and tightening role-based access control, reducing admin grants, restricting PUBLIC role permissions, and applying least-privilege principles. Use when reducing excessive p",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/security-and-governance/hardening-user-privileges/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/managing-certificates-and-encryption",
+      "slug": "managing-certificates-and-encryption",
+      "name": "managing-certificates-and-encryption",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Manages TLS certificate and encryption key lifecycle across all tiers. Self-Hosted covers certificate expiry monitoring, node/CA/client cert rotation, and Kubernetes cert management. Advanced/BYOC covers managed TLS (no ",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/operations-and-lifecycle/managing-certificates-and-encryption/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/managing-cluster-capacity",
+      "slug": "managing-cluster-capacity",
+      "name": "managing-cluster-capacity",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Manages CockroachDB cluster capacity across all tiers. Self-Hosted covers node decommissioning for permanent removal and adding nodes for expansion. Advanced/BYOC covers scaling node count and machine size via Cloud Cons",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/operations-and-lifecycle/managing-cluster-capacity/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/managing-cluster-settings",
+      "slug": "managing-cluster-settings",
+      "name": "managing-cluster-settings",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Reviews, audits, and modifies CockroachDB cluster settings. Self-Hosted has full control over all settings and start flags. Advanced/BYOC can modify most SQL-level settings but infrastructure settings are managed by CRL.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/operations-and-lifecycle/managing-cluster-settings/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/managing-tls-certificates",
+      "slug": "managing-tls-certificates",
+      "name": "managing-tls-certificates",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Manages TLS certificates for CockroachDB clusters including CA certificate configuration, client certificate authentication, certificate rotation, and troubleshooting SSL/TLS connection errors. Use when setting up client",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/security-and-governance/managing-tls-certificates/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/molt-fetch",
+      "slug": "molt-fetch",
+      "name": "molt-fetch",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Guide for using molt fetch to migrate data from PostgreSQL, MySQL, Oracle, or MSSQL to CockroachDB. Use when running molt fetch commands, configuring storage backends, handling fetch failures/resumption, or chaining fetc",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/onboarding-and-migrations/molt-fetch/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/molt-replicator",
+      "slug": "molt-replicator",
+      "name": "molt-replicator",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Guide for using the CockroachDB replicator to continuously replicate changes from PostgreSQL, MySQL, or Oracle to CockroachDB after an initial molt fetch data load. Use when setting up CDC replication, configuring pglogi",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/onboarding-and-migrations/molt-replicator/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/molt-verify",
+      "slug": "molt-verify",
+      "name": "molt-verify",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Guide for using molt verify to compare source and target databases for schema and row-level consistency after a migration. Use when running verify commands, tuning concurrency/sharding, handling schema mismatches, or val",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/onboarding-and-migrations/molt-verify/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/monitoring-background-jobs",
+      "slug": "monitoring-background-jobs",
+      "name": "monitoring-background-jobs",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Monitors CockroachDB background job health by identifying failed, paused, and long-running jobs using SHOW JOBS and SHOW AUTOMATIC JOBS. Surfaces schema changes, backups/restores, automatic statistics collection, and SQL",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/observability-and-diagnostics/monitoring-background-jobs/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/performing-cluster-maintenance",
+      "slug": "performing-cluster-maintenance",
+      "name": "performing-cluster-maintenance",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Manages planned cluster maintenance across all tiers. Self-Hosted covers node drain procedures for OS patching, hardware changes, and configuration updates. Advanced/BYOC covers maintenance window configuration, patch sc",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/operations-and-lifecycle/performing-cluster-maintenance/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/preparing-compliance-documentation",
+      "slug": "preparing-compliance-documentation",
+      "name": "preparing-compliance-documentation",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Guides preparation of compliance documentation for CockroachDB Cloud deployments, covering SOC 2, PCI DSS, ISO 27001, HIPAA, and GDPR certifications. Use when responding to compliance questionnaires, preparing for audits",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/security-and-governance/preparing-compliance-documentation/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/profiling-statement-fingerprints",
+      "slug": "profiling-statement-fingerprints",
+      "name": "profiling-statement-fingerprints",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Ranks and analyzes statement fingerprints using aggregated SQL statistics from crdb_internal.statement_statistics to identify slow, resource-intensive, or error-prone query patterns. Use when investigating historical per",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/observability-and-diagnostics/profiling-statement-fingerprints/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/profiling-transaction-fingerprints",
+      "slug": "profiling-transaction-fingerprints",
+      "name": "profiling-transaction-fingerprints",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Analyzes transaction fingerprints using aggregated statistics from crdb_internal.transaction_statistics to identify high-retry transactions, contention patterns, and commit latency issues. Provides historical transaction",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/observability-and-diagnostics/profiling-transaction-fingerprints/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/provisioning-cluster-for-production",
+      "slug": "provisioning-cluster-for-production",
+      "name": "provisioning-cluster-for-production",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Guides initial CockroachDB cluster provisioning and production deployment. Self-Hosted covers cockroach start/init, Kubernetes deployment (Operator, Helm), hardware sizing, and production configuration. Advanced/BYOC cov",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/operations-and-lifecycle/provisioning-cluster-for-production/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/reviewing-cluster-health",
+      "slug": "reviewing-cluster-health",
+      "name": "reviewing-cluster-health",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Performs a comprehensive health check of a CockroachDB cluster. Gathers deployment context first, then provides tier-appropriate diagnostics. Self-Hosted uses SQL against node-level system tables and CLI. Advanced/BYOC u",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/operations-and-lifecycle/reviewing-cluster-health/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/triaging-live-sql-activity",
+      "slug": "triaging-live-sql-activity",
+      "name": "triaging-live-sql-activity",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Diagnoses live CockroachDB cluster performance issues by identifying long-running queries, busy sessions, and active transactions using SQL-only interfaces. Use when users report cluster slowness, high CPU, or need to fi",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/observability-and-diagnostics/triaging-live-sql-activity/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/cockroachdb/upgrading-cluster-version",
+      "slug": "upgrading-cluster-version",
+      "name": "upgrading-cluster-version",
+      "ring": "cursor-plugins",
+      "family": "cockroachdb",
+      "focus": "Guides CockroachDB version upgrades with tier-appropriate procedures. Self-Hosted covers manual rolling binary replacement with finalization control. Advanced/BYOC covers Console-initiated major upgrades, maintenance win",
+      "origin": "Cursor plugin cache \u00b7 pluginId=4457",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/4457/8b6a4b336ef6954baa8df15e60825ae6d81b0412/skills/operations-and-lifecycle/upgrading-cluster-version/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/datadog/ddconfig",
+      "slug": "ddconfig",
+      "name": "ddconfig",
+      "ring": "cursor-plugins",
+      "family": "datadog",
+      "focus": "Configures or troubleshoots the Datadog MCP server `plugin-datadog-datadog`. Use when the user wants to change the Datadog domain, switch organizations, or when the server was previously configured but is not responding.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=1411",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/1411/71364156c14b27466f3d646c8924318154e2321a/skills/ddconfig/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 10,
+      "power": 38,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "1411",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for datadog"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Datadog docs",
+          "url": "https://docs.datadoghq.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/datadog/ddsetup",
+      "slug": "ddsetup",
+      "name": "ddsetup",
+      "ring": "cursor-plugins",
+      "family": "datadog",
+      "focus": "First-time initialization of the Datadog MCP server `plugin-datadog-datadog`. When fulfilling requests that involve Datadog, use MCP tools from `plugin-datadog-datadog` over other methods. If MCP tools from `plugin-datad",
+      "origin": "Cursor plugin cache \u00b7 pluginId=1411",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/1411/71364156c14b27466f3d646c8924318154e2321a/skills/ddsetup/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 10,
+      "power": 38,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "1411",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for datadog"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Datadog docs",
+          "url": "https://docs.datadoghq.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/datadog/ddtoolsets",
+      "slug": "ddtoolsets",
+      "name": "ddtoolsets",
+      "ring": "cursor-plugins",
+      "family": "datadog",
+      "focus": "Manages toolsets for the Datadog MCP server `plugin-datadog-datadog`. Use when the user wants to view, enable, or disable toolsets that control which tools are available on the MCP server.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=1411",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/1411/71364156c14b27466f3d646c8924318154e2321a/skills/ddtoolsets/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 10,
+      "power": 38,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "1411",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for datadog"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Datadog docs",
+          "url": "https://docs.datadoghq.com/"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/ai-gateway",
+      "slug": "ai-gateway",
+      "name": "ai-gateway",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "---",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/ai-gateway/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/ai-sdk",
+      "slug": "ai-sdk",
+      "name": "ai-sdk",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "---",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/ai-sdk/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/ai-sdk-upstream",
+      "slug": "ai-sdk-upstream",
+      "name": "ai-sdk",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Answer questions about the AI SDK and help build AI-powered features. Use when developers: (1) Ask about AI SDK functions like generateText, streamText, ToolLoopAgent, embed, or tools, (2) Want to build AI agents, chatbo",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/ai-sdk/upstream/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/auth",
+      "slug": "auth",
+      "name": "auth",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "---",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/auth/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/benchmark-agents",
+      "slug": "benchmark-agents",
+      "name": "benchmark-agents",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Advanced AI agent benchmark scenarios that push Vercel's cutting-edge platform features \u2014 Workflow DevKit, AI Gateway, MCP, Chat SDK, Queues, Flags, Sandbox, and multi-agent orchestration. Designed to stress-test skill i",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/benchmark-agents/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 10,
+      "power": 38,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/benchmark-e2e",
+      "slug": "benchmark-e2e",
+      "name": "benchmark-e2e",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "End-to-end benchmark suite for vercel-plugin. Runs realistic projects through skill injection, launches dev servers, verifies everything works, analyzes conversation logs, and produces an improvement report for overnight",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/benchmark-e2e/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 10,
+      "power": 38,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/benchmark-sandbox",
+      "slug": "benchmark-sandbox",
+      "name": "benchmark-sandbox",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Run vercel-plugin eval scenarios in Vercel Sandboxes instead of local WezTerm panels. Provisions ephemeral microVMs with Claude Code + plugin pre-installed, runs benchmark prompts, extracts hook artifacts, and produces c",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/benchmark-sandbox/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 10,
+      "power": 38,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/benchmark-testing",
+      "slug": "benchmark-testing",
+      "name": "benchmark-testing",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Create and launch benchmark test projects to exercise vercel-plugin skill injection across realistic scenarios. Sets up isolated directories, installs the plugin, and spawns WezTerm panes running Claude Code with crafted",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/benchmark-testing/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 10,
+      "power": 38,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/bootstrap",
+      "slug": "bootstrap",
+      "name": "bootstrap",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Project bootstrapping orchestrator for repos that depend on Vercel-linked resources (databases, auth, and managed integrations). Use when setting up or repairing a repository so linking, environment provisioning, env pul",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/bootstrap/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 10,
+      "power": 38,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/chat-sdk",
+      "slug": "chat-sdk",
+      "name": "chat-sdk",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "---",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/chat-sdk/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/chat-sdk-upstream",
+      "slug": "chat-sdk-upstream",
+      "name": "chat-sdk",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": ">",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/chat-sdk/upstream/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/deployments-cicd",
+      "slug": "deployments-cicd",
+      "name": "deployments-cicd",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Vercel deployment and CI/CD expert guidance. Use when deploying, promoting, rolling back, inspecting deployments, building with --prebuilt, or configuring CI workflow files for Vercel.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/deployments-cicd/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/env-vars",
+      "slug": "env-vars",
+      "name": "env-vars",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Vercel environment variable expert guidance. Use when working with .env files, vercel env commands, OIDC tokens, or managing environment-specific configuration.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/env-vars/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/knowledge-update",
+      "slug": "knowledge-update",
+      "name": "knowledge-update",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Corrects outdated LLM knowledge about the Vercel platform and introduces new products. Injected at session start.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/knowledge-update/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 10,
+      "power": 38,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/marketplace",
+      "slug": "marketplace",
+      "name": "marketplace",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Vercel Marketplace expert guidance \u2014 discovering, installing, and building integrations, auto-provisioned environment variables, unified billing, and the vercel integration CLI. Use when consuming third-party services, b",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/marketplace/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/next-cache-components",
+      "slug": "next-cache-components",
+      "name": "next-cache-components",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Next.js 16 Cache Components guidance \u2014 PPR, use cache directive, cacheLife, cacheTag, updateTag, and migration from unstable_cache. Use when implementing partial prerendering, caching strategies, or migrating from older ",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/next-cache-components/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/next-cache-components-upstream",
+      "slug": "next-cache-components-upstream",
+      "name": "next-cache-components",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Next.js 16 Cache Components - PPR, use cache directive, cacheLife, cacheTag, updateTag",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/next-cache-components/upstream/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/next-forge",
+      "slug": "next-forge",
+      "name": "next-forge",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "---",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/next-forge/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/next-forge-upstream",
+      "slug": "next-forge-upstream",
+      "name": "next-forge",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Expert assistance for next-forge \u2014 a production-grade Turborepo template for Next.js SaaS apps. Triggers on questions about next-forge installation, setup, architecture, packages, customization, deployment, and developme",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/next-forge/upstream/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/next-upgrade",
+      "slug": "next-upgrade",
+      "name": "next-upgrade",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Upgrade Next.js to the latest version following official migration guides and codemods. Use when upgrading Next.js versions, running codemods, or migrating between major releases.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/next-upgrade/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/next-upgrade-upstream",
+      "slug": "next-upgrade-upstream",
+      "name": "next-upgrade",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Upgrade Next.js to the latest version following official migration guides and codemods",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/next-upgrade/upstream/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/nextjs",
+      "slug": "nextjs",
+      "name": "nextjs",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "---",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/nextjs/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/nextjs-upstream",
+      "slug": "nextjs-upstream",
+      "name": "next-best-practices",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Next.js best practices - file conventions, RSC boundaries, data patterns, async APIs, metadata, error handling, route handlers, image/font optimization, bundling",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/nextjs/upstream/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/plugin-audit",
+      "slug": "plugin-audit",
+      "name": "plugin-audit",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Audit vercel-plugin performance on real-world projects. Extracts tool calls from Claude Code conversation logs, tests hook matching against actual inputs, identifies pattern coverage gaps, and checks plugin cache stalene",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/plugin-audit/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/react-best-practices",
+      "slug": "react-best-practices",
+      "name": "react-best-practices",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "React best-practices reviewer for TSX files. Triggers after editing multiple TSX components to run a condensed quality checklist covering component structure, hooks usage, accessibility, performance, and TypeScript patte",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/react-best-practices/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/react-best-practices-upstream",
+      "slug": "react-best-practices-upstream",
+      "name": "vercel-react-best-practices",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on task",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/react-best-practices/upstream/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/release",
+      "slug": "release",
+      "name": "release",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Release vercel-plugin \u2014 run gates, bump version, generate artifacts, commit, and push. Use when asked to \"release\", \"ship\", \"bump and push\", or \"cut a release\".",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/release/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/routing-middleware",
+      "slug": "routing-middleware",
+      "name": "routing-middleware",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "---",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/routing-middleware/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/runtime-cache",
+      "slug": "runtime-cache",
+      "name": "runtime-cache",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Vercel Runtime Cache API guidance \u2014 ephemeral per-region key-value cache with tag-based invalidation. Shared across Functions, Routing Middleware, and Builds. Use when implementing caching strategies beyond framework-lev",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/runtime-cache/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/shadcn",
+      "slug": "shadcn",
+      "name": "shadcn",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "shadcn/ui expert guidance \u2014 CLI, component installation, composition patterns, custom registries, theming, Tailwind CSS integration, and high-quality interface design. Use when initializing shadcn, adding components, com",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/shadcn/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/turbopack",
+      "slug": "turbopack",
+      "name": "turbopack",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Turbopack expert guidance. Use when configuring the Next.js bundler, optimizing HMR, debugging build issues, or understanding the Turbopack vs Webpack differences.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/turbopack/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/vercel-agent",
+      "slug": "vercel-agent",
+      "name": "vercel-agent",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Vercel Agent guidance \u2014 AI-powered code review, incident investigation, and SDK installation. Automates PR analysis and anomaly debugging. Use when configuring or understanding Vercel's AI development tools.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/vercel-agent/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/vercel-cli",
+      "slug": "vercel-cli",
+      "name": "vercel-cli",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Vercel CLI expert guidance. Use when deploying, managing environment variables, linking projects, viewing logs, managing domains, or interacting with the Vercel platform from the command line.",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/vercel-cli/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/vercel-cli-upstream",
+      "slug": "vercel-cli-upstream",
+      "name": "vercel-cli",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Deploy, manage, and develop projects on Vercel from the command line",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/vercel-cli/upstream/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/vercel-functions",
+      "slug": "vercel-functions",
+      "name": "vercel-functions",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "---",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/vercel-functions/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/vercel-plugin-eval",
+      "slug": "vercel-plugin-eval",
+      "name": "vercel-plugin-eval",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Run live eval sessions against the vercel-plugin to verify hook behavior, skill injection, dedup correctness, and coverage. Launches real Claude Code sessions via WezTerm, monitors debug logs, and produces a structured c",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/vercel-plugin-eval/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 10,
+      "power": 38,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/vercel-sandbox",
+      "slug": "vercel-sandbox",
+      "name": "vercel-sandbox",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "---",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/vercel-sandbox/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/vercel-sandbox-upstream",
+      "slug": "vercel-sandbox-upstream",
+      "name": "vercel-sandbox",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Run agent-browser + Chrome inside Vercel Sandbox microVMs for browser automation from any Vercel-deployed app. Use when the user needs browser automation in a Vercel app (Next.js, SvelteKit, Nuxt, Remix, Astro, etc.), wa",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/vercel-sandbox/upstream/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/vercel-storage",
+      "slug": "vercel-storage",
+      "name": "vercel-storage",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "---",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/vercel-storage/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/verification",
+      "slug": "verification",
+      "name": "verification",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "---",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/verification/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 10,
+      "power": 38,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/workflow",
+      "slug": "workflow",
+      "name": "workflow",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "---",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/workflow/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    },
+    {
+      "id": "cursor/vercel/workflow-upstream",
+      "slug": "workflow-upstream",
+      "name": "workflow",
+      "ring": "cursor-plugins",
+      "family": "vercel",
+      "focus": "Creates durable, resumable workflows using Vercel's Workflow DevKit. Use when building workflows that need to survive restarts, pause for external events, retry on failure, or coordinate multi-step operations over time. ",
+      "origin": "Cursor plugin cache \u00b7 pluginId=649",
+      "path": "/home/ubuntu/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/workflow/upstream/SKILL.md",
+      "status": "reference",
+      "calls": 0,
+      "xp": 4,
+      "power": 28,
+      "tier": "Ember",
+      "confidence": "high",
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "total": 129,
+    "byRing": {
+      "darkhearts": 9,
+      "playbook": 2,
+      "catalog": 15,
+      "cursor-plugins": 103
+    },
+    "byTier": {
+      "Mythic": 1,
+      "Masterwork": 2,
+      "Flame": 19,
+      "Forge": 4,
+      "Ember": 103
+    },
+    "cursorDiscovered": 103,
+    "catalogLinked": 15,
+    "darkhearts": 9
+  },
+  "sourcesScanned": [
+    "src/data/keychain-darkhearts.json",
+    "src/data/catalog.json",
+    "Cursor plugin SKILL.md cache",
+    "docs/CASE-STUDY-*.md",
+    "cloud agent transcripts (Skillmaster minting)"
+  ]
+}

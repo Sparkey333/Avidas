@@ -25,8 +25,8 @@ Views.dashboard = function(){
   return `
     <div class="stats">
       <div class="stat"><div class="k">Power-ups</div><div class="v">${CATALOG.items.length}</div><div class="sub">in the Armory</div></div>
+      <div class="stat"><div class="k">Skill keys</div><div class="v">${(KEYCHAIN.stats&&KEYCHAIN.stats.total)||KEYCHAIN.keys.length||0}</div><div class="sub">on the keychain</div></div>
       <div class="stat"><div class="k">Keys set</div><div class="v">${Keys.count()}</div><div class="sub">of ${AvidasData.providers.length} providers</div></div>
-      <div class="stat"><div class="k">Pipeline</div><div class="v">4</div><div class="sub">setup · test · notarize · ship</div></div>
       <div class="stat"><div class="k">Next steps</div><div class="v">${AvidasData.actions.length-done}</div><div class="sub">${done} done</div></div>
     </div>
 
@@ -108,6 +108,233 @@ function bindArmoryCards(){
   document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openExternal(b.dataset.open));
 }
+
+/* ---------------- SKILLMASTER ---------------- */
+const SM_TIER_ORDER = ['Mythic','Masterwork','Forge','Flame','Ember','Spark'];
+const LOCAL_MAC = () => (KEYCHAIN.localMac || {
+  home: '/Users/ansom',
+  avidas: '/Users/ansom/Avidas',
+  desktop: '/Users/ansom/Desktop',
+  drydockApp: '/Users/ansom/Drydock/src-tauri/target/release/bundle/macos/Drydock.app',
+  note: 'All ship/open/refresh lanes target this local Mac for now.',
+});
+function smPowerBar(power){
+  const p = Math.max(0, Math.min(100, Number(power)||0));
+  return `<div class="sm-bar" title="Power ${p}"><i style="width:${p}%"></i></div>`;
+}
+function smSteps(steps){
+  if(!steps || !steps.length) return '';
+  const rows = steps.map((s,i)=>`
+    <div class="sm-step">
+      <div class="sm-step-n">${String(i+1).padStart(2,'0')}</div>
+      <div class="sm-step-body">
+        <div class="sm-step-t">${esc(s.t||s)}</div>
+        ${s.c?`<div class="sm-step-cmd"><code>${esc(s.c)}</code><button class="btn sm ghost" data-copy="${esc(s.c)}">Copy</button></div>`:''}
+      </div>
+    </div>`).join('');
+  return `<div class="sm-steps"><div class="sm-steps-label">Steps</div>${rows}</div>`;
+}
+function smLinks(links){
+  if(!links || !links.length) return '';
+  const btns = links.map(l=>{
+    const url = l.url || l.href || '';
+    const label = l.label || l.title || url;
+    if(!url) return '';
+    return `<a class="sm-link" href="${esc(url)}" data-open="${esc(url)}">${esc(label)} ↗</a>`;
+  }).filter(Boolean).join('');
+  return btns ? `<div class="sm-links"><div class="sm-steps-label">Sites &amp; docs</div><div class="sm-link-row">${btns}</div></div>` : '';
+}
+function smKeyCard(k){
+  const seen = Store.get('skillmasterSeen', {});
+  const on = !!seen[k.id];
+  const evidence = (k.evidence||[]).slice(0,2).map(e=>`<li>${esc(e)}</li>`).join('');
+  const path = k.macPath || k.path || '';
+  const meta = [
+    k.ring, k.family, k.status, k.calls!=null?`${k.calls} calls`:null, k.xp!=null?`${k.xp} XP`:null
+  ].filter(Boolean).map(x=>`<span class="tag">${esc(String(x))}</span>`).join('');
+  const links = k.links || (k.source_url ? [{label:'Source / site', url:k.source_url}] : []);
+  return `<div class="sm-key ${on?'seen':''}" data-sm-id="${esc(k.id)}">
+    <div class="sm-key-top">
+      <button class="action-check ${on?'on':''}" data-sm-check="${esc(k.id)}" title="Mark inspected">${on?'✓':''}</button>
+      <div class="sm-key-main">
+        <div class="sm-key-tier tier-${esc((k.tier||'Spark').toLowerCase())}">${esc(k.tier||'Spark')} · ${esc(String(k.power??0))}</div>
+        <div class="sm-key-name">${esc(k.name||k.slug)}</div>
+        <div class="sm-key-focus">${esc(k.focus||'')}</div>
+        ${smPowerBar(k.power)}
+        <div class="sm-key-meta">${meta}</div>
+        ${smSteps(k.steps)}
+        ${smLinks(links)}
+        ${evidence?`<ul class="sm-evidence">${evidence}</ul>`:''}
+        <div class="sm-key-origin">${esc(k.origin||'')}</div>
+      </div>
+    </div>
+    <div class="sm-key-foot">
+      ${path?`<code class="code-inline" title="${esc(path)}">${esc(path)}</code><button class="btn sm" data-copy="${esc(path)}">Copy path</button>`:''}
+      ${k.playbook?`<span class="sm-ref">log: ${esc(k.playbook)}</span>`:''}
+      ${k.pairsWith?`<span class="sm-ref">pairs: ${esc(k.pairsWith)}</span>`:''}
+    </div>
+  </div>`;
+}
+Views.skillmaster = function(){
+  const stats = KEYCHAIN.stats || {};
+  const total = stats.total || KEYCHAIN.keys.length || 0;
+  const byRing = stats.byRing || {};
+  const byTier = stats.byTier || {};
+  const mac = LOCAL_MAC();
+  const rings = ['All', ...Object.keys(KEYCHAIN.rings||{ darkhearts:1, playbook:1, catalog:1, 'cursor-plugins':1 })];
+  const tiers = ['All', ...SM_TIER_ORDER];
+  const ringChips = rings.map((r,i)=>`<button class="chip ${i===0?'active':''}" data-sm-ring="${esc(r)}">${esc(r)}${r!=='All'&&byRing[r]!=null?` · ${byRing[r]}`:''}</button>`).join('');
+  const tierChips = tiers.map((t,i)=>`<button class="chip ${i===0?'active':''}" data-sm-tier="${esc(t)}">${esc(t)}${t!=='All'&&byTier[t]!=null?` · ${byTier[t]}`:''}</button>`).join('');
+  const ringStats = Object.entries(byRing).map(([k,v])=>`<div class="stat"><div class="k">${esc(k)}</div><div class="v">${v}</div><div class="sub">keys</div></div>`).join('');
+  const fresh = KEYCHAIN.generated ? `Keychain · ${esc(KEYCHAIN.generated)}` : 'Keychain seed';
+  const refreshCmd = `cd ${mac.avidas||'/Users/ansom/Avidas'} && python3 scripts/refresh-keychain.py`;
+  const buildCmd = `cd ${mac.avidas||'/Users/ansom/Avidas'} && npm run build`;
+  return `
+    <div class="sm-hero">
+      <div>
+        <div class="sm-kicker">Keymaster · skills first · this Mac</div>
+        <h2>Skillmaster</h2>
+        <p>Every skill on the chain with <b>clear steps</b> and <b>site links</b>. Mint when an agent does a job more than once. Charter: <span class="kbd">docs/SKILLMASTER.md</span>. Ship lane always targets <span class="kbd">${esc(mac.home||'/Users/ansom')}</span> for now.</p>
+      </div>
+      <div class="sm-hero-stats">
+        <div class="stat"><div class="k">On chain</div><div class="v">${total}</div><div class="sub">${esc(KEYCHAIN.master||'skillmaster')}</div></div>
+        <div class="stat"><div class="k">DarkHearts</div><div class="v">${byRing.darkhearts||0}</div><div class="sub">owned / minted</div></div>
+        <div class="stat"><div class="k">Cursor</div><div class="v">${byRing['cursor-plugins']||0}</div><div class="sub">plugin skills</div></div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Local Mac lane</h2><span class="hint">${esc(mac.note||'this Mac only')}</span></div>
+    <div class="card sm-mac-lane">
+      <ol class="sm-mac-steps">
+        <li><b>Refresh keychain</b> — rebuild catalog + Cursor rings; keep DarkHearts steps/links.</li>
+        <li><b>Build / download</b> — on this Mac produce a new <span class="kbd">.dmg</span> (<span class="kbd">npm run build</span> or ship-notarized).</li>
+        <li><b>Open the new DMG</b> — copy newest dmg to Desktop and <span class="kbd">open</span> it.</li>
+      </ol>
+      <div class="sm-mac-actions">
+        <button class="btn primary" id="sm-refresh">Refresh keychain</button>
+        <button class="btn" id="sm-open-dmg">Open latest DMG on Desktop</button>
+        <button class="btn ghost" data-copy="${esc(refreshCmd)}">Copy refresh cmd</button>
+        <button class="btn ghost" data-copy="${esc(buildCmd)}">Copy build cmd</button>
+        <button class="btn ghost" data-goto="playbooks">Playbooks →</button>
+      </div>
+      <div class="sm-mac-paths">
+        <span class="kbd">${esc(mac.avidas||'/Users/ansom/Avidas')}</span>
+        <span class="kbd">${esc(mac.desktop||'/Users/ansom/Desktop')}</span>
+        <a class="sm-link" href="https://github.com/Sparkey333/Avidas" data-open="https://github.com/Sparkey333/Avidas">Avidas on GitHub ↗</a>
+        <a class="sm-link" href="https://github.com/Sparkey333/Avidas/pull/3" data-open="https://github.com/Sparkey333/Avidas/pull/3">Skillmaster PR ↗</a>
+      </div>
+      <div class="console sm-mac-console" id="sm-console"><span class="dim">Refresh / open output appears here (native Avidas on this Mac).</span></div>
+    </div>
+
+    <div class="section-head"><h2>Rings</h2><span class="hint">${fresh}</span></div>
+    <div class="stats" style="grid-template-columns:repeat(${Math.max(2,Object.keys(byRing).length||2)},1fr)">${ringStats||'<div class="muted">No rings loaded.</div>'}</div>
+    <div class="toolbar" style="margin-top:8px">
+      <input class="search" id="sm-search" placeholder="Search keys by name, focus, origin, path, link…" />
+      <button class="btn sm ghost" id="sm-sort-power">Sort by power</button>
+      <button class="btn sm ghost" data-sm-ring-jump="darkhearts">DarkHearts only</button>
+      <button class="btn sm ghost" data-goto="research">Armory research →</button>
+    </div>
+    <div class="chips" id="sm-rings" style="margin:12px 0 8px">${ringChips}</div>
+    <div class="chips" id="sm-tiers" style="margin-bottom:16px">${tierChips}</div>
+    <div class="section-head"><h2 id="sm-count"></h2><span class="hint">inspect checks persist locally</span></div>
+    <div class="sm-list" id="sm-list"></div>
+  `;
+};
+Views.after_skillmaster = function(){
+  let sortPower = true;
+  const con = document.getElementById('sm-console');
+  const log = (msg, cls)=>{
+    if(!con) return;
+    const s=document.createElement('div'); if(cls)s.className=cls; s.textContent=msg; con.appendChild(s); con.scrollTop=con.scrollHeight;
+  };
+  const render = ()=>{
+    const q = (document.getElementById('sm-search').value||'').toLowerCase();
+    const ring = document.querySelector('#sm-rings .chip.active')?.dataset.smRing || 'All';
+    const tier = document.querySelector('#sm-tiers .chip.active')?.dataset.smTier || 'All';
+    let items = (KEYCHAIN.keys||[]).filter(k=>{
+      const inRing = ring==='All' || k.ring===ring;
+      const inTier = tier==='All' || k.tier===tier;
+      const linkHay = (k.links||[]).map(l=>`${l.label||''} ${l.url||''}`).join(' ');
+      const stepHay = (k.steps||[]).map(s=>`${s.t||''} ${s.c||''}`).join(' ');
+      const hay = `${k.name} ${k.slug} ${k.focus} ${k.origin} ${k.path} ${k.macPath||''} ${k.family} ${k.id} ${linkHay} ${stepHay}`.toLowerCase();
+      return inRing && inTier && (!q || hay.includes(q));
+    });
+    items = items.slice().sort((a,b)=>{
+      if(sortPower) return (b.power||0)-(a.power||0) || String(a.name).localeCompare(String(b.name));
+      return String(a.name||'').localeCompare(String(b.name||''));
+    });
+    document.getElementById('sm-count').textContent = `${items.length} key${items.length===1?'':'s'}`;
+    document.getElementById('sm-list').innerHTML = items.map(smKeyCard).join('') || `<div class="empty"><div class="big">❖</div>No keys match. Refresh with <span class="kbd">python3 scripts/refresh-keychain.py</span>.</div>`;
+    document.querySelectorAll('[data-sm-check]').forEach(btn=>{
+      btn.onclick = ()=>{
+        const id = btn.dataset.smCheck;
+        const seen = Store.get('skillmasterSeen', {});
+        seen[id] = !seen[id];
+        Store.set('skillmasterSeen', seen);
+        render();
+      };
+    });
+    document.querySelectorAll('#sm-list [data-copy], .sm-mac-lane [data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+    document.querySelectorAll('#sm-list [data-open], .sm-mac-lane [data-open], #sm-list a.sm-link').forEach(b=>{
+      b.onclick=(e)=>{ e.preventDefault(); openExternal(b.dataset.open || b.getAttribute('href')); };
+    });
+  };
+  document.getElementById('sm-search').oninput = render;
+  document.getElementById('sm-sort-power').onclick = ()=>{ sortPower=!sortPower; document.getElementById('sm-sort-power').textContent = sortPower?'Sort by power':'Sort A–Z'; render(); };
+  document.querySelectorAll('#sm-rings .chip').forEach(c=>{
+    c.onclick = ()=>{ document.querySelectorAll('#sm-rings .chip').forEach(x=>x.classList.remove('active')); c.classList.add('active'); render(); };
+  });
+  document.querySelectorAll('#sm-tiers .chip').forEach(c=>{
+    c.onclick = ()=>{ document.querySelectorAll('#sm-tiers .chip').forEach(x=>x.classList.remove('active')); c.classList.add('active'); render(); };
+  });
+  document.querySelectorAll('[data-sm-ring-jump]').forEach(b=>{
+    b.onclick = ()=>{
+      const ring = b.dataset.smRingJump;
+      document.querySelectorAll('#sm-rings .chip').forEach(c=>{
+        c.classList.toggle('active', c.dataset.smRing===ring);
+      });
+      render();
+    };
+  });
+  document.getElementById('sm-refresh').onclick = async ()=>{
+    const b = document.getElementById('sm-refresh');
+    if(!Avidas.isTauri){
+      copy(`cd /Users/ansom/Avidas && python3 scripts/refresh-keychain.py`);
+      toast('Copied refresh cmd — run on this Mac (or open native Avidas)');
+      return;
+    }
+    b.disabled=true; log('\n◆ refresh_keychain…','ok');
+    try{
+      const r = await invoke('refresh_keychain');
+      log(r.output||r.message||'(no output)', r.ok?'ok':'err');
+      if(r.ok){ await loadKeychain(); toast('Keychain refreshed'); go('skillmaster'); return; }
+      toast(r.message||'Refresh failed','err');
+    }catch(e){ log('✗ '+(e.message||e),'err'); toast(String(e.message||e),'err'); }
+    b.disabled=false;
+  };
+  document.getElementById('sm-open-dmg').onclick = async ()=>{
+    const b = document.getElementById('sm-open-dmg');
+    const mac = LOCAL_MAC();
+    if(!Avidas.isTauri){
+      copy(`DMG=$(ls -t ${mac.avidas}/src-tauri/target/release/bundle/dmg/*.dmg 2>/dev/null | head -1); cp -f \"$DMG\" ${mac.desktop}/ && open \"${mac.desktop}/$(basename \"$DMG\")\"`);
+      toast('Copied open-DMG cmd — run on this Mac');
+      return;
+    }
+    b.disabled=true; log('\n◆ open_latest_dmg → Desktop…','ok');
+    try{
+      const r = await invoke('open_latest_dmg',{ dir: mac.avidas||'/Users/ansom/Avidas' });
+      log(r.output||r.message||'(no output)', r.ok?'ok':'err');
+      toast(r.ok?'Opened DMG on Desktop':(r.message||'Open failed'), r.ok?undefined:'err');
+    }catch(e){ log('✗ '+(e.message||e),'err'); toast(String(e.message||e),'err'); }
+    b.disabled=false;
+  };
+  // hero/mac lane external links
+  document.querySelectorAll('.sm-mac-lane [data-open]').forEach(b=>{
+    b.onclick=(e)=>{ e.preventDefault(); openExternal(b.dataset.open || b.getAttribute('href')); };
+  });
+  bindGoto();
+  render();
+};
 
 /* ---------------- KEY VAULT ---------------- */
 Views.vault = function(){
@@ -225,7 +452,7 @@ Views.pipeline = function(){
   return `
     <div class="field" style="max-width:560px">
       <label>Target app folder</label>
-      <input id="pipe-target" placeholder="/Users/ansom/SomeApp" value="${esc(target)}" />
+      <input id="pipe-target" placeholder="/Users/ansom/Avidas" value="${esc(target||'/Users/ansom/Avidas')}" />
     </div>
     <div class="pipe-steps" style="margin-top:14px">${steps}</div>
     <div class="section-head"><h2>Console</h2><button class="btn sm ghost" id="pipe-clear">Clear</button></div>
@@ -520,7 +747,7 @@ Views.settings = function(){
     <div class="grid cols-2">
       <div class="card">
         <h3>About Avidas</h3>
-        <div class="muted">The in-app command center for Claude Code power-ups, creative keys, and the ship pipeline. DarkHearts · Forge pillar · <span class="kbd">com.darkhearts.avidas</span> · v0.1.0.</div>
+        <div class="muted">The in-app command center for Claude Code power-ups, creative keys, Skillmaster keychain, and the ship pipeline. DarkHearts · Forge pillar · <span class="kbd">com.darkhearts.avidas</span> · v0.1.0.</div>
       </div>
       <div class="card">
         <h3>Anonymous usage</h3>

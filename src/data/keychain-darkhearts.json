@@ -1,0 +1,347 @@
+{
+  "localMac": {
+    "home": "/Users/ansom",
+    "avidas": "/Users/ansom/Avidas",
+    "desktop": "/Users/ansom/Desktop",
+    "claudeSkills": "/Users/ansom/.claude/skills",
+    "drydockApp": "/Users/ansom/Drydock/src-tauri/target/release/bundle/macos/Drydock.app",
+    "note": "All ship/open/refresh lanes target this local Mac for now."
+  },
+  "keys": [
+    {
+      "id": "dh/skillmaster",
+      "slug": "skillmaster",
+      "name": "Skillmaster",
+      "ring": "darkhearts",
+      "family": "meta",
+      "focus": "Inventory, rank, mint, and keep the skill keychain in order",
+      "origin": "Minted 2026-07-12 · cloud agent bc-49979b7b · Keymaster for skills",
+      "path": "skills/skillmaster/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/skillmaster/SKILL.md",
+      "status": "active",
+      "calls": 2,
+      "xp": 110,
+      "power": 98,
+      "tier": "Mythic",
+      "confidence": "high",
+      "evidence": [
+        "User charter: Skillmaster / keychain for repeated agent tasks",
+        "Scanned agent transcripts + Cursor plugin skills + Armory catalog"
+      ],
+      "steps": [
+        { "t": "Open Avidas → Skillmaster and scan rings (darkhearts first)" },
+        { "t": "On this Mac, refresh linked rings", "c": "cd /Users/ansom/Avidas && python3 scripts/refresh-keychain.py" },
+        { "t": "Mint any task an agent did more than once into skills/<slug>/SKILL.md" },
+        { "t": "Rebuild the app, then open the new DMG from Desktop", "c": "cd /Users/ansom/Avidas && npm run build && open \"$(ls -t src-tauri/target/release/bundle/dmg/*.dmg | head -1)\"" }
+      ],
+      "links": [
+        { "label": "Skillmaster charter", "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/SKILLMASTER.md" },
+        { "label": "Avidas repo", "url": "https://github.com/Sparkey333/Avidas" },
+        { "label": "Anthropic Agent Skills spec", "url": "https://github.com/anthropics/skills" },
+        { "label": "Claude Code plugins docs", "url": "https://code.claude.com/docs/en/discover-plugins" },
+        { "label": "This Skillmaster PR", "url": "https://github.com/Sparkey333/Avidas/pull/3" }
+      ]
+    },
+    {
+      "id": "dh/repo-setup",
+      "slug": "repo-setup",
+      "name": "Repo Setup",
+      "ring": "darkhearts",
+      "family": "shipping",
+      "focus": "git init → secret scan → private Sparkey333 GitHub backup",
+      "origin": "Fleet standard · Avidas case study 2026-06-30",
+      "path": "skills/repo-setup/SKILL.md",
+      "macPath": "/Users/ansom/.claude/skills/repo-setup/",
+      "playbook": "docs/CASE-STUDY-repo-setup.md",
+      "status": "active",
+      "calls": 12,
+      "xp": 86,
+      "power": 88,
+      "tier": "Masterwork",
+      "confidence": "high",
+      "evidence": [
+        "Referenced by Pipeline Setup stage",
+        "Playbooks → Repo Setup"
+      ],
+      "steps": [
+        { "t": "Init on main if needed", "c": "git -C \"$APP\" rev-parse --git-dir 2>/dev/null || git -C \"$APP\" init -b main" },
+        { "t": "Stage, then scan EXACTLY what will commit", "c": "git -C \"$APP\" add -A && git -C \"$APP\" status --short" },
+        { "t": "Commit with co-author trailer", "c": "git -C \"$APP\" commit -m \"$NAME v0.1.0 — initial import\"" },
+        { "t": "Create PRIVATE repo + push", "c": "gh repo create \"$NAME\" --private --source=\"$APP\" --remote=origin --push" },
+        { "t": "Verify private", "c": "gh repo view \"Sparkey333/$NAME\" --json visibility,isPrivate,url" }
+      ],
+      "links": [
+        { "label": "Case study (repo)", "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-repo-setup.md" },
+        { "label": "GitHub CLI docs", "url": "https://cli.github.com/manual/gh_repo_create" },
+        { "label": "Sparkey333 on GitHub", "url": "https://github.com/Sparkey333" },
+        { "label": "gh auth login", "url": "https://cli.github.com/manual/gh_auth_login" }
+      ]
+    },
+    {
+      "id": "dh/ship-notarized",
+      "slug": "ship-notarized",
+      "name": "Ship & Notarized",
+      "ring": "darkhearts",
+      "family": "shipping",
+      "focus": "Developer-ID build → notarytool → staple → Gatekeeper-accepted dmg on this Mac",
+      "origin": "Fleet #1 ship gate · Vacuum v0.5.2 2026-06-29",
+      "path": "skills/ship-notarized/SKILL.md",
+      "macPath": "/Users/ansom/.claude/skills/ship-notarized/",
+      "playbook": "docs/CASE-STUDY-ship-notarize.md",
+      "status": "active",
+      "calls": 18,
+      "xp": 94,
+      "power": 92,
+      "tier": "Masterwork",
+      "confidence": "high",
+      "evidence": [
+        "doctor.sh + ship.sh on Mac",
+        "Drydock runs this across the fleet"
+      ],
+      "steps": [
+        { "t": "Preflight (read-only) on this Mac", "c": "/Users/ansom/.claude/skills/ship-notarized/scripts/doctor.sh" },
+        { "t": "Ship one app (build → sign → notarize → staple)", "c": "/Users/ansom/.claude/skills/ship-notarized/scripts/ship.sh /Users/ansom/Avidas" },
+        { "t": "Copy newest DMG to Desktop and open it", "c": "DMG=$(ls -t /Users/ansom/Avidas/src-tauri/target/release/bundle/dmg/*.dmg | head -1); cp \"$DMG\" /Users/ansom/Desktop/ && open \"/Users/ansom/Desktop/$(basename \"$DMG\")\"" },
+        { "t": "Verify Gatekeeper accepts it", "c": "spctl -a -t open --context context:primary-signature -v \"/Users/ansom/Desktop/$(ls -t /Users/ansom/Desktop/*.dmg | head -1 | xargs basename)\"" }
+      ],
+      "links": [
+        { "label": "Case study (ship)", "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-ship-notarize.md" },
+        { "label": "Apple notarizing macOS software", "url": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution" },
+        { "label": "notarytool", "url": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/customizing_the_notarization_workflow" },
+        { "label": "Tauri macOS bundling", "url": "https://v2.tauri.app/distribute/macos-application-bundle/" },
+        { "label": "Apple Developer Program", "url": "https://developer.apple.com/programs/" }
+      ]
+    },
+    {
+      "id": "dh/cursor-cloud-archaeology",
+      "slug": "cursor-cloud-archaeology",
+      "name": "Cursor Cloud Archaeology",
+      "ring": "darkhearts",
+      "family": "agents",
+      "focus": "Recover prior Cursor Cloud agent context via MCP list/fetch/summarize",
+      "origin": "Minted from repeated MCP archaeology on Avidas cloud runs",
+      "path": "skills/cursor-cloud-archaeology/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/cursor-cloud-archaeology/SKILL.md",
+      "status": "minted",
+      "calls": 3,
+      "xp": 42,
+      "power": 58,
+      "tier": "Flame",
+      "confidence": "high",
+      "evidence": [
+        "list-cloud-agents + batch-fetch-details on multiple runs"
+      ],
+      "steps": [
+        { "t": "Open the current cloud agent run page" },
+        { "t": "List related agents (MCP: cursor-cloud → list-cloud-agents)" },
+        { "t": "Batch-fetch transcripts + diffs for prior bcIds" },
+        { "t": "Summarize via subagents — never dump full transcript.json" },
+        { "t": "Mint any repeated task into a Skillmaster key" }
+      ],
+      "links": [
+        { "label": "Cursor Agents", "url": "https://cursor.com/agents" },
+        { "label": "This run (Skillmaster)", "url": "https://cursor.com/agents/bc-49979b7b-313c-4759-a133-3c17d54708c8" },
+        { "label": "Prior: mission refine", "url": "https://cursor.com/agents/bc-38d8039c-abea-445d-b6fd-f5a16a67b287" },
+        { "label": "Prior: env setup", "url": "https://cursor.com/agents/bc-25132250-9758-4b7e-882d-280a152976d6" },
+        { "label": "Cursor docs", "url": "https://cursor.com/docs" }
+      ]
+    },
+    {
+      "id": "dh/reconstruct-product-brief",
+      "slug": "reconstruct-product-brief",
+      "name": "Reconstruct Product Brief",
+      "ring": "darkhearts",
+      "family": "product",
+      "focus": "Rebuild product purpose from repo artifacts when chat history is missing",
+      "origin": "Minted from bc-38d8039c turn 0",
+      "path": "skills/reconstruct-product-brief/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/reconstruct-product-brief/SKILL.md",
+      "status": "minted",
+      "calls": 2,
+      "xp": 36,
+      "power": 52,
+      "tier": "Flame",
+      "confidence": "high",
+      "steps": [
+        { "t": "Read README, tauri.conf.json, package.json, case studies" },
+        { "t": "Diff early commits vs current copy for mission drift" },
+        { "t": "Optionally run cursor-cloud-archaeology for prior agent goals" },
+        { "t": "Write MISSION.md, then align README + in-app copy" }
+      ],
+      "links": [
+        { "label": "Avidas README", "url": "https://github.com/Sparkey333/Avidas/blob/main/README.md" },
+        { "label": "Avidas commits", "url": "https://github.com/Sparkey333/Avidas/commits/main" },
+        { "label": "Tauri config reference", "url": "https://v2.tauri.app/reference/config/" }
+      ]
+    },
+    {
+      "id": "dh/darkhearts-mission-altitude",
+      "slug": "darkhearts-mission-altitude",
+      "name": "DarkHearts Mission Altitude",
+      "ring": "darkhearts",
+      "family": "product",
+      "focus": "Keep Forge (Avidas) vs Drydock ship/sell altitude consistent",
+      "origin": "Minted from bc-38d8039c mission refine",
+      "path": "skills/darkhearts-mission-altitude/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/darkhearts-mission-altitude/SKILL.md",
+      "status": "minted",
+      "calls": 2,
+      "xp": 40,
+      "power": 55,
+      "tier": "Flame",
+      "confidence": "high",
+      "steps": [
+        { "t": "State what Avidas owns (Armory, Vault, Skillmaster, Research)" },
+        { "t": "State what Drydock owns (real notarize, landing, storefront, revenue)" },
+        { "t": "Keep Pipeline Notarize/Ship as inspect/copy only — no Apple creds in Avidas" },
+        { "t": "Point playbooks at ~/.claude/skills and the Drydock connector on this Mac" }
+      ],
+      "links": [
+        { "label": "Avidas repo", "url": "https://github.com/Sparkey333/Avidas" },
+        { "label": "Vacuum site (Drydock-published)", "url": "https://github.com/Sparkey333/vacuum-site" },
+        { "label": "Tauri distribute", "url": "https://v2.tauri.app/distribute/" }
+      ]
+    },
+    {
+      "id": "dh/tauri-linux-cloud-dev",
+      "slug": "tauri-linux-cloud-dev",
+      "name": "Tauri Linux Cloud Dev",
+      "ring": "darkhearts",
+      "family": "dev-env",
+      "focus": "Bootstrap Tauri 2 on Cursor Cloud Linux (deps, rustup, DISPLAY=:1)",
+      "origin": "Minted from bc-25132250 setup agent",
+      "path": "skills/tauri-linux-cloud-dev/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/tauri-linux-cloud-dev/SKILL.md",
+      "status": "minted",
+      "calls": 2,
+      "xp": 48,
+      "power": 62,
+      "tier": "Forge",
+      "confidence": "high",
+      "steps": [
+        { "t": "Install WebKitGTK / Tauri Linux build deps" },
+        { "t": "rustup update stable (edition-2024 lockfiles need recent Rust)" },
+        { "t": "npm install && DISPLAY=:1 npm run dev" },
+        { "t": "Prove IPC (Pipeline setup + Key Vault), write AGENTS.md" },
+        { "t": "Do not fake notarize on Linux — hand that to ship-notarized on this Mac" }
+      ],
+      "links": [
+        { "label": "Tauri prerequisites", "url": "https://v2.tauri.app/start/prerequisites/" },
+        { "label": "rustup", "url": "https://rustup.rs/" },
+        { "label": "Cursor Cloud agents", "url": "https://cursor.com/docs/cloud-agent" }
+      ]
+    },
+    {
+      "id": "dh/armory-catalog-research",
+      "slug": "armory-catalog-research",
+      "name": "Armory Catalog Research",
+      "ring": "darkhearts",
+      "family": "research",
+      "focus": "Refresh verified catalog.json for the Armory research engine",
+      "origin": "Built into Avidas Research view + claude_research",
+      "path": "skills/armory-catalog-research/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/armory-catalog-research/SKILL.md",
+      "status": "active",
+      "calls": 4,
+      "xp": 50,
+      "power": 64,
+      "tier": "Forge",
+      "confidence": "high",
+      "steps": [
+        { "t": "In Avidas → Research, click Refresh catalog via Claude (on this Mac)" },
+        { "t": "Or copy the research prompt and run claude -p against /Users/ansom/Avidas" },
+        { "t": "Verify listings, write src/data/catalog.json" },
+        { "t": "Refresh Skillmaster rings", "c": "cd /Users/ansom/Avidas && python3 scripts/refresh-keychain.py" }
+      ],
+      "links": [
+        { "label": "Claude plugins directory", "url": "https://claude.com/plugins" },
+        { "label": "anthropics/skills", "url": "https://github.com/anthropics/skills" },
+        { "label": "claudemarketplaces.com", "url": "https://claudemarketplaces.com/" },
+        { "label": "Discover plugins docs", "url": "https://code.claude.com/docs/en/discover-plugins" }
+      ]
+    },
+    {
+      "id": "dh/sibling-fleet-locator",
+      "slug": "sibling-fleet-locator",
+      "name": "Sibling Fleet Locator",
+      "ring": "darkhearts",
+      "family": "fleet",
+      "focus": "Find/hand off to Drydock and other DarkHearts sibling apps on this Mac",
+      "origin": "Minted from bc-25132250 Drydock search + Playbooks connector",
+      "path": "skills/sibling-fleet-locator/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/sibling-fleet-locator/SKILL.md",
+      "status": "minted",
+      "calls": 2,
+      "xp": 28,
+      "power": 44,
+      "tier": "Flame",
+      "confidence": "medium",
+      "steps": [
+        { "t": "Try in-app Drydock connector (Playbooks / Pipeline)" },
+        { "t": "Open local Drydock.app on this Mac", "c": "open /Users/ansom/Drydock/src-tauri/target/release/bundle/macos/Drydock.app" },
+        { "t": "If missing, list Sparkey333 repos", "c": "gh repo list Sparkey333 --limit 100" },
+        { "t": "Report honestly if the sibling is not on this machine" }
+      ],
+      "links": [
+        { "label": "Sparkey333 repos", "url": "https://github.com/Sparkey333?tab=repositories" },
+        { "label": "vacuum-site", "url": "https://github.com/Sparkey333/vacuum-site" },
+        { "label": "Avidas Playbooks (ship hand-off)", "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-ship-notarize.md" }
+      ]
+    }
+  ],
+  "playbooks": [
+    {
+      "id": "pb/repo-setup",
+      "slug": "playbook-repo-setup",
+      "name": "Playbook · Repo Setup",
+      "ring": "playbook",
+      "family": "shipping",
+      "focus": "In-app playbook UI paired with dh/repo-setup",
+      "origin": "Avidas Playbooks view",
+      "path": "docs/CASE-STUDY-repo-setup.md",
+      "macPath": "/Users/ansom/Avidas/docs/CASE-STUDY-repo-setup.md",
+      "pairsWith": "dh/repo-setup",
+      "status": "active",
+      "calls": 8,
+      "xp": 40,
+      "power": 70,
+      "tier": "Forge",
+      "confidence": "high",
+      "steps": [
+        { "t": "Open Avidas → Playbooks → Repo Setup" },
+        { "t": "Copy commands or open the full case-study log on this Mac" }
+      ],
+      "links": [
+        { "label": "Case study", "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-repo-setup.md" },
+        { "label": "gh repo create", "url": "https://cli.github.com/manual/gh_repo_create" }
+      ]
+    },
+    {
+      "id": "pb/ship-notarize",
+      "slug": "playbook-ship-notarize",
+      "name": "Playbook · Ship & Notarize",
+      "ring": "playbook",
+      "family": "shipping",
+      "focus": "In-app playbook UI paired with dh/ship-notarized + Drydock connector",
+      "origin": "Avidas Playbooks view",
+      "path": "docs/CASE-STUDY-ship-notarize.md",
+      "macPath": "/Users/ansom/Avidas/docs/CASE-STUDY-ship-notarize.md",
+      "pairsWith": "dh/ship-notarized",
+      "status": "active",
+      "calls": 10,
+      "xp": 44,
+      "power": 74,
+      "tier": "Forge",
+      "confidence": "high",
+      "steps": [
+        { "t": "Open Avidas → Playbooks → Ship & Notarize" },
+        { "t": "Run doctor/ship on this Mac, or hand off to Drydock" },
+        { "t": "After download/build, open the new DMG from Desktop" }
+      ],
+      "links": [
+        { "label": "Case study", "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-ship-notarize.md" },
+        { "label": "Apple notarization", "url": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution" }
+      ]
+    }
+  ]
+}

@@ -167,7 +167,7 @@ fn shell_for(stage: &str, dir: &str) -> Option<String> {
             "cd {d} && APP=$(ls -dt src-tauri/target/release/bundle/macos/*.app 2>/dev/null | head -1); echo \"app: ${{APP:-none built}}\"; if [ -n \"$APP\" ]; then codesign -dv --verbose=2 \"$APP\" 2>&1; echo '— gatekeeper —'; spctl -a -vvv \"$APP\" 2>&1; fi; echo; echo 'For real Developer-ID notarize + staple, run the ship-notarized skill (Keychain notarytool profile; no creds stored in Avidas).'"
         ),
         "ship" => format!(
-            "cd {d} && DMG=$(ls -t src-tauri/target/release/bundle/dmg/*.dmg 2>/dev/null | head -1); if [ -n \"$DMG\" ]; then cp \"$DMG\" \"$HOME/Desktop/\" && echo \"Copied $(basename \"$DMG\") to Desktop\" && open \"$HOME/Desktop/$(basename \"$DMG\")\"; else echo 'No .dmg yet. Build first (npm run tauri build), then re-run Ship.'; fi"
+            "cd {d} && DMG=$(ls -t src-tauri/target/release/bundle/dmg/*.dmg 2>/dev/null | head -1); if [ -n \"$DMG\" ]; then cp -f \"$DMG\" \"$HOME/Desktop/\" && echo \"Copied $(basename \"$DMG\") to Desktop\" && open \"$HOME/Desktop/$(basename \"$DMG\")\" && echo \"Opened on this Mac Desktop\"; else echo 'No .dmg yet. On this Mac: npm run build (or ship-notarized), then re-run Ship / Open latest DMG.'; fi"
         ),
         _ => return None,
     })
@@ -248,6 +248,86 @@ async fn claude_research(prompt: String) -> Value {
     }
 }
 
+/// Local-Mac Skillmaster lane: refresh keychain.json from darkhearts + catalog +
+/// any Cursor plugin cache present on this machine.
+#[tauri::command]
+async fn refresh_keychain() -> Value {
+    let home = std::env::var("HOME").unwrap_or_else(|_| "/Users/ansom".into());
+    let proj = format!("{}/Avidas", home);
+    let script = format!("{}/scripts/refresh-keychain.py", proj);
+    if !std::path::Path::new(&script).exists() {
+        return err(format!(
+            "refresh script not found at {} — open Avidas on this Mac (/Users/ansom/Avidas)",
+            script
+        ));
+    }
+    let joined = tauri::async_runtime::spawn_blocking(move || {
+        Command::new("python3")
+            .arg(&script)
+            .current_dir(&proj)
+            .output()
+    })
+    .await;
+    match joined {
+        Ok(Ok(out)) => {
+            let mut s = String::from_utf8_lossy(&out.stdout).to_string();
+            let e = String::from_utf8_lossy(&out.stderr);
+            if !e.trim().is_empty() {
+                s.push('\n');
+                s.push_str(&e);
+            }
+            json!({
+                "ok": out.status.success(),
+                "message": if out.status.success() { "keychain refreshed".to_string() } else { "refresh failed".to_string() },
+                "output": s.trim().to_string()
+            })
+        }
+        Ok(Err(e)) => err(format!("spawn failed: {}", e)),
+        Err(e) => err(format!("join failed: {}", e)),
+    }
+}
+
+/// Local-Mac ship lane: find newest .dmg under the target app (default ~/Avidas),
+/// copy it to ~/Desktop, and `open` it. Always this Mac for now.
+#[tauri::command]
+async fn open_latest_dmg(dir: Option<String>) -> Value {
+    let home = std::env::var("HOME").unwrap_or_else(|_| "/Users/ansom".into());
+    let target = dir
+        .filter(|d| !d.trim().is_empty())
+        .unwrap_or_else(|| format!("{}/Avidas", home));
+    let desktop = format!("{}/Desktop", home);
+    let cmd = format!(
+        "set -e; APP={}; DESK={}; \
+DMG=$(ls -t \"$APP\"/src-tauri/target/release/bundle/dmg/*.dmg 2>/dev/null | head -1); \
+if [ -z \"$DMG\" ]; then DMG=$(ls -t \"$DESK\"/*.dmg 2>/dev/null | head -1); fi; \
+if [ -z \"$DMG\" ]; then echo \"No .dmg found under $APP/src-tauri/target/release/bundle/dmg or Desktop. Build/notarize on this Mac first.\"; exit 1; fi; \
+mkdir -p \"$DESK\"; BASE=$(basename \"$DMG\"); cp -f \"$DMG\" \"$DESK/$BASE\"; \
+echo \"Copied $BASE → $DESK/$BASE\"; open \"$DESK/$BASE\"; echo \"Opened $DESK/$BASE\"",
+        shell_escape(&target),
+        shell_escape(&desktop)
+    );
+    let joined =
+        tauri::async_runtime::spawn_blocking(move || Command::new("sh").arg("-lc").arg(&cmd).output())
+            .await;
+    match joined {
+        Ok(Ok(out)) => {
+            let mut s = String::from_utf8_lossy(&out.stdout).to_string();
+            let e = String::from_utf8_lossy(&out.stderr);
+            if !e.trim().is_empty() {
+                s.push('\n');
+                s.push_str(&e);
+            }
+            json!({
+                "ok": out.status.success(),
+                "message": if out.status.success() { "opened DMG on Desktop".to_string() } else { "open DMG failed".to_string() },
+                "output": s.trim().to_string()
+            })
+        }
+        Ok(Err(e)) => err(format!("spawn failed: {}", e)),
+        Err(e) => err(format!("join failed: {}", e)),
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -267,7 +347,9 @@ pub fn run() {
             gen_image,
             run_stage,
             os_open,
-            claude_research
+            claude_research,
+            refresh_keychain,
+            open_latest_dmg
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
