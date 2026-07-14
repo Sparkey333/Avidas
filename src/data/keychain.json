@@ -1,9 +1,17 @@
 {
-  "version": 1,
+  "version": 2,
   "master": "skillmaster",
-  "generated": "2026-07-12",
-  "note": "DarkHearts + playbook keys preserved; catalog & cursor-plugins refreshed.",
+  "generated": "2026-07-14",
   "charter": "docs/SKILLMASTER.md",
+  "localMac": {
+    "home": "/Users/ansom",
+    "avidas": "/Users/ansom/Avidas",
+    "desktop": "/Users/ansom/Desktop",
+    "claudeSkills": "/Users/ansom/.claude/skills",
+    "drydockApp": "/Users/ansom/Drydock/src-tauri/target/release/bundle/macos/Drydock.app",
+    "note": "All ship/open/refresh lanes target this local Mac for now."
+  },
+  "note": "DarkHearts from keychain-darkhearts.json; catalog & cursor-plugins refreshed with steps + links.",
   "rings": {
     "darkhearts": "Owned / minted skills under skills/ or ~/.claude/skills/",
     "playbook": "In-app playbooks paired with a skill",
@@ -26,18 +34,58 @@
       "ring": "darkhearts",
       "family": "meta",
       "focus": "Inventory, rank, mint, and keep the skill keychain in order",
-      "origin": "Minted 2026-07-12 \u00b7 cloud agent bc-49979b7b (Ai skill catalog) \u00b7 role = Keymaster for skills",
+      "origin": "Minted 2026-07-12 \u00b7 cloud agent bc-49979b7b \u00b7 Keymaster for skills",
       "path": "skills/skillmaster/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/skillmaster/SKILL.md",
       "status": "active",
-      "calls": 1,
-      "xp": 100,
+      "calls": 2,
+      "xp": 110,
       "power": 98,
       "tier": "Mythic",
       "confidence": "high",
       "evidence": [
         "User charter: Skillmaster / keychain for repeated agent tasks",
-        "Scanned agent transcripts + 103 Cursor plugin skills + Armory catalog"
-      ]
+        "Scanned agent transcripts + Cursor plugin skills + Armory catalog"
+      ],
+      "steps": [
+        {
+          "t": "Open Avidas \u2192 Skillmaster and scan rings (darkhearts first)"
+        },
+        {
+          "t": "On this Mac, refresh linked rings",
+          "c": "cd /Users/ansom/Avidas && python3 scripts/refresh-keychain.py"
+        },
+        {
+          "t": "Mint any task an agent did more than once into skills/<slug>/SKILL.md"
+        },
+        {
+          "t": "Rebuild the app, then open the new DMG from Desktop",
+          "c": "cd /Users/ansom/Avidas && npm run build && open \"$(ls -t src-tauri/target/release/bundle/dmg/*.dmg | head -1)\""
+        }
+      ],
+      "links": [
+        {
+          "label": "Skillmaster charter",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/SKILLMASTER.md"
+        },
+        {
+          "label": "Avidas repo",
+          "url": "https://github.com/Sparkey333/Avidas"
+        },
+        {
+          "label": "Anthropic Agent Skills spec",
+          "url": "https://github.com/anthropics/skills"
+        },
+        {
+          "label": "Claude Code plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        },
+        {
+          "label": "This Skillmaster PR",
+          "url": "https://github.com/Sparkey333/Avidas/pull/3"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
     },
     {
       "id": "dh/repo-setup",
@@ -46,9 +94,9 @@
       "ring": "darkhearts",
       "family": "shipping",
       "focus": "git init \u2192 secret scan \u2192 private Sparkey333 GitHub backup",
-      "origin": "Fleet standard \u00b7 Avidas case study 2026-06-30 \u00b7 ~/.claude/skills/repo-setup/",
+      "origin": "Fleet standard \u00b7 Avidas case study 2026-06-30",
       "path": "skills/repo-setup/SKILL.md",
-      "macPath": "~/.claude/skills/repo-setup/",
+      "macPath": "/Users/ansom/.claude/skills/repo-setup/",
       "playbook": "docs/CASE-STUDY-repo-setup.md",
       "status": "active",
       "calls": 12,
@@ -58,9 +106,49 @@
       "confidence": "high",
       "evidence": [
         "Referenced by Pipeline Setup stage",
-        "Playbooks \u2192 Repo Setup",
-        "Standing rule for every new DarkHearts project"
-      ]
+        "Playbooks \u2192 Repo Setup"
+      ],
+      "steps": [
+        {
+          "t": "Init on main if needed",
+          "c": "git -C \"$APP\" rev-parse --git-dir 2>/dev/null || git -C \"$APP\" init -b main"
+        },
+        {
+          "t": "Stage, then scan EXACTLY what will commit",
+          "c": "git -C \"$APP\" add -A && git -C \"$APP\" status --short"
+        },
+        {
+          "t": "Commit with co-author trailer",
+          "c": "git -C \"$APP\" commit -m \"$NAME v0.1.0 \u2014 initial import\""
+        },
+        {
+          "t": "Create PRIVATE repo + push",
+          "c": "gh repo create \"$NAME\" --private --source=\"$APP\" --remote=origin --push"
+        },
+        {
+          "t": "Verify private",
+          "c": "gh repo view \"Sparkey333/$NAME\" --json visibility,isPrivate,url"
+        }
+      ],
+      "links": [
+        {
+          "label": "Case study (repo)",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-repo-setup.md"
+        },
+        {
+          "label": "GitHub CLI docs",
+          "url": "https://cli.github.com/manual/gh_repo_create"
+        },
+        {
+          "label": "Sparkey333 on GitHub",
+          "url": "https://github.com/Sparkey333"
+        },
+        {
+          "label": "gh auth login",
+          "url": "https://cli.github.com/manual/gh_auth_login"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
     },
     {
       "id": "dh/ship-notarized",
@@ -68,10 +156,10 @@
       "name": "Ship & Notarized",
       "ring": "darkhearts",
       "family": "shipping",
-      "focus": "Developer-ID build \u2192 notarytool \u2192 staple \u2192 Gatekeeper-accepted dmg",
-      "origin": "Fleet #1 ship gate \u00b7 Vacuum v0.5.2 2026-06-29 \u00b7 ~/.claude/skills/ship-notarized/",
+      "focus": "Developer-ID build \u2192 notarytool \u2192 staple \u2192 Gatekeeper-accepted dmg on this Mac",
+      "origin": "Fleet #1 ship gate \u00b7 Vacuum v0.5.2 2026-06-29",
       "path": "skills/ship-notarized/SKILL.md",
-      "macPath": "~/.claude/skills/ship-notarized/",
+      "macPath": "/Users/ansom/.claude/skills/ship-notarized/",
       "playbook": "docs/CASE-STUDY-ship-notarize.md",
       "status": "active",
       "calls": 18,
@@ -80,10 +168,50 @@
       "tier": "Masterwork",
       "confidence": "high",
       "evidence": [
-        "doctor.sh + ship.sh are source of truth on Mac",
-        "Drydock runs this across the fleet",
-        "Avidas Playbooks connector"
-      ]
+        "doctor.sh + ship.sh on Mac",
+        "Drydock runs this across the fleet"
+      ],
+      "steps": [
+        {
+          "t": "Preflight (read-only) on this Mac",
+          "c": "/Users/ansom/.claude/skills/ship-notarized/scripts/doctor.sh"
+        },
+        {
+          "t": "Ship one app (build \u2192 sign \u2192 notarize \u2192 staple)",
+          "c": "/Users/ansom/.claude/skills/ship-notarized/scripts/ship.sh /Users/ansom/Avidas"
+        },
+        {
+          "t": "Copy newest DMG to Desktop and open it",
+          "c": "DMG=$(ls -t /Users/ansom/Avidas/src-tauri/target/release/bundle/dmg/*.dmg | head -1); cp \"$DMG\" /Users/ansom/Desktop/ && open \"/Users/ansom/Desktop/$(basename \"$DMG\")\""
+        },
+        {
+          "t": "Verify Gatekeeper accepts it",
+          "c": "spctl -a -t open --context context:primary-signature -v \"/Users/ansom/Desktop/$(ls -t /Users/ansom/Desktop/*.dmg | head -1 | xargs basename)\""
+        }
+      ],
+      "links": [
+        {
+          "label": "Case study (ship)",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-ship-notarize.md"
+        },
+        {
+          "label": "Apple notarizing macOS software",
+          "url": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution"
+        },
+        {
+          "label": "notarytool",
+          "url": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution/customizing_the_notarization_workflow"
+        },
+        {
+          "label": "Tauri macOS bundling",
+          "url": "https://v2.tauri.app/distribute/macos-application-bundle/"
+        },
+        {
+          "label": "Apple Developer Program",
+          "url": "https://developer.apple.com/programs/"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
     },
     {
       "id": "dh/cursor-cloud-archaeology",
@@ -92,8 +220,9 @@
       "ring": "darkhearts",
       "family": "agents",
       "focus": "Recover prior Cursor Cloud agent context via MCP list/fetch/summarize",
-      "origin": "Minted from repeated MCP archaeology on bc-38d8039c + bc-49979b7b (2026-07-12)",
+      "origin": "Minted from repeated MCP archaeology on Avidas cloud runs",
       "path": "skills/cursor-cloud-archaeology/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/cursor-cloud-archaeology/SKILL.md",
       "status": "minted",
       "calls": 3,
       "xp": 42,
@@ -101,13 +230,48 @@
       "tier": "Flame",
       "confidence": "high",
       "evidence": [
-        "list-cloud-agents + batch-fetch-details used on multiple Avidas runs",
-        "Transcripts summarized via subagents under /tmp/cursor/cloud-agent-transcripts/"
+        "list-cloud-agents + batch-fetch-details on multiple runs"
       ],
-      "agents": [
-        "bc-38d8039c-abea-445d-b6fd-f5a16a67b287",
-        "bc-49979b7b-313c-4759-a133-3c17d54708c8"
-      ]
+      "steps": [
+        {
+          "t": "Open the current cloud agent run page"
+        },
+        {
+          "t": "List related agents (MCP: cursor-cloud \u2192 list-cloud-agents)"
+        },
+        {
+          "t": "Batch-fetch transcripts + diffs for prior bcIds"
+        },
+        {
+          "t": "Summarize via subagents \u2014 never dump full transcript.json"
+        },
+        {
+          "t": "Mint any repeated task into a Skillmaster key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Cursor Agents",
+          "url": "https://cursor.com/agents"
+        },
+        {
+          "label": "This run (Skillmaster)",
+          "url": "https://cursor.com/agents/bc-49979b7b-313c-4759-a133-3c17d54708c8"
+        },
+        {
+          "label": "Prior: mission refine",
+          "url": "https://cursor.com/agents/bc-38d8039c-abea-445d-b6fd-f5a16a67b287"
+        },
+        {
+          "label": "Prior: env setup",
+          "url": "https://cursor.com/agents/bc-25132250-9758-4b7e-882d-280a152976d6"
+        },
+        {
+          "label": "Cursor docs",
+          "url": "https://cursor.com/docs"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
     },
     {
       "id": "dh/reconstruct-product-brief",
@@ -116,20 +280,44 @@
       "ring": "darkhearts",
       "family": "product",
       "focus": "Rebuild product purpose from repo artifacts when chat history is missing",
-      "origin": "Minted from bc-38d8039c turn 0 (Avidas repo purpose improvements)",
+      "origin": "Minted from bc-38d8039c turn 0",
       "path": "skills/reconstruct-product-brief/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/reconstruct-product-brief/SKILL.md",
       "status": "minted",
       "calls": 2,
       "xp": 36,
       "power": 52,
       "tier": "Flame",
       "confidence": "high",
-      "evidence": [
-        "Recovered Avidas intent from README/tauri.conf/case studies when prompt history missing"
+      "steps": [
+        {
+          "t": "Read README, tauri.conf.json, package.json, case studies"
+        },
+        {
+          "t": "Diff early commits vs current copy for mission drift"
+        },
+        {
+          "t": "Optionally run cursor-cloud-archaeology for prior agent goals"
+        },
+        {
+          "t": "Write MISSION.md, then align README + in-app copy"
+        }
       ],
-      "agents": [
-        "bc-38d8039c-abea-445d-b6fd-f5a16a67b287"
-      ]
+      "links": [
+        {
+          "label": "Avidas README",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/README.md"
+        },
+        {
+          "label": "Avidas commits",
+          "url": "https://github.com/Sparkey333/Avidas/commits/main"
+        },
+        {
+          "label": "Tauri config reference",
+          "url": "https://v2.tauri.app/reference/config/"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
     },
     {
       "id": "dh/darkhearts-mission-altitude",
@@ -137,21 +325,45 @@
       "name": "DarkHearts Mission Altitude",
       "ring": "darkhearts",
       "family": "product",
-      "focus": "Keep Forge (Avidas) vs Drydock ship/sell altitude consistent in docs and UI",
-      "origin": "Minted from bc-38d8039c mission refine across README/playbooks/Pipeline hand-off",
+      "focus": "Keep Forge (Avidas) vs Drydock ship/sell altitude consistent",
+      "origin": "Minted from bc-38d8039c mission refine",
       "path": "skills/darkhearts-mission-altitude/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/darkhearts-mission-altitude/SKILL.md",
       "status": "minted",
       "calls": 2,
       "xp": 40,
       "power": 55,
       "tier": "Flame",
       "confidence": "high",
-      "evidence": [
-        "Repeated altitude language across docs, nav, and Drydock connector"
+      "steps": [
+        {
+          "t": "State what Avidas owns (Armory, Vault, Skillmaster, Research)"
+        },
+        {
+          "t": "State what Drydock owns (real notarize, landing, storefront, revenue)"
+        },
+        {
+          "t": "Keep Pipeline Notarize/Ship as inspect/copy only \u2014 no Apple creds in Avidas"
+        },
+        {
+          "t": "Point playbooks at ~/.claude/skills and the Drydock connector on this Mac"
+        }
       ],
-      "agents": [
-        "bc-38d8039c-abea-445d-b6fd-f5a16a67b287"
-      ]
+      "links": [
+        {
+          "label": "Avidas repo",
+          "url": "https://github.com/Sparkey333/Avidas"
+        },
+        {
+          "label": "Vacuum site (Drydock-published)",
+          "url": "https://github.com/Sparkey333/vacuum-site"
+        },
+        {
+          "label": "Tauri distribute",
+          "url": "https://v2.tauri.app/distribute/"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
     },
     {
       "id": "dh/tauri-linux-cloud-dev",
@@ -159,21 +371,48 @@
       "name": "Tauri Linux Cloud Dev",
       "ring": "darkhearts",
       "family": "dev-env",
-      "focus": "Bootstrap Tauri 2 on Cursor Cloud Linux (deps, rustup, DISPLAY=:1, AGENTS.md)",
-      "origin": "Minted from bc-25132250 Development environment setup (full successful bootstrap)",
+      "focus": "Bootstrap Tauri 2 on Cursor Cloud Linux (deps, rustup, DISPLAY=:1)",
+      "origin": "Minted from bc-25132250 setup agent",
       "path": "skills/tauri-linux-cloud-dev/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/tauri-linux-cloud-dev/SKILL.md",
       "status": "minted",
       "calls": 2,
       "xp": 48,
       "power": 62,
       "tier": "Forge",
       "confidence": "high",
-      "evidence": [
-        "apt \u2192 rustup 1.97 \u2192 DISPLAY=:1 npm run dev \u2192 Pipeline/Key Vault proof \u2192 AGENTS.md"
+      "steps": [
+        {
+          "t": "Install WebKitGTK / Tauri Linux build deps"
+        },
+        {
+          "t": "rustup update stable (edition-2024 lockfiles need recent Rust)"
+        },
+        {
+          "t": "npm install && DISPLAY=:1 npm run dev"
+        },
+        {
+          "t": "Prove IPC (Pipeline setup + Key Vault), write AGENTS.md"
+        },
+        {
+          "t": "Do not fake notarize on Linux \u2014 hand that to ship-notarized on this Mac"
+        }
       ],
-      "agents": [
-        "bc-25132250-9758-4b7e-882d-280a152976d6"
-      ]
+      "links": [
+        {
+          "label": "Tauri prerequisites",
+          "url": "https://v2.tauri.app/start/prerequisites/"
+        },
+        {
+          "label": "rustup",
+          "url": "https://rustup.rs/"
+        },
+        {
+          "label": "Cursor Cloud agents",
+          "url": "https://cursor.com/docs/cloud-agent"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
     },
     {
       "id": "dh/armory-catalog-research",
@@ -182,18 +421,49 @@
       "ring": "darkhearts",
       "family": "research",
       "focus": "Refresh verified catalog.json for the Armory research engine",
-      "origin": "Built into Avidas Research view + claude_research; catalog 2026-06-29 (137 items)",
+      "origin": "Built into Avidas Research view + claude_research",
       "path": "skills/armory-catalog-research/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/armory-catalog-research/SKILL.md",
       "status": "active",
       "calls": 4,
       "xp": 50,
       "power": 64,
       "tier": "Forge",
       "confidence": "high",
-      "evidence": [
-        "RESEARCH_PROMPT in views.js",
-        "src/data/catalog.json is the Armory source of truth"
-      ]
+      "steps": [
+        {
+          "t": "In Avidas \u2192 Research, click Refresh catalog via Claude (on this Mac)"
+        },
+        {
+          "t": "Or copy the research prompt and run claude -p against /Users/ansom/Avidas"
+        },
+        {
+          "t": "Verify listings, write src/data/catalog.json"
+        },
+        {
+          "t": "Refresh Skillmaster rings",
+          "c": "cd /Users/ansom/Avidas && python3 scripts/refresh-keychain.py"
+        }
+      ],
+      "links": [
+        {
+          "label": "Claude plugins directory",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "anthropics/skills",
+          "url": "https://github.com/anthropics/skills"
+        },
+        {
+          "label": "claudemarketplaces.com",
+          "url": "https://claudemarketplaces.com/"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
     },
     {
       "id": "dh/sibling-fleet-locator",
@@ -201,21 +471,47 @@
       "name": "Sibling Fleet Locator",
       "ring": "darkhearts",
       "family": "fleet",
-      "focus": "Find/hand off to Drydock and other DarkHearts sibling apps honestly",
-      "origin": "Minted from bc-25132250 Drydock search (FS + gh) + Playbooks connector",
+      "focus": "Find/hand off to Drydock and other DarkHearts sibling apps on this Mac",
+      "origin": "Minted from bc-25132250 Drydock search + Playbooks connector",
       "path": "skills/sibling-fleet-locator/SKILL.md",
+      "macPath": "/Users/ansom/Avidas/skills/sibling-fleet-locator/SKILL.md",
       "status": "minted",
       "calls": 2,
       "xp": 28,
       "power": 44,
       "tier": "Flame",
       "confidence": "medium",
-      "evidence": [
-        "Agent searched for Drydock on VM/GitHub; documented Mac connector path"
+      "steps": [
+        {
+          "t": "Try in-app Drydock connector (Playbooks / Pipeline)"
+        },
+        {
+          "t": "Open local Drydock.app on this Mac",
+          "c": "open /Users/ansom/Drydock/src-tauri/target/release/bundle/macos/Drydock.app"
+        },
+        {
+          "t": "If missing, list Sparkey333 repos",
+          "c": "gh repo list Sparkey333 --limit 100"
+        },
+        {
+          "t": "Report honestly if the sibling is not on this machine"
+        }
       ],
-      "agents": [
-        "bc-25132250-9758-4b7e-882d-280a152976d6"
-      ]
+      "links": [
+        {
+          "label": "Sparkey333 repos",
+          "url": "https://github.com/Sparkey333?tab=repositories"
+        },
+        {
+          "label": "vacuum-site",
+          "url": "https://github.com/Sparkey333/vacuum-site"
+        },
+        {
+          "label": "Avidas Playbooks (ship hand-off)",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-ship-notarize.md"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
     },
     {
       "id": "pb/repo-setup",
@@ -226,13 +522,33 @@
       "focus": "In-app playbook UI paired with dh/repo-setup",
       "origin": "Avidas Playbooks view",
       "path": "docs/CASE-STUDY-repo-setup.md",
+      "macPath": "/Users/ansom/Avidas/docs/CASE-STUDY-repo-setup.md",
       "pairsWith": "dh/repo-setup",
       "status": "active",
       "calls": 8,
       "xp": 40,
       "power": 70,
       "tier": "Forge",
-      "confidence": "high"
+      "confidence": "high",
+      "steps": [
+        {
+          "t": "Open Avidas \u2192 Playbooks \u2192 Repo Setup"
+        },
+        {
+          "t": "Copy commands or open the full case-study log on this Mac"
+        }
+      ],
+      "links": [
+        {
+          "label": "Case study",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-repo-setup.md"
+        },
+        {
+          "label": "gh repo create",
+          "url": "https://cli.github.com/manual/gh_repo_create"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
     },
     {
       "id": "pb/ship-notarize",
@@ -243,13 +559,36 @@
       "focus": "In-app playbook UI paired with dh/ship-notarized + Drydock connector",
       "origin": "Avidas Playbooks view",
       "path": "docs/CASE-STUDY-ship-notarize.md",
+      "macPath": "/Users/ansom/Avidas/docs/CASE-STUDY-ship-notarize.md",
       "pairsWith": "dh/ship-notarized",
       "status": "active",
       "calls": 10,
       "xp": 44,
       "power": 74,
       "tier": "Forge",
-      "confidence": "high"
+      "confidence": "high",
+      "steps": [
+        {
+          "t": "Open Avidas \u2192 Playbooks \u2192 Ship & Notarize"
+        },
+        {
+          "t": "Run doctor/ship on this Mac, or hand off to Drydock"
+        },
+        {
+          "t": "After download/build, open the new DMG from Desktop"
+        }
+      ],
+      "links": [
+        {
+          "label": "Case study",
+          "url": "https://github.com/Sparkey333/Avidas/blob/main/docs/CASE-STUDY-ship-notarize.md"
+        },
+        {
+          "label": "Apple notarization",
+          "url": "https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution"
+        }
+      ],
+      "localMacHome": "/Users/ansom"
     },
     {
       "id": "catalog/anthropics-skills",
@@ -269,7 +608,33 @@
       "power": 52,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Official"
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "In Claude Code: /plugin marketplace add anthropics/skills then /plugin install document-skills@anthropic-agent-skills and /plugin install example-skills@anthropic-agent-skills"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/obra-superpowers",
@@ -289,7 +654,33 @@
       "power": 46,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Popular"
+      "badge": "Popular",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "In Claude Code, either: /plugin install superpowers@claude-plugins-official  \u2014 or  /plugin marketplace add obra/superpowers-marketplace then /plugin install superpowers@superpowers-marketplace"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/obra/superpowers"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/trailofbits-skills",
@@ -309,7 +700,33 @@
       "power": 46,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Verified"
+      "badge": "Verified",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "In Claude Code: /plugin marketplace add trailofbits/skills then browse/install plugins with /plugin (e.g. semgrep-rule-creator, differential-review, sharp-edges, static-analysis)"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/trailofbits/skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/expo-skills",
@@ -329,7 +746,33 @@
       "power": 52,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Official"
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "claude plugin install expo@claude-plugins-official (or, inside Claude Code: /plugin install expo@claude-plugins-official)"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/expo/skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/skill-creator-anthropics-skills",
@@ -349,7 +792,33 @@
       "power": 52,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Official"
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/mcp-builder-anthropics-skills",
@@ -369,7 +838,33 @@
       "power": 52,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Official"
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/document-skills-pdf-docx-xlsx-pptx-anthropics-skills",
@@ -389,7 +884,33 @@
       "power": 52,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Official"
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "/plugin install document-skills@anthropic-agent-skills (the document-skills plugin bundles xlsx, docx, pptx, pdf)"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills/tree/main/skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/canvas-design-anthropics-skills",
@@ -409,7 +930,33 @@
       "power": 52,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Official"
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/canvas-design"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/frontend-design-anthropics-skills",
@@ -429,7 +976,33 @@
       "power": 52,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Official"
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/webapp-testing-anthropics-skills",
@@ -449,7 +1022,33 @@
       "power": 52,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Official"
+      "badge": "Official",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Included in example-skills: /plugin install example-skills@anthropic-agent-skills"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/composiohq-awesome-claude-skills",
@@ -469,7 +1068,33 @@
       "power": 46,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Verified"
+      "badge": "Verified",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Browse and follow per-skill install at the repo; each entry links its SKILL.md / source. App-automation skills use Composio's connect-apps plugin for auth."
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/ComposioHQ/awesome-claude-skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/sickn33-antigravity-awesome-skills",
@@ -489,7 +1114,33 @@
       "power": 46,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Verified"
+      "badge": "Verified",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Use the repo's installer CLI: npx antigravity-awesome-skills (and follow README bundle instructions to install selected skills or bundles)"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/sickn33/antigravity-awesome-skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/travisvn-awesome-claude-skills",
@@ -509,7 +1160,33 @@
       "power": 46,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Verified"
+      "badge": "Verified",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Browse the repo; each listing links its source repo and install method"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/travisvn/awesome-claude-skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/voltagent-awesome-agent-skills",
@@ -529,7 +1206,33 @@
       "power": 46,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Verified"
+      "badge": "Verified",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Browse the repo and follow per-skill install instructions linked from each entry"
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/VoltAgent/awesome-agent-skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "catalog/dchuk-claude-code-tauri-skills",
@@ -549,7 +1252,33 @@
       "power": 46,
       "tier": "Flame",
       "confidence": "high",
-      "badge": "Verified"
+      "badge": "Verified",
+      "steps": [
+        {
+          "t": "Open the source site and confirm the listing is current"
+        },
+        {
+          "t": "Install / access",
+          "c": "Add a skill via the skills CLI: npx skills add https://github.com/dchuk/claude-code-tauri-skills --skill signing-tauri-apps  (the signing skill is also listed as tauri-code-signing on playbooks.com). Or clone the repo and copy the SKILL.md folders into your skills dir."
+        },
+        {
+          "t": "After install, mark this key inspected in Skillmaster"
+        }
+      ],
+      "links": [
+        {
+          "label": "Source / site",
+          "url": "https://github.com/dchuk/claude-code-tauri-skills"
+        },
+        {
+          "label": "Claude plugins",
+          "url": "https://claude.com/plugins"
+        },
+        {
+          "label": "Discover plugins docs",
+          "url": "https://code.claude.com/docs/en/discover-plugins"
+        }
+      ]
     },
     {
       "id": "cursor/aws/amazon-bedrock",
@@ -566,7 +1295,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-amplify",
@@ -583,7 +1329,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-billing-and-cost-management",
@@ -600,7 +1363,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-cdk",
@@ -617,7 +1397,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-cloudformation",
@@ -634,7 +1431,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-containers",
@@ -651,7 +1465,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-iam",
@@ -668,7 +1499,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-messaging-and-streaming",
@@ -685,7 +1533,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-observability",
@@ -702,7 +1567,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-sdk-js-v3-usage",
@@ -719,7 +1601,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-sdk-python-usage",
@@ -736,7 +1635,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-sdk-swift-usage",
@@ -753,7 +1669,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-secrets-manager",
@@ -770,7 +1703,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/aws-serverless",
@@ -787,7 +1737,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws/signing-in-to-aws",
@@ -804,7 +1771,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098678"
+      "pluginId": "26098678",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "AWS docs",
+          "url": "https://docs.aws.amazon.com/"
+        }
+      ]
     },
     {
       "id": "cursor/aws-dsql/dsql",
@@ -821,7 +1805,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "6198"
+      "pluginId": "6198",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for aws-dsql"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Aurora DSQL",
+          "url": "https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html"
+        }
+      ]
     },
     {
       "id": "cursor/bedrock-agents/agents-build",
@@ -838,7 +1839,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098676"
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
     },
     {
       "id": "cursor/bedrock-agents/agents-connect",
@@ -855,7 +1873,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098676"
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
     },
     {
       "id": "cursor/bedrock-agents/agents-debug",
@@ -872,7 +1907,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098676"
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
     },
     {
       "id": "cursor/bedrock-agents/agents-deploy",
@@ -889,7 +1941,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098676"
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
     },
     {
       "id": "cursor/bedrock-agents/agents-get-started",
@@ -906,7 +1975,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098676"
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
     },
     {
       "id": "cursor/bedrock-agents/agents-harden",
@@ -923,7 +2009,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098676"
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
     },
     {
       "id": "cursor/bedrock-agents/agents-optimize",
@@ -940,7 +2043,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "26098676"
+      "pluginId": "26098676",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for bedrock-agents"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+        }
+      ]
     },
     {
       "id": "cursor/browserstack/run-mobile-tests-on-browserstack",
@@ -957,7 +2077,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "546"
+      "pluginId": "546",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for browserstack"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "BrowserStack Automate",
+          "url": "https://www.browserstack.com/docs/automate"
+        }
+      ]
     },
     {
       "id": "cursor/browserstack/run-web-tests-on-browserstack",
@@ -974,7 +2111,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "546"
+      "pluginId": "546",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for browserstack"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "BrowserStack Automate",
+          "url": "https://www.browserstack.com/docs/automate"
+        }
+      ]
     },
     {
       "id": "cursor/browserstack/scan-and-fix-accessibility",
@@ -991,7 +2145,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "546"
+      "pluginId": "546",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for browserstack"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "BrowserStack Automate",
+          "url": "https://www.browserstack.com/docs/automate"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/analyzing-range-distribution",
@@ -1008,7 +2179,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/analyzing-schema-change-storage-risk",
@@ -1025,7 +2213,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/auditing-cloud-cluster-security",
@@ -1042,7 +2247,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/auditing-table-statistics",
@@ -1059,7 +2281,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/benchmarking-transaction-patterns",
@@ -1076,7 +2315,24 @@
       "power": 38,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/cockroachdb-sql",
@@ -1093,7 +2349,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/configuring-audit-logging",
@@ -1110,7 +2383,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/configuring-ip-allowlists",
@@ -1127,7 +2417,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/configuring-log-export",
@@ -1144,7 +2451,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/configuring-private-connectivity",
@@ -1161,7 +2485,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/configuring-sso-and-scim",
@@ -1178,7 +2519,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/designing-application-transactions",
@@ -1195,7 +2553,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/designing-multi-region-applications",
@@ -1212,7 +2587,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/enabling-cmek-encryption",
@@ -1229,7 +2621,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/enforcing-password-policies",
@@ -1246,7 +2655,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/hardening-user-privileges",
@@ -1263,7 +2689,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/managing-certificates-and-encryption",
@@ -1280,7 +2723,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/managing-cluster-capacity",
@@ -1297,7 +2757,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/managing-cluster-settings",
@@ -1314,7 +2791,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/managing-tls-certificates",
@@ -1331,7 +2825,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/molt-fetch",
@@ -1348,7 +2859,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/molt-replicator",
@@ -1365,7 +2893,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/molt-verify",
@@ -1382,7 +2927,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/monitoring-background-jobs",
@@ -1399,7 +2961,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/performing-cluster-maintenance",
@@ -1416,7 +2995,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/preparing-compliance-documentation",
@@ -1433,7 +3029,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/profiling-statement-fingerprints",
@@ -1450,7 +3063,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/profiling-transaction-fingerprints",
@@ -1467,7 +3097,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/provisioning-cluster-for-production",
@@ -1484,7 +3131,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/reviewing-cluster-health",
@@ -1501,7 +3165,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/triaging-live-sql-activity",
@@ -1518,7 +3199,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/cockroachdb/upgrading-cluster-version",
@@ -1535,7 +3233,24 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "4457"
+      "pluginId": "4457",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for cockroachdb"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "CockroachDB docs",
+          "url": "https://www.cockroachlabs.com/docs/"
+        }
+      ]
     },
     {
       "id": "cursor/datadog/ddconfig",
@@ -1552,7 +3267,24 @@
       "power": 38,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "1411"
+      "pluginId": "1411",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for datadog"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Datadog docs",
+          "url": "https://docs.datadoghq.com/"
+        }
+      ]
     },
     {
       "id": "cursor/datadog/ddsetup",
@@ -1569,7 +3301,24 @@
       "power": 38,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "1411"
+      "pluginId": "1411",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for datadog"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Datadog docs",
+          "url": "https://docs.datadoghq.com/"
+        }
+      ]
     },
     {
       "id": "cursor/datadog/ddtoolsets",
@@ -1586,7 +3335,24 @@
       "power": 38,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "1411"
+      "pluginId": "1411",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for datadog"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Datadog docs",
+          "url": "https://docs.datadoghq.com/"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/ai-gateway",
@@ -1603,7 +3369,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/ai-sdk",
@@ -1620,7 +3407,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/ai-sdk-upstream",
@@ -1637,7 +3445,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/auth",
@@ -1654,7 +3483,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/benchmark-agents",
@@ -1671,7 +3521,28 @@
       "power": 38,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/benchmark-e2e",
@@ -1688,7 +3559,28 @@
       "power": 38,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/benchmark-sandbox",
@@ -1705,7 +3597,28 @@
       "power": 38,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/benchmark-testing",
@@ -1722,7 +3635,28 @@
       "power": 38,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/bootstrap",
@@ -1739,7 +3673,28 @@
       "power": 38,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/chat-sdk",
@@ -1756,7 +3711,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/chat-sdk-upstream",
@@ -1773,7 +3749,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/deployments-cicd",
@@ -1790,7 +3787,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/env-vars",
@@ -1807,7 +3825,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/knowledge-update",
@@ -1824,7 +3863,28 @@
       "power": 38,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/marketplace",
@@ -1841,7 +3901,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/next-cache-components",
@@ -1858,7 +3939,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/next-cache-components-upstream",
@@ -1875,7 +3977,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/next-forge",
@@ -1892,7 +4015,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/next-forge-upstream",
@@ -1909,7 +4053,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/next-upgrade",
@@ -1926,7 +4091,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/next-upgrade-upstream",
@@ -1943,7 +4129,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/nextjs",
@@ -1960,7 +4167,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/nextjs-upstream",
@@ -1977,7 +4205,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/plugin-audit",
@@ -1994,7 +4243,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/react-best-practices",
@@ -2011,7 +4281,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/react-best-practices-upstream",
@@ -2028,7 +4319,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/release",
@@ -2045,7 +4357,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/routing-middleware",
@@ -2062,7 +4395,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/runtime-cache",
@@ -2079,7 +4433,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/shadcn",
@@ -2096,7 +4471,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/turbopack",
@@ -2113,7 +4509,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/vercel-agent",
@@ -2130,7 +4547,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/vercel-cli",
@@ -2147,7 +4585,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/vercel-cli-upstream",
@@ -2164,7 +4623,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/vercel-functions",
@@ -2181,7 +4661,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/vercel-plugin-eval",
@@ -2198,7 +4699,28 @@
       "power": 38,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/vercel-sandbox",
@@ -2215,7 +4737,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/vercel-sandbox-upstream",
@@ -2232,7 +4775,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/vercel-storage",
@@ -2249,7 +4813,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/verification",
@@ -2266,7 +4851,28 @@
       "power": 38,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/workflow",
@@ -2283,7 +4889,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     },
     {
       "id": "cursor/vercel/workflow-upstream",
@@ -2300,7 +4927,28 @@
       "power": 28,
       "tier": "Ember",
       "confidence": "high",
-      "pluginId": "649"
+      "pluginId": "649",
+      "steps": [
+        {
+          "t": "When relevant, read the skill at the path below"
+        },
+        {
+          "t": "Follow the skill\u2019s procedure for vercel"
+        },
+        {
+          "t": "Open family docs from the links on this key"
+        }
+      ],
+      "links": [
+        {
+          "label": "Vercel docs",
+          "url": "https://vercel.com/docs"
+        },
+        {
+          "label": "AI SDK",
+          "url": "https://sdk.vercel.ai/docs"
+        }
+      ]
     }
   ],
   "stats": {
@@ -2323,11 +4971,10 @@
     "darkhearts": 9
   },
   "sourcesScanned": [
-    "src/data/catalog.json (137 Armory items)",
-    "/home/ubuntu/.cursor/plugins/cache (103 SKILL.md)",
-    "docs/CASE-STUDY-repo-setup.md",
-    "docs/CASE-STUDY-ship-notarize.md",
-    "cloud agents: bc-25132250, bc-38d8039c, bc-49979b7b",
-    "/tmp/cursor/cloud-agent-transcripts/2026-07-12T07-10-40Z-8305/"
+    "src/data/keychain-darkhearts.json",
+    "src/data/catalog.json",
+    "Cursor plugin SKILL.md cache",
+    "docs/CASE-STUDY-*.md",
+    "cloud agent transcripts (Skillmaster minting)"
   ]
 }

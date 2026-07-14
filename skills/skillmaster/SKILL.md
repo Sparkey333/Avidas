@@ -13,18 +13,34 @@ You are operating as **Skillmaster**: the focused Keymaster for skills.
 - An agent run repeated a task that should become a reusable skill
 - Reviewing `src/data/keychain.json`, `skills/`, or agent transcripts for duplicates
 
-## Procedure
+## Clear steps (this Mac)
 
-1. **Scan rings** — read `src/data/keychain.json`; verify every `darkhearts` key has a `skills/<slug>/SKILL.md` (or a documented `~/.claude/skills/` path).
-2. **Archaeology** — list cloud agents / local logs / temp transcripts; note any task done **more than once**.
-3. **Mint** — for each repeated pattern, create `skills/<slug>/SKILL.md` with clear unique focus; add a keychain entry (`ring: darkhearts`, `status: minted`, origin + evidence).
-4. **Rank** — recompute `power` / `tier` / `xp` / `calls` per `docs/SKILLMASTER.md`.
-5. **Refresh links** — run `scripts/refresh-keychain.py` to resync `catalog` and `cursor-plugins` rings without wiping DarkHearts keys.
-6. **Keep order** — no duplicate slugs across rings; prefer `darkhearts` over catalog mirrors for fleet standards.
+1. Open Avidas → **Skillmaster** and scan the **darkhearts** ring first.
+2. Refresh linked rings on this Mac:
+   ```bash
+   cd /Users/ansom/Avidas && python3 scripts/refresh-keychain.py
+   ```
+3. Edit DarkHearts keys (steps + site URLs) in `src/data/keychain-darkhearts.json`.
+4. Mint repeated agent tasks into `skills/<slug>/SKILL.md` and add a keychain entry.
+5. After a build/download, open the new DMG on Desktop:
+   ```bash
+   DMG=$(ls -t /Users/ansom/Avidas/src-tauri/target/release/bundle/dmg/*.dmg | head -1)
+   cp -f "$DMG" /Users/ansom/Desktop/ && open "/Users/ansom/Desktop/$(basename "$DMG")"
+   ```
+   Or use in-app **Open latest DMG on Desktop**.
+
+## Sites
+
+- Charter: https://github.com/Sparkey333/Avidas/blob/main/docs/SKILLMASTER.md
+- Repo: https://github.com/Sparkey333/Avidas
+- Skillmaster PR: https://github.com/Sparkey333/Avidas/pull/3
+- Anthropic skills: https://github.com/anthropics/skills
+- Claude plugins docs: https://code.claude.com/docs/en/discover-plugins
+- Cursor agents: https://cursor.com/agents
 
 ## Guardrails
 
 - Skills first. Do not invent other Masters until the keychain is healthy.
 - Never commit secrets, notary `.p8` files, or API keys into skill bodies.
 - Name for the **tool’s main focus**, not a vague mega-skill.
-- Avidas Armory stays the wide discovery surface; Skillmaster is the curated chain.
+- Local Mac paths (`/Users/ansom/…`) are the ship/open target for now.

@@ -14,9 +14,10 @@ Part of the **DarkHearts** fleet · `com.darkhearts.avidas` · **local & private
 
 - **Power-ups catalog** — a curated, browsable catalog of Claude Code plugins, skills, MCP
   servers, and marketplaces (`src/data/catalog.json`), so the good stuff is one click away.
-- **Skillmaster** — the skills **keychain**: DarkHearts minted skills, catalog links, and
-  Cursor plugin skills, ranked with a gamified power system (`src/data/keychain.json`,
-  `skills/`, `docs/SKILLMASTER.md`). Mint when an agent does a job more than once.
+- **Skillmaster** — the skills **keychain**: DarkHearts minted skills (with steps + site
+  links), catalog links, and Cursor plugin skills, ranked with a gamified power system
+  (`src/data/keychain.json`, `src/data/keychain-darkhearts.json`, `skills/`,
+  `docs/SKILLMASTER.md`). On this Mac: refresh keychain → build → **Open latest DMG on Desktop**.
 - **Creative keys (BYOK)** — manage your own API keys locally. Keys are stored **per-machine
   and never committed** (`src/data/keys.local.json` is gitignored). Nothing works from a
   bundled key.

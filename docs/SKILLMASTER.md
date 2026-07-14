@@ -61,15 +61,40 @@ Future Masters (Keymaster siblings) may get their own rings. Skills first.
 Minted skills live under `skills/<slug>/SKILL.md` in this repo (portable) and may
 be mirrored to `~/.claude/skills/<slug>/` on the Mac when ready to automate.
 
+## Local Mac lane (for now)
+
+All refresh / ship / open-DMG actions target Brandon’s Mac:
+
+| Thing | Path |
+|-------|------|
+| Home | `/Users/ansom` |
+| Avidas | `/Users/ansom/Avidas` |
+| Desktop (DMGs) | `/Users/ansom/Desktop` |
+| Claude skills | `/Users/ansom/.claude/skills` |
+| Drydock.app | `/Users/ansom/Drydock/.../Drydock.app` |
+
+### Refresh → build → open DMG
+
+1. **Refresh keychain** (in-app Skillmaster button, or):
+   ```bash
+   cd /Users/ansom/Avidas && python3 scripts/refresh-keychain.py
+   ```
+2. **Build / notarize** on this Mac (`npm run build` or `ship-notarized`).
+3. **Open the new DMG** (in-app **Open latest DMG on Desktop**, or Pipeline → Ship).
+
+Every DarkHearts key in the keychain includes **Steps** and **Sites & docs** URLs
+rendered in the Skillmaster HTML view.
+
 ## Source of truth files
 
 | Path | Role |
 |------|------|
-| `src/data/keychain.json` | The living keychain registry |
+| `src/data/keychain-darkhearts.json` | DarkHearts + playbook keys (steps, links, Mac paths) |
+| `src/data/keychain.json` | Living keychain (refresh regenerates linked rings) |
 | `skills/*/SKILL.md` | Minted / owned skill bodies |
 | `docs/CASE-STUDY-*.md` | Human-readable playbook logs |
 | `src/data/catalog.json` | Broader Armory research catalog |
-| `scripts/refresh-keychain.py` | Rebuild cursor + catalog rings |
+| `scripts/refresh-keychain.py` | Rebuild catalog + cursor-plugins rings |
 
 ## In-app
 
