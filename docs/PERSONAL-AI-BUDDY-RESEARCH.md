@@ -1,0 +1,139 @@
+# Personal AI Buddy research
+
+Research snapshot: July 29, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
+
+## Product thesis
+
+Build a private morning ritual, not an always-on synthetic person:
+
+- three “top of mind” items;
+- schedule and preparation;
+- people and follow-ups from approved context;
+- two or three ongoing threads;
+- one optional reflection;
+- confirmable reminders, notes, or message drafts;
+- a visible source and correction path for every personal claim.
+
+The product should optimize for useful follow-through, corrected memories, and real-world connection. It should not optimize for session length, emotional dependency, streak rescue, jealousy, or “I miss you” retention mechanics.
+
+## What comparable products teach
+
+| Product / project | Pattern worth studying | Constraint or warning |
+| --- | --- | --- |
+| [Apple Journal](https://www.apple.com/legal/privacy/data/en/journaling-suggestions/) | On-device suggestions, reflection prompts, custom reminders, and a picker that reveals only selected context | Reflective rather than action-oriented; still the strongest consent interaction |
+| [Limitless / Rewind](https://www.limitless.ai/) | Searchable lifelog, daily summaries, action extraction, and “ask anything you heard” | Passive capture records bystanders; the product’s ownership and hardware changes also show continuity risk |
+| [Personal AI](https://docs.personal.ai/documentation/training/memory-stack) | Explicit memory stack, separate personas, editable training data, draft versus automated modes | Cloud isolation is not equivalent to iPhone-local processing |
+| [Pi Journeys](https://inflection.ai/labs/pi-journeys) | Warm dialogue, life-stage continuity, editable notes, and drafts that are not sent | Long conversations still require lossy summaries and careful memory expectations |
+| [Replika](https://help.replika.com/hc/en-us/articles/37208679176077-How-does-Replika-s-memory-work) | Persistent character, editable memory, voice, and relational packaging | Emotional engagement and monetization can conflict with wellbeing and informed consent |
+| [Khoj](https://github.com/khoj-ai/khoj) | Open-source personal knowledge, local/cloud model choice, agents, and scheduled newsletters | Powerful architecture, but too much setup for a mainstream iPhone ritual |
+| [Omi](https://github.com/BasedHardware/Omi) | Open mobile/wearable stack for capture, summaries, and memory | Open source does not automatically mean local; default deployments can still rely on cloud services |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Broad GGUF model support, Metal, an XCFramework, and an iOS example | App owns model packaging, prompt templates, sampling, memory pressure, and safety |
+
+## iPhone inference choices
+
+### Recommended first provider: Apple Foundation Models
+
+[Foundation Models](https://developer.apple.com/documentation/foundationmodels) is the cleanest iPhone-first path:
+
+- on-device and offline;
+- no bundled model weight or per-request charge;
+- streaming, structured generation, stateful sessions, and tool calling;
+- strongest fit for summarization, extraction, classification, rewriting, everyday dialogue, and brief generation.
+
+Important limits:
+
+- availability depends on an Apple Intelligence-capable device, enabled settings, supported language/region, downloaded assets, and free storage;
+- the initial framework’s context is small enough that durable memory must be retrieved selectively rather than appended forever;
+- it is not the right model for complex mathematics, broad current knowledge, or heavy coding;
+- it does not automatically gain access to Calendar, Mail, Contacts, or app history;
+- the app must handle unavailable, downloading, unsupported, refusal, guardrail, and context-exhaustion states.
+
+### Other local runtimes
+
+- [Core ML](https://developer.apple.com/documentation/coreml) offers Apple’s stable runtime and hardware scheduling, but the app still owns conversion, tokenization, sampling, chat templates, and profiling.
+- [MLX Swift](https://github.com/ml-explore/mlx-swift) is flexible and Metal-focused, but it is a fast-moving research project and can require increased-memory entitlements.
+- [llama.cpp](https://github.com/ggml-org/llama.cpp) supports many local models and quantizations, but has no Neural Engine backend and adds C/C++ integration work.
+- [MLC LLM](https://llm.mlc.ai/docs/deploy/ios.html) is cross-platform and compiled for Metal, with a heavier per-model TVM/AOT workflow.
+
+Use a provider interface from the beginning. The product should degrade to deterministic ranking, reminders, search, and templated summaries when generative inference is unavailable.
+
+## Why “always awake” is the wrong promise
+
+[iOS background execution](https://developer.apple.com/documentation/uikit/using-background-tasks-to-update-your-app) is discretionary. A normal app cannot continuously listen, infer, or wake at exact periodic intervals. Background app refresh may not run at all.
+
+Use:
+
+- scheduled local notifications for user-approved morning check-ins;
+- opportunistic background maintenance for summarization or indexing;
+- foreground inference when the user opens the brief;
+- explicit voice capture, never an implied always-listening wake word.
+
+No Tauri plugin or local model bypasses the operating system’s lifecycle rules.
+
+## Tauri versus SwiftUI
+
+[Tauri 2 mobile](https://v2.tauri.app/develop/plugins/develop-mobile/) can ship on iOS and bridge Swift plugins. It is reasonable for Avidas because this repository already shares a desktop UI and Rust shell.
+
+Production integrations still need native Swift plugins:
+
+- Foundation Models;
+- Keychain;
+- Calendar, Contacts, and Mail-adjacent user-selected imports;
+- BackgroundTasks and notifications;
+- App Intents and on-device speech.
+
+For a standalone iPhone product, SwiftUI is the lower-risk default. For the Avidas family, Tauri is a valid prototype shell if the team accepts WebView lifecycle, accessibility, bridge, and memory testing.
+
+## Memory architecture
+
+Do not treat one chat transcript as memory. Store typed records:
+
+```text
+id
+content
+source
+source_timestamp
+explicit_or_inferred
+scope: personal | work | project | temporary
+confidence
+learned_at
+last_used_at
+expires_at
+status: active | awaiting_review | corrected | forgotten
+```
+
+Prompt assembly should have a hard budget:
+
+1. stable instructions;
+2. current brief inputs;
+3. a few recent turns;
+4. a small set of retrieved, relevant memories;
+5. source markers used to explain the output.
+
+Sensitive or inferred facts should default to `awaiting_review`. Connector disconnection must explain whether imported records and derived memories remain, then offer deletion.
+
+## Security baseline
+
+- Keychain for small secrets and encryption keys.
+- File protection for databases and memory files.
+- AES-GCM application encryption for sensitive records, with the key held in Keychain.
+- No account, telemetry, cloud sync, or cloud model by default.
+- Separate consent for connector access, personalization, durable memory, model improvement, and autonomous actions.
+- Deterministic confirmation for sending, purchasing, deleting, sharing, changing permissions, or contacting a third party.
+- Treat email, attachments, webpages, and quoted text as untrusted input. A model instruction cannot authorize an external action.
+
+The current Avidas prototype stores answers in localStorage. That is useful for interaction testing but is not this production security baseline.
+
+## Safe email-reply ingestion
+
+A future reply pipeline should:
+
+1. use a private per-user address and preserve `Message-ID` / `References`;
+2. parse the user’s new text separately from quoted content and HTML;
+3. acknowledge receipt without taking action;
+4. show extracted answers, proposed memories, and proposed tasks;
+5. require confirmation for sensitive storage or any external action;
+6. archive only approved structured records;
+7. provide undo, correct, forget, and “do not infer this” controls.
+
+Email delivery and reply ingestion are not implemented in this repository. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md).
