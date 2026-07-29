@@ -97,7 +97,7 @@ function initTheme(){ document.documentElement.setAttribute('data-theme', curren
 function go(view){
   Avidas.view = view;
   document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
-  const titles = { dashboard:'Dashboard', armory:'Armory', vault:'Key Vault', studio:'Studio', pipeline:'Pipeline', playbooks:'Playbooks', research:'Research', tokens:'Design', settings:'Settings' };
+  const titles = { dashboard:'Dashboard', buddy:'Morning Buddy', armory:'Armory', vault:'Key Vault', studio:'Studio', pipeline:'Pipeline', playbooks:'Playbooks', research:'Research', tokens:'Design', settings:'Settings' };
   document.getElementById('view-title').textContent = titles[view] || view;
   document.getElementById('topbar-actions').innerHTML = '';
   const fn = Views[view];
