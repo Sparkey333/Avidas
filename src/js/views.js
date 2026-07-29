@@ -51,6 +51,227 @@ Views.after_dashboard = function(){
   bindFeedback();
 };
 
+/* ---------------- MORNING BUDDY ---------------- */
+function buddyAnswers(){ return Store.get('buddyAnswers', {}); }
+function buddyAnsweredCount(){
+  return Object.values(buddyAnswers()).filter(value=>String(value || '').trim()).length;
+}
+function buddyQuestionCard(question){
+  const value = buddyAnswers()[question.id] || '';
+  return `<label class="buddy-question ${value?'answered':''}">
+    <span class="bq-number">${String(question.id).padStart(3, '0')}</span>
+    <span class="bq-body">
+      <span class="bq-prompt">${esc(question.prompt)}</span>
+      <textarea data-buddy-answer="${question.id}" rows="2" placeholder="Type your answer — saved only on this device">${esc(value)}</textarea>
+    </span>
+  </label>`;
+}
+function buddyToday(){
+  const brief = BuddyData.today;
+  const priorities = brief.priorities.map((item, index)=>`
+    <article class="buddy-priority">
+      <span class="bp-index">${esc(item.icon)}</span>
+      <div class="bp-body">
+        <div class="bp-title">${esc(item.title)}</div>
+        <p>${esc(item.detail)}</p>
+        <div class="bp-foot">
+          <span>↳ ${esc(item.source)}</span>
+          <button class="btn sm ghost" data-buddy-action="${index===0?'discover':index===2?'architecture':'today'}">${esc(item.action)} →</button>
+        </div>
+      </div>
+    </article>`).join('');
+  const summary = (title, items, tone)=>`
+    <div class="card buddy-summary ${tone}">
+      <div class="buddy-eyebrow">${title}</div>
+      <ul>${items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>
+    </div>`;
+  return `
+    <section class="buddy-brief-head">
+      <div>
+        <div class="buddy-kicker">Your private morning brief</div>
+        <h2>${esc(brief.greeting)}</h2>
+        <p>${esc(brief.date)} · ${esc(brief.runtime)}</p>
+      </div>
+      <div class="buddy-weather" aria-label="Demo morning status">
+        <span class="buddy-sun">☀</span>
+        <span><b>Start small</b><small>12 prompts · one useful ritual</small></span>
+      </div>
+    </section>
+    <div class="buddy-section-title"><span>Top of mind</span><small>Three decisions, not an infinite feed</small></div>
+    <div class="buddy-priority-list">${priorities}</div>
+    <div class="buddy-section-title"><span>Continuity</span><small>Daily archive preview</small></div>
+    <div class="grid cols-2 buddy-summary-grid">
+      ${summary('Yesterday · baseline', brief.yesterday, 'quiet')}
+      ${summary('Today · build log', brief.todaySummary, 'bright')}
+    </div>
+    <div class="buddy-trust-strip">
+      <span class="trust-orb">◎</span>
+      <div><b>Trust is a feature, not fine print.</b><small>Demo answers remain in local browser storage. Nothing is inferred, emailed, or sent without confirmation.</small></div>
+      <button class="btn sm" data-buddy-action="architecture">See the privacy model</button>
+    </div>`;
+}
+function buddyDiscover(){
+  const activeModule = Store.get('buddyModule', 'quick');
+  const answered = buddyAnsweredCount();
+  const moduleButtons = [
+    `<button class="chip ${activeModule==='quick'?'active':''}" data-buddy-module="quick">Quick start · 12</button>`,
+    ...BuddyData.modules.map(module=>`<button class="chip ${activeModule===module.id?'active':''}" data-buddy-module="${module.id}">${esc(module.title)}${module.sensitive?' · optional':''}</button>`)
+  ].join('');
+  const questions = activeModule === 'quick'
+    ? BuddyData.quickStart.map(id=>BuddyData.questions.find(question=>question.id===id))
+    : BuddyData.questions.filter(question=>question.module===activeModule);
+  const module = BuddyData.modules.find(item=>item.id===activeModule);
+  const intro = activeModule === 'quick'
+    ? {
+        title: 'Get the first useful brief in five minutes',
+        benefit: 'These 12 answers define the job, priorities, boundaries, format, and approval rules. The other 88 remain available as optional depth.'
+      }
+    : module;
+  return `
+    <div class="buddy-discover-head">
+      <div>
+        <div class="buddy-kicker">Discovery, not interrogation</div>
+        <h2>${esc(intro.title)}</h2>
+        <p>${esc(intro.benefit)}</p>
+      </div>
+      <div class="buddy-progress" aria-label="${answered} of 100 answered">
+        <div class="bp-count"><b>${answered}</b><span>/ 100 answered</span></div>
+        <div class="bp-track"><i style="width:${answered}%"></i></div>
+        <button class="btn sm ghost" id="buddy-export">Copy answers</button>
+      </div>
+    </div>
+    <div class="chips buddy-module-chips">${moduleButtons}</div>
+    ${module?.sensitive?'<div class="note buddy-sensitive"><b>Optional and sensitive.</b> Skip any prompt. These answers should never be inferred or connected without a separate, explicit permission.</div>':''}
+    <div class="buddy-question-list">${questions.map(buddyQuestionCard).join('')}</div>
+    <div class="buddy-discover-foot">
+      <span>Every answer is optional. A blank answer is not permission to infer one.</span>
+      <button class="btn primary" data-buddy-action="today">Preview today’s brief →</button>
+    </div>`;
+}
+function buddyResearch(){
+  const cards = BuddyData.research.map(item=>`
+    <article class="card buddy-research-card">
+      <div class="buddy-eyebrow">Reference pattern</div>
+      <h3>${esc(item.name)}</h3>
+      <p><b>Pattern</b> · ${esc(item.pattern)}</p>
+      <p><b>Use here</b> · ${esc(item.lesson)}</p>
+      <button class="btn sm ghost" data-open="${esc(item.url)}">Primary source ↗</button>
+    </article>`).join('');
+  return `
+    <div class="buddy-discover-head">
+      <div>
+        <div class="buddy-kicker">Research synthesis · July 29, 2026</div>
+        <h2>Borrow the behavior, not the surveillance.</h2>
+        <p>The best opening is a trustworthy daily ritual: selected context, memory with receipts, and helpful drafts that never take consequential action alone.</p>
+      </div>
+      <span class="buddy-research-mark">⌕</span>
+    </div>
+    <div class="grid cols-3 buddy-research-grid">${cards}</div>
+    <div class="note buddy-research-note">
+      <b>Positioning:</b> “The private companion that helps you enter the day prepared.” Measure useful follow-through, corrected memories, and real-world connection—not session duration or emotional dependence.
+    </div>`;
+}
+function buddyArchitecture(){
+  return `
+    <div class="buddy-discover-head">
+      <div>
+        <div class="buddy-kicker">Honest local-first architecture</div>
+        <h2>On demand, permissioned, and inspectable.</h2>
+        <p>iOS suspends ordinary apps in the background. The credible product is an on-demand companion with scheduled check-ins—not an always-awake autonomous agent.</p>
+      </div>
+      <span class="buddy-arch-badge">LOCAL<br><b>FIRST</b></span>
+    </div>
+    <div class="buddy-architecture">
+      <div class="arch-node accent"><small>01 · Experience</small><b>SwiftUI or Tauri shell</b><span>Brief · capture · memory review</span></div>
+      <i>→</i>
+      <div class="arch-node"><small>02 · Policy</small><b>Consent gate</b><span>Read narrowly · confirm writes</span></div>
+      <i>→</i>
+      <div class="arch-node"><small>03 · Intelligence</small><b>Provider abstraction</b><span>Apple model · deterministic fallback</span></div>
+      <i>→</i>
+      <div class="arch-node"><small>04 · Memory</small><b>Encrypted local store</b><span>Source · scope · confidence · expiry</span></div>
+    </div>
+    <div class="grid cols-2 buddy-architecture-grid">
+      <div class="card">
+        <div class="buddy-eyebrow">MVP recommendation</div>
+        <h3>Use Apple’s on-device system model first</h3>
+        <ul class="buddy-checks">
+          <li>Foundation Models on eligible Apple Intelligence devices</li>
+          <li>Small retrieved context instead of an endless transcript</li>
+          <li>Local notifications for user-approved morning reminders</li>
+          <li>Keychain + file protection for production storage</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="buddy-eyebrow">Prototype truth</div>
+        <h3>What this demo does—and does not do</h3>
+        <ul class="buddy-checks caution">
+          <li>Does: mobile UI, local answers, briefing ritual, research archive</li>
+          <li>Does not: run a model, read Calendar/Mail, or send messages</li>
+          <li>Current localStorage is demo persistence, not a secure vault</li>
+          <li>Tauri needs native Swift plugins for Apple AI and Keychain</li>
+        </ul>
+      </div>
+    </div>
+    <div class="buddy-source-row">
+      <button class="btn sm ghost" data-open="https://developer.apple.com/documentation/foundationmodels">Foundation Models ↗</button>
+      <button class="btn sm ghost" data-open="https://developer.apple.com/documentation/uikit/using-background-tasks-to-update-your-app">iOS background tasks ↗</button>
+      <button class="btn sm ghost" data-open="https://v2.tauri.app/develop/plugins/develop-mobile/">Tauri mobile plugins ↗</button>
+    </div>`;
+}
+Views.buddy = function(){
+  const tab = Store.get('buddyTab', 'today');
+  const content = tab==='discover' ? buddyDiscover() : tab==='research' ? buddyResearch() : tab==='architecture' ? buddyArchitecture() : buddyToday();
+  const answered = buddyAnsweredCount();
+  return `
+    <div class="buddy-hero">
+      <div class="buddy-hero-copy">
+        <span class="buddy-pill"><i></i> iPhone concept · local-first</span>
+        <h1>A calm start.<br><em>Your context, under your control.</em></h1>
+        <p>A bounded morning companion that helps you prepare, remember with receipts, and act deliberately—without pretending to be always awake.</p>
+        <div class="buddy-hero-actions">
+          <button class="btn primary" data-buddy-action="discover">${answered?'Continue discovery':'Answer the first 12'}</button>
+          <span>${answered}/100 answers saved locally</span>
+        </div>
+      </div>
+      <div class="buddy-visual" aria-hidden="true">
+        <img src="assets/buddy-orb.png" alt="" />
+        <span class="buddy-visual-label">AVIDAS · MORNING 01</span>
+      </div>
+    </div>
+    <nav class="buddy-tabs" aria-label="Morning Buddy sections">
+      ${[['today','Today'],['discover','Discover · 100'],['research','Inspiration'],['architecture','Architecture']].map(([id,label])=>`<button class="${tab===id?'active':''}" data-buddy-tab="${id}">${label}</button>`).join('')}
+    </nav>
+    <div class="buddy-panel">${content}</div>`;
+};
+Views.after_buddy = function(){
+  const setTab = tab=>{ Store.set('buddyTab', tab); go('buddy'); };
+  document.querySelectorAll('[data-buddy-tab]').forEach(button=>button.onclick=()=>setTab(button.dataset.buddyTab));
+  document.querySelectorAll('[data-buddy-action]').forEach(button=>button.onclick=()=>setTab(button.dataset.buddyAction));
+  document.querySelectorAll('[data-buddy-module]').forEach(button=>button.onclick=()=>{
+    Store.set('buddyModule', button.dataset.buddyModule);
+    go('buddy');
+  });
+  document.querySelectorAll('[data-buddy-answer]').forEach(input=>input.onchange=()=>{
+    const answers = buddyAnswers();
+    const value = input.value.trim();
+    if(value) answers[input.dataset.buddyAnswer] = value;
+    else delete answers[input.dataset.buddyAnswer];
+    Store.set('buddyAnswers', answers);
+    input.closest('.buddy-question')?.classList.toggle('answered', Boolean(value));
+    toast(value ? 'Answer saved on this device' : 'Answer removed');
+  });
+  const exportButton = document.getElementById('buddy-export');
+  if(exportButton) exportButton.onclick=()=>{
+    const answers = buddyAnswers();
+    const payload = BuddyData.questions
+      .filter(question=>answers[question.id])
+      .map(question=>`${question.id}. ${question.prompt}\n${answers[question.id]}`)
+      .join('\n\n');
+    copy(payload || 'No Avidas Buddy answers yet.');
+  };
+  document.querySelectorAll('[data-open]').forEach(button=>button.onclick=()=>openExternal(button.dataset.open));
+};
+
 /* ---------------- ARMORY ---------------- */
 Views.armory = function(){
   const cats = ['All', ...Array.from(new Set(CATALOG.items.map(i=>i.category||'Other')))];
