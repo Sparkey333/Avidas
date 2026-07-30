@@ -2,7 +2,7 @@
    Avidas Buddy — demo briefing and 100-question discovery bank
    ============================================================ */
 const BuddyData = {
-  generated: '2026-07-29',
+  generated: '2026-07-30',
   modules: [
     {
       id: 'outcomes',
@@ -179,49 +179,67 @@ const BuddyData = {
   ],
   quickStart: [1, 4, 6, 10, 17, 22, 23, 50, 81, 91, 93, 99],
   today: {
-    greeting: 'Good morning. Your private buddy prototype is ready to shape.',
-    date: 'Wednesday · July 29',
+    greeting: 'Good morning. Shape the smallest buddy worth trusting.',
+    date: 'Thursday · July 30',
     runtime: 'Demo data · stored only in this browser',
     priorities: [
       {
         icon: '01',
-        title: 'Define the job before choosing the model',
-        detail: 'Answer the 12 quick-start prompts. The goal, boundaries, and daily ritual determine whether local Apple models are enough.',
+        title: 'Answer the 12-question quick start',
+        detail: 'Your goal, boundaries, delivery time, and confirmation rules determine the first build more than any model choice.',
         source: 'Discovery bank · questions 1–100',
         action: 'Start quick setup'
       },
       {
         icon: '02',
-        title: 'Prototype the morning ritual first',
-        detail: 'Prove a glanceable brief, one reflection, and confirm-before-action flow before adding broad memory or voice.',
-        source: 'Product research · 2026-07-29',
-        action: 'Review brief'
+        title: 'Choose the first native capability',
+        detail: 'Start with an on-demand brief plus one narrow tool: approved reminders, selected calendar context, or capture-to-memory.',
+        source: 'Lumen · Localight · Apple samples',
+        action: 'Review inspiration'
       },
       {
         icon: '03',
-        title: 'Keep “local” an honest, testable promise',
-        detail: 'Apple Foundation Models can run offline on eligible devices. Calendar, mail, and memory still require explicit permissions and your own storage.',
-        source: 'Apple developer documentation',
+        title: 'Treat iOS 27 features as progressive enhancement',
+        detail: 'Ship the core against stable iOS 26 APIs. Feature-detect Dynamic Profiles and App Schemas as the iOS 27 SDK matures.',
+        source: 'Apple WWDC26 developer guidance',
         action: 'Open architecture'
       }
     ],
     yesterday: [
-      'Avidas already had a Tauri 2 iOS target, BYOK vault, design system, and local browser storage.',
-      'The existing interface was desktop-first, with no buddy briefing, onboarding bank, or mobile shell.',
-      'Key storage remains a prototype limitation: localStorage is not production Keychain security.'
+      'Added the iPhone-first Morning Buddy shell, generated 3D hero art, and a bounded daily brief.',
+      'Archived the complete 100-question discovery bank and surfaced a 12-question quick start.',
+      'Documented local-first memory, consent, notification, and confirmation boundaries.'
     ],
     todaySummary: [
-      'Added an iPhone-first briefing prototype with a calm, bounded daily ritual.',
-      'Created a 100-question discovery bank, with 12 prompts surfaced as the quick start.',
-      'Mapped a privacy-first path: on-device model, consented sources, retrieved memory, and local notifications.'
+      'Validated the design against current Apple Foundation Models and App Intents guidance.',
+      'Added native reference builds Lumen and Localight as concrete implementation inspiration.',
+      'Set the next gate: collect your answers, then scaffold a SwiftUI vertical slice with honest availability fallbacks.'
     ]
   },
   research: [
     {
-      name: 'Apple Foundation Models',
-      pattern: 'Offline system model, structured generation, tool calling, and no bundled model weight.',
-      lesson: 'Best first inference provider on eligible iPhones; always expose availability and fallback states.',
-      url: 'https://developer.apple.com/documentation/foundationmodels'
+      name: 'Apple Foundation Models · 2026',
+      pattern: 'On-device generation and tools today; token inspection, Dynamic Profiles, and broader model routing are evolving.',
+      lesson: 'Target stable APIs first, retrieve a small context, and feature-detect newer orchestration capabilities.',
+      url: 'https://developer.apple.com/wwdc26/guides/apple-intelligence/'
+    },
+    {
+      name: 'Lumen',
+      pattern: 'Open-source SwiftUI assistant with Foundation Models, SwiftData, voice, tools, and optional Ollama.',
+      lesson: 'Strong reference for a no-backend architecture, typed local persistence, Keychain secrets, and graceful provider choice.',
+      url: 'https://github.com/eulicesl/lumen'
+    },
+    {
+      name: 'Localight',
+      pattern: 'Small native showcase that separates SDK availability from runtime model availability across iOS versions.',
+      lesson: 'Keep the first vertical slice narrow and make every unavailable or unsupported state visible.',
+      url: 'https://github.com/timokoethe/Localight'
+    },
+    {
+      name: 'Apple App Intents & Schemas',
+      pattern: 'Typed actions and entities exposed to Shortcuts, Spotlight, and Siri, with newer schemas as progressive enhancement.',
+      lesson: 'Expose a few bounded capabilities to the system instead of trying to keep a private agent always awake.',
+      url: 'https://developer.apple.com/videos/play/wwdc2026/240/'
     },
     {
       name: 'Apple Journal',

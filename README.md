@@ -49,6 +49,8 @@ npm run build   # → src-tauri/target/release/bundle/dmg/
 
 The first email-ready briefing is archived at
 [`docs/briefings/2026-07-29-first-briefing.md`](docs/briefings/2026-07-29-first-briefing.md).
+The July 30 follow-up is at
+[`docs/briefings/2026-07-30-daily-briefing.md`](docs/briefings/2026-07-30-daily-briefing.md).
 The supporting technical and product research is in
 [`docs/PERSONAL-AI-BUDDY-RESEARCH.md`](docs/PERSONAL-AI-BUDDY-RESEARCH.md).
 
