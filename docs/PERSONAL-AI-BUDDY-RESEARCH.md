@@ -1,6 +1,6 @@
 # Personal AI Buddy research
 
-Research snapshot: July 29, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
+Research snapshot: updated July 30, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
 
 ## Product thesis
 
@@ -28,6 +28,20 @@ The product should optimize for useful follow-through, corrected memories, and r
 | [Khoj](https://github.com/khoj-ai/khoj) | Open-source personal knowledge, local/cloud model choice, agents, and scheduled newsletters | Powerful architecture, but too much setup for a mainstream iPhone ritual |
 | [Omi](https://github.com/BasedHardware/Omi) | Open mobile/wearable stack for capture, summaries, and memory | Open source does not automatically mean local; default deployments can still rely on cloud services |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Broad GGUF model support, Metal, an XCFramework, and an iOS example | App owns model packaging, prompt templates, sampling, memory pressure, and safety |
+| [Lumen](https://github.com/eulicesl/lumen) | Native SwiftUI, Foundation Models, SwiftData memory, speech, tools, and optional user-owned Ollama with no developer backend | A useful architecture reference, not evidence of product-market fit; its small public adoption means validate the ritual independently |
+| [Localight](https://github.com/timokoethe/Localight) | A deliberately small Foundation Models showcase with compile-time SDK checks and runtime availability fallbacks | Excellent reference for compatibility and fallback states; intentionally omits durable history and broader personal context |
+
+## July 30 platform update
+
+Apple’s [WWDC26 Apple Intelligence guide](https://developer.apple.com/wwdc26/guides/apple-intelligence/) adds useful forward direction without changing the first shipping gate:
+
+- Keep the first release compatible with stable iOS 26 Foundation Models APIs.
+- Use the token-counting and context inspection APIs available from iOS 26.4 to enforce a measured prompt budget.
+- Treat iOS 27 Dynamic Profiles, multimodal prompts, and expanded model routing as feature-detected enhancements, not baseline requirements.
+- Model app capabilities with App Intents now. Adopt newer App Schemas and App Intents Testing where the target SDK and OS support them.
+- Keep model routing behind a provider boundary so a future on-device, Private Cloud Compute, user-owned, or deterministic provider can be selected transparently.
+
+“Latest SDK” and “available model” are separate conditions. Check compile-time SDK support, runtime OS support, device eligibility, Apple Intelligence state, language or region, and model availability before offering generation.
 
 ## iPhone inference choices
 
@@ -136,4 +150,4 @@ A future reply pipeline should:
 6. archive only approved structured records;
 7. provide undo, correct, forget, and “do not infer this” controls.
 
-Email delivery and reply ingestion are not implemented in this repository. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md).
+Email delivery and reply ingestion are not implemented in this repository. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md), followed by [`briefings/2026-07-30-daily-briefing.md`](briefings/2026-07-30-daily-briefing.md).

@@ -35,8 +35,11 @@ test('sensitive modules are explicitly marked', () => {
 });
 
 test('research references use secure source URLs', () => {
-  assert.ok(data.research.length >= 6);
+  assert.equal(data.generated, '2026-07-30');
+  assert.ok(data.research.length >= 9);
   assert.ok(data.research.every(item=>item.url.startsWith('https://')));
+  assert.ok(data.research.some(item=>item.name === 'Lumen'));
+  assert.ok(data.research.some(item=>item.name === 'Localight'));
 });
 
 test('generated visual is present in the frontend assets', async () => {
