@@ -76,7 +76,7 @@ function buddyToday(){
         <p>${esc(item.detail)}</p>
         <div class="bp-foot">
           <span>↳ ${esc(item.source)}</span>
-          <button class="btn sm ghost" data-buddy-action="${index===0?'discover':index===2?'architecture':'today'}">${esc(item.action)} →</button>
+          <button class="btn sm ghost" data-buddy-action="${index===0?'mail':index===1?'research':'architecture'}">${esc(item.action)} →</button>
         </div>
       </div>
     </article>`).join('');
@@ -148,6 +148,60 @@ function buddyDiscover(){
       <button class="btn primary" data-buddy-action="today">Preview today’s brief →</button>
     </div>`;
 }
+function buddyMail(){
+  return `
+    <div class="buddy-discover-head">
+      <div>
+        <div class="buddy-kicker">Gmail handoff · review before import</div>
+        <h2>Prepare the message. Keep sending under your control.</h2>
+        <p>Avidas can open a prefilled Gmail compose window, but it cannot send mail or read your inbox. Paste only the new text from your reply to preview numbered answers before saving them locally.</p>
+      </div>
+      <span class="buddy-mail-mark" aria-hidden="true">↗</span>
+    </div>
+    <div class="grid cols-2 buddy-mail-grid">
+      <article class="card buddy-mail-card">
+        <div class="buddy-eyebrow">First message</div>
+        <h3>Complete direction bank · 100 questions</h3>
+        <p>The full reference email, with the 12 practical starting questions marked ★.</p>
+        <div class="buddy-mail-actions">
+          <button class="btn primary" data-buddy-mail="first">Open Gmail draft</button>
+          <button class="btn sm ghost" data-buddy-copy-mail="first">Copy full email</button>
+        </div>
+      </article>
+      <article class="card buddy-mail-card">
+        <div class="buddy-eyebrow">Today’s message</div>
+        <h3>August 5 continuity brief</h3>
+        <p>An honest yesterday/today summary, three decisions, and the safe reply format.</p>
+        <div class="buddy-mail-actions">
+          <button class="btn primary" data-buddy-mail="daily">Open Gmail draft</button>
+          <button class="btn sm ghost" data-buddy-copy-mail="daily">Copy daily email</button>
+        </div>
+      </article>
+    </div>
+    <div class="buddy-mail-workbench">
+      <div class="buddy-reply-panel">
+        <div class="buddy-section-title"><span>Reply review</span><small>Nothing saves until you confirm</small></div>
+        <label class="buddy-reply-label" for="buddy-reply">
+          Paste only your new reply text
+          <textarea id="buddy-reply" rows="9" placeholder="1: I want a calm plan for the day.&#10;4: Shipping my first iPhone prototype…"></textarea>
+        </label>
+        <div class="buddy-mail-actions">
+          <button class="btn primary" id="buddy-preview-reply">Preview numbered answers</button>
+          <button class="btn sm ghost" id="buddy-clear-reply">Clear</button>
+        </div>
+        <div id="buddy-reply-preview" class="buddy-reply-preview" aria-live="polite">
+          Numbered lines such as “1: …” become proposed answers. Quoted Gmail lines beginning with “&gt;” are ignored.
+        </div>
+      </div>
+      <figure class="buddy-art-study">
+        <img src="assets/buddy-memory-rings.png" alt="3D concept of a glass buddy orb surrounded by luminous consent, memory, and action rings" />
+        <figcaption><b>Memory rings · study 02</b><span>Consent · sourced memory · bounded action</span></figcaption>
+      </figure>
+    </div>
+    <div class="note buddy-mail-note">
+      <b>Current boundary:</b> this is a compose-and-paste prototype, not Gmail automation. A production inbox connector needs OAuth, thread-safe parsing, prompt-injection isolation, a review queue, and explicit approval before durable memory or external action.
+    </div>`;
+}
 function buddyResearch(){
   const cards = BuddyData.research.map(item=>`
     <article class="card buddy-research-card">
@@ -160,7 +214,7 @@ function buddyResearch(){
   return `
     <div class="buddy-discover-head">
       <div>
-        <div class="buddy-kicker">Research synthesis · July 30, 2026</div>
+        <div class="buddy-kicker">Research synthesis · August 5, 2026</div>
         <h2>Borrow the behavior, not the surveillance.</h2>
         <p>The best opening is a trustworthy daily ritual: selected context, memory with receipts, visible model availability, and helpful drafts that never take consequential action alone.</p>
       </div>
@@ -220,7 +274,7 @@ function buddyArchitecture(){
 }
 Views.buddy = function(){
   const tab = Store.get('buddyTab', 'today');
-  const content = tab==='discover' ? buddyDiscover() : tab==='research' ? buddyResearch() : tab==='architecture' ? buddyArchitecture() : buddyToday();
+  const content = tab==='discover' ? buddyDiscover() : tab==='mail' ? buddyMail() : tab==='research' ? buddyResearch() : tab==='architecture' ? buddyArchitecture() : buddyToday();
   const answered = buddyAnsweredCount();
   return `
     <div class="buddy-hero">
@@ -234,12 +288,12 @@ Views.buddy = function(){
         </div>
       </div>
       <div class="buddy-visual" aria-hidden="true">
-        <img src="assets/buddy-orb.png" alt="" />
-        <span class="buddy-visual-label">AVIDAS · MORNING 01</span>
+        <img src="assets/buddy-memory-rings.png" alt="" />
+        <span class="buddy-visual-label">AVIDAS · MEMORY RINGS 02</span>
       </div>
     </div>
     <nav class="buddy-tabs" aria-label="Morning Buddy sections">
-      ${[['today','Today'],['discover','Discover · 100'],['research','Inspiration'],['architecture','Architecture']].map(([id,label])=>`<button class="${tab===id?'active':''}" data-buddy-tab="${id}">${label}</button>`).join('')}
+      ${[['today','Today'],['discover','Discover · 100'],['mail','Email loop'],['research','Inspiration'],['architecture','Architecture']].map(([id,label])=>`<button class="${tab===id?'active':''}" data-buddy-tab="${id}">${label}</button>`).join('')}
     </nav>
     <div class="buddy-panel">${content}</div>`;
 };
@@ -268,6 +322,63 @@ Views.after_buddy = function(){
       .map(question=>`${question.id}. ${question.prompt}\n${answers[question.id]}`)
       .join('\n\n');
     copy(payload || 'No Avidas Buddy answers yet.');
+  };
+  const mailPayload = kind => kind === 'first'
+    ? { subject: BuddyData.mail.firstSubject, body: BuddyData.renderFirstEmail() }
+    : { subject: BuddyData.mail.dailySubject, body: BuddyData.renderDailyEmail() };
+  document.querySelectorAll('[data-buddy-mail]').forEach(button=>button.onclick=()=>{
+    const payload = mailPayload(button.dataset.buddyMail);
+    const url = `https://mail.google.com/mail/?view=cm&fs=1&su=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
+    openExternal(url);
+  });
+  document.querySelectorAll('[data-buddy-copy-mail]').forEach(button=>button.onclick=()=>{
+    const payload = mailPayload(button.dataset.buddyCopyMail);
+    copy(`${payload.subject}\n\n${payload.body}`);
+  });
+  const replyInput = document.getElementById('buddy-reply');
+  const replyPreview = document.getElementById('buddy-reply-preview');
+  const previewButton = document.getElementById('buddy-preview-reply');
+  const clearButton = document.getElementById('buddy-clear-reply');
+  if(clearButton) clearButton.onclick=()=>{
+    replyInput.value = '';
+    replyPreview.textContent = 'Reply cleared. No answers were changed.';
+  };
+  if(previewButton) previewButton.onclick=()=>{
+    const parsed = BuddyData.parseReply(replyInput.value);
+    if(!parsed.length){
+      replyPreview.innerHTML = '<b>No numbered answers found.</b><span>Use a line such as “1: My answer”. Nothing was saved.</span>';
+      return;
+    }
+    replyPreview.innerHTML = `
+      <b>${parsed.length} proposed answer${parsed.length===1?'':'s'}</b>
+      <div class="buddy-reply-items">${parsed.map(item=>{
+        const question = BuddyData.questions.find(entry=>entry.id===item.id);
+        return `<div><span>${String(item.id).padStart(3,'0')}</span><p><b>${esc(question.prompt)}</b><small>${esc(item.answer)}</small></p></div>`;
+      }).join('')}</div>
+      <div class="buddy-mail-actions">
+        <button class="btn primary" id="buddy-confirm-import">Confirm local import</button>
+        <button class="btn sm ghost" id="buddy-copy-import">Copy archive markdown</button>
+      </div>`;
+    document.getElementById('buddy-confirm-import').onclick=()=>{
+      const answers = buddyAnswers();
+      parsed.forEach(item=>{ answers[item.id] = item.answer; });
+      Store.set('buddyAnswers', answers);
+      toast(`${parsed.length} answer${parsed.length===1?'':'s'} saved on this device`);
+      setTab('discover');
+    };
+    document.getElementById('buddy-copy-import').onclick=()=>{
+      const markdown = [
+        '# Avidas Morning Buddy — approved reply answers',
+        '',
+        `Imported: ${BuddyData.generated}`,
+        '',
+        ...parsed.flatMap(item=>{
+          const question = BuddyData.questions.find(entry=>entry.id===item.id);
+          return [`## ${item.id}. ${question.prompt}`, '', item.answer, ''];
+        })
+      ].join('\n');
+      copy(markdown);
+    };
   };
   document.querySelectorAll('[data-open]').forEach(button=>button.onclick=()=>openExternal(button.dataset.open));
 };

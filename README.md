@@ -19,8 +19,8 @@ Part of the **DarkHearts** fleet · `com.darkhearts.avidas` · **local & private
   bundled key.
 - **Ship pipeline** — the build → Developer-ID sign → notarize → dmg lane, surfaced in-app.
 - **Morning Buddy demo** — an iPhone-first daily briefing concept, 100-question
-  discovery bank, comparable-product research, and an honest local-first architecture.
-  Answers stay in browser storage in this prototype.
+  discovery bank, Gmail compose/reply-review loop, comparable-product research, and
+  an honest local-first architecture. Answers stay in browser storage in this prototype.
 
 ## Stack
 
@@ -51,11 +51,14 @@ The first email-ready briefing is archived at
 [`docs/briefings/2026-07-29-first-briefing.md`](docs/briefings/2026-07-29-first-briefing.md).
 The July 30 follow-up is at
 [`docs/briefings/2026-07-30-daily-briefing.md`](docs/briefings/2026-07-30-daily-briefing.md).
+The August 5 research and email-loop update is at
+[`docs/briefings/2026-08-05-daily-briefing.md`](docs/briefings/2026-08-05-daily-briefing.md).
 The supporting technical and product research is in
 [`docs/PERSONAL-AI-BUDDY-RESEARCH.md`](docs/PERSONAL-AI-BUDDY-RESEARCH.md).
 
 > The Morning Buddy is currently a UX prototype. It does not yet run an on-device
-> model, read Apple data, send email, or provide production-grade secret storage.
+> model, read Apple data, send email automatically, read Gmail replies, or provide
+> production-grade secret storage.
 
 For a sellable, notarized build, use the `ship-notarized` skill.
 

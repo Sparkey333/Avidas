@@ -2,7 +2,7 @@
    Avidas Buddy — demo briefing and 100-question discovery bank
    ============================================================ */
 const BuddyData = {
-  generated: '2026-07-30',
+  generated: '2026-08-05',
   modules: [
     {
       id: 'outcomes',
@@ -178,42 +178,47 @@ const BuddyData = {
     }
   ],
   quickStart: [1, 4, 6, 10, 17, 22, 23, 50, 81, 91, 93, 99],
+  mail: {
+    firstSubject: 'Avidas Morning Buddy · first briefing + 100 questions',
+    dailySubject: 'Avidas Morning Buddy · August 5 daily briefing',
+    privacyNote: 'Do not reply with passwords, API keys, account numbers, medical records, or another person’s private information.'
+  },
   today: {
-    greeting: 'Good morning. Shape the smallest buddy worth trusting.',
-    date: 'Thursday · July 30',
-    runtime: 'Demo data · stored only in this browser',
+    greeting: 'Good morning. Turn direction into one native proof.',
+    date: 'Wednesday · August 5',
+    runtime: 'Email-ready demo · answers stay in this browser',
     priorities: [
       {
         icon: '01',
-        title: 'Answer the 12-question quick start',
-        detail: 'Your goal, boundaries, delivery time, and confirmation rules determine the first build more than any model choice.',
+        title: 'Send the first 100-question briefing, then answer 12',
+        detail: 'The complete discovery bank belongs in the first Gmail draft for reference. The starred 12 remain the practical reply path.',
         source: 'Discovery bank · questions 1–100',
-        action: 'Start quick setup'
+        action: 'Open email loop'
       },
       {
         icon: '02',
-        title: 'Choose the first native capability',
-        detail: 'Start with an on-demand brief plus one narrow tool: approved reminders, selected calendar context, or capture-to-memory.',
-        source: 'Lumen · Localight · Apple samples',
+        title: 'Prototype brief + capture, not general agency',
+        detail: 'Generate a typed three-item brief, capture one note for tomorrow, and show the source and memory status for each item.',
+        source: 'FoundationChat · Prysm · Palvia',
         action: 'Review inspiration'
       },
       {
         icon: '03',
-        title: 'Treat iOS 27 features as progressive enhancement',
-        detail: 'Ship the core against stable iOS 26 APIs. Feature-detect Dynamic Profiles and App Schemas as the iOS 27 SDK matures.',
-        source: 'Apple WWDC26 developer guidance',
+        title: 'Run the native availability spike on a real iPhone',
+        detail: 'Prove Foundation Models availability, structured generation, local persistence, and the deterministic fallback before adding connectors.',
+        source: 'Apple Foundation Models · SwiftData',
         action: 'Open architecture'
       }
     ],
     yesterday: [
-      'Added the iPhone-first Morning Buddy shell, generated 3D hero art, and a bounded daily brief.',
-      'Archived the complete 100-question discovery bank and surfaced a 12-question quick start.',
-      'Documented local-first memory, consent, notification, and confirmation boundaries.'
+      'No Avidas briefing update was recorded on August 4; the last archived build was July 30.',
+      'That baseline already included the 100-question bank, 12-question quick start, and first 3D buddy study.',
+      'The open decision remained SwiftUI versus Tauri and which single native capability should lead.'
     ],
     todaySummary: [
-      'Validated the design against current Apple Foundation Models and App Intents guidance.',
-      'Added native reference builds Lumen and Localight as concrete implementation inspiration.',
-      'Set the next gate: collect your answers, then scaffold a SwiftUI vertical slice with honest availability fallbacks.'
+      'Added an email loop that prepares Gmail drafts and previews numbered reply answers before local import.',
+      'Expanded the research set with FoundationChat, Prysm, Palvia, and Ba-Chan, while rejecting an unverifiable reference.',
+      'Generated a second 3D study that makes consent, sourced memory, and bounded action visible.'
     ]
   },
   research: [
@@ -234,6 +239,30 @@ const BuddyData = {
       pattern: 'Small native showcase that separates SDK availability from runtime model availability across iOS versions.',
       lesson: 'Keep the first vertical slice narrow and make every unavailable or unsupported state visible.',
       url: 'https://github.com/timokoethe/Localight'
+    },
+    {
+      name: 'FoundationChat',
+      pattern: 'Focused SwiftUI reference with Foundation Models, SwiftData conversations, streaming, summaries, tools, and availability states.',
+      lesson: 'Use a small engine boundary and typed persisted records before adding a personal memory layer.',
+      url: 'https://github.com/Dimillian/FoundationChat'
+    },
+    {
+      name: 'Prysm',
+      pattern: 'Multiplatform SwiftUI suite demonstrating guided output, context windows, token visibility, and production-oriented tests.',
+      lesson: 'Make prompt budget and context compression visible instead of silently truncating personal history.',
+      url: 'https://github.com/andrew-bierman/Prysm'
+    },
+    {
+      name: 'Palvia',
+      pattern: 'Native multi-agent iOS project with per-agent SwiftData memory, local embeddings, hybrid retrieval, and context compression.',
+      lesson: 'Borrow memory isolation and retrieval fallbacks; defer broad agency, code execution, and browser automation.',
+      url: 'https://github.com/samhjn/Palvia'
+    },
+    {
+      name: 'Ba-Chan',
+      pattern: 'Small on-device companion exploring procedural presence, speech, tiered local models, and source-aware long-term memory.',
+      lesson: 'A companion can feel alive through transparent state and motion without inventing continuous awareness.',
+      url: 'https://github.com/inthepond/Ba-Chan'
     },
     {
       name: 'Apple App Intents & Schemas',
@@ -283,3 +312,80 @@ BuddyData.questions = BuddyData.modules.flatMap((module, moduleIndex) =>
     prompt
   }))
 );
+
+BuddyData.renderFirstEmail = function(){
+  const sections = BuddyData.modules.map(module => [
+    module.title + (module.sensitive ? ' · optional and sensitive' : ''),
+    ...module.questions.map((prompt, index) => {
+      const id = BuddyData.questions.find(question => question.module === module.id && question.prompt === prompt).id;
+      return `${id}. ${BuddyData.quickStart.includes(id) ? '★ ' : ''}${prompt}`;
+    })
+  ].join('\n')).join('\n\n');
+
+  return [
+    'Good morning. Before choosing a model, define the job, boundaries, memory rules, and daily ritual for your personal iPhone AI buddy.',
+    '',
+    'Reply to the 12 questions marked ★ first. The remaining 88 are optional depth; blank never means permission to infer.',
+    '',
+    sections,
+    '',
+    'Also include:',
+    '- first tool: reminders, calendar, or capture',
+    '- shell: SwiftUI or Tauri',
+    '- your iPhone model and iOS version',
+    '',
+    BuddyData.mail.privacyNote
+  ].join('\n');
+};
+
+BuddyData.renderDailyEmail = function(){
+  const lines = [
+    BuddyData.today.greeting,
+    '',
+    'Yesterday:',
+    ...BuddyData.today.yesterday.map(item => `- ${item}`),
+    '',
+    'Today:',
+    ...BuddyData.today.todaySummary.map(item => `- ${item}`),
+    '',
+    'Three decisions:',
+    ...BuddyData.today.priorities.map((item, index) => `${index + 1}. ${item.title} — ${item.detail}`),
+    '',
+    'Reply with numbered answers for questions 1, 4, 6, 10, 17, 22, 23, 50, 81, 91, 93, and 99.',
+    BuddyData.mail.privacyNote
+  ];
+  return lines.join('\n');
+};
+
+BuddyData.parseReply = function(raw){
+  const answers = new Map();
+  let currentId = null;
+  const lines = String(raw || '').split(/\r?\n/);
+
+  for(const line of lines){
+    if(/^\s*>/.test(line)) continue;
+    if(/^\s*On .+wrote:\s*$/i.test(line)) break;
+
+    const match = line.match(/^\s*(?:q(?:uestion)?\s*)?(\d{1,3})\s*[:.)-]\s+(.+?)\s*$/i);
+    if(match){
+      const id = Number(match[1]);
+      const question = BuddyData.questions.find(item => item.id === id);
+      const answer = match[2].trim();
+      if(!question || answer.toLowerCase() === question.prompt.toLowerCase()){
+        currentId = null;
+        continue;
+      }
+      answers.set(id, answer);
+      currentId = id;
+      continue;
+    }
+
+    const continuation = line.trim();
+    if(currentId && continuation && !/^[-_=]{3,}$/.test(continuation)){
+      answers.set(currentId, `${answers.get(currentId)}\n${continuation}`);
+    }
+  }
+
+  return Array.from(answers, ([id, answer]) => ({ id, answer }))
+    .sort((left, right) => left.id - right.id);
+};

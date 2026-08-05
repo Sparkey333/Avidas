@@ -35,14 +35,50 @@ test('sensitive modules are explicitly marked', () => {
 });
 
 test('research references use secure source URLs', () => {
-  assert.equal(data.generated, '2026-07-30');
-  assert.ok(data.research.length >= 9);
+  assert.equal(data.generated, '2026-08-05');
+  assert.ok(data.research.length >= 13);
   assert.ok(data.research.every(item=>item.url.startsWith('https://')));
   assert.ok(data.research.some(item=>item.name === 'Lumen'));
   assert.ok(data.research.some(item=>item.name === 'Localight'));
+  assert.ok(data.research.some(item=>item.name === 'FoundationChat'));
+  assert.ok(data.research.some(item=>item.name === 'Palvia'));
 });
 
-test('generated visual is present in the frontend assets', async () => {
-  const image = await readFile(new URL('../src/assets/buddy-orb.png', import.meta.url));
-  assert.ok(image.byteLength > 10_000);
+test('email renderers include the complete bank and bounded daily brief', () => {
+  const first = data.renderFirstEmail();
+  const daily = data.renderDailyEmail();
+  assert.match(first, /1\. ★ What is the main reason/);
+  assert.match(first, /100\. How should you review/);
+  assert.equal((first.match(/★/g) || []).length, 12);
+  assert.match(daily, /Yesterday:/);
+  assert.match(daily, /Today:/);
+  assert.match(daily, /Do not reply with passwords/);
+});
+
+test('reply parser extracts explicit answers and ignores quoted content', () => {
+  const parsed = Array.from(data.parseReply([
+    '1: A calm plan for the day',
+    'with no noisy feed',
+    'Q4) Ship the first native proof',
+    '> 6. What must you never miss?',
+    'On Wed, Aug 5, 2026 at 8:00 AM Avidas wrote:',
+    '6: This quoted answer must not import'
+  ].join('\n')), item=>({ ...item }));
+  assert.deepEqual(parsed, [
+    { id: 1, answer: 'A calm plan for the day\nwith no noisy feed' },
+    { id: 4, answer: 'Ship the first native proof' }
+  ]);
+});
+
+test('reply parser rejects question text mistaken for an answer', () => {
+  assert.deepEqual(Array.from(data.parseReply('1. What is the main reason you want a daily briefing?')), []);
+});
+
+test('generated visuals are present in the frontend assets', async () => {
+  const [orb, rings] = await Promise.all([
+    readFile(new URL('../src/assets/buddy-orb.png', import.meta.url)),
+    readFile(new URL('../src/assets/buddy-memory-rings.png', import.meta.url))
+  ]);
+  assert.ok(orb.byteLength > 10_000);
+  assert.ok(rings.byteLength > 10_000);
 });

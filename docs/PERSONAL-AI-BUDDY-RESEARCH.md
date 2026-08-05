@@ -1,6 +1,6 @@
 # Personal AI Buddy research
 
-Research snapshot: updated July 30, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
+Research snapshot: updated August 5, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
 
 ## Product thesis
 
@@ -30,6 +30,10 @@ The product should optimize for useful follow-through, corrected memories, and r
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Broad GGUF model support, Metal, an XCFramework, and an iOS example | App owns model packaging, prompt templates, sampling, memory pressure, and safety |
 | [Lumen](https://github.com/eulicesl/lumen) | Native SwiftUI, Foundation Models, SwiftData memory, speech, tools, and optional user-owned Ollama with no developer backend | A useful architecture reference, not evidence of product-market fit; its small public adoption means validate the ritual independently |
 | [Localight](https://github.com/timokoethe/Localight) | A deliberately small Foundation Models showcase with compile-time SDK checks and runtime availability fallbacks | Excellent reference for compatibility and fallback states; intentionally omits durable history and broader personal context |
+| [FoundationChat](https://github.com/Dimillian/FoundationChat) | Focused SwiftUI architecture with Foundation Models, SwiftData conversations, streaming, summaries, tools, and availability states | Borrow the small engine boundary and typed persistence; conversation history alone is not provenance-aware personal memory |
+| [Prysm](https://github.com/andrew-bierman/Prysm) | Guided outputs, token visibility, sliding context, summarization, adaptive Apple-platform UI, and broad test coverage | Make context pressure visible and tested; its tool suite is wider than the first buddy proof needs |
+| [Palvia](https://github.com/samhjn/Palvia) | Per-agent SwiftData isolation, local NaturalLanguage embeddings, hybrid retrieval, and context compression | Strong memory-system reference; broad agency, code execution, and browser automation would multiply risk before the morning ritual is validated |
+| [Ba-Chan](https://github.com/inthepond/Ba-Chan) | Procedural presence, tiered local-model fallback, speech, vision, and time-aware memory in a small SwiftUI companion | Presence can come from visible state and motion; never translate character design into a false claim of continuous awareness |
 
 ## July 30 platform update
 
@@ -42,6 +46,24 @@ Apple’s [WWDC26 Apple Intelligence guide](https://developer.apple.com/wwdc26/g
 - Keep model routing behind a provider boundary so a future on-device, Private Cloud Compute, user-owned, or deterministic provider can be selected transparently.
 
 “Latest SDK” and “available model” are separate conditions. Check compile-time SDK support, runtime OS support, device eligibility, Apple Intelligence state, language or region, and model availability before offering generation.
+
+## August 5 build decision
+
+The new reference set converges on a smaller first proof:
+
+1. a native SwiftUI shell;
+2. a typed, three-item morning brief;
+3. Foundation Models availability handling plus a deterministic fallback;
+4. one explicit “remember for tomorrow” capture;
+5. SwiftData records with source, scope, status, and expiry;
+6. a memory review surface;
+7. one local notification that opens the foreground brief.
+
+This tests the differentiating loop without prematurely adding Calendar, Contacts, Gmail OAuth, general browser tools, code execution, or autonomous multi-agent behavior.
+
+[Apple’s current Foundation Models documentation](https://developer.apple.com/documentation/foundationmodels) describes on-device, Private Cloud Compute, and custom provider paths. Keep that routing behind a visible provider boundary. Private Cloud Compute or a server model is not “local” and must be a separate user choice.
+
+[Long-running App Intents](https://developer.apple.com/documentation/appintents/longrunningintent) and `BGContinuedProcessingTask` can extend work that a person explicitly starts and must expose progress and cancellation. They do not authorize silent continuous monitoring or guarantee exact-time morning generation.
 
 ## iPhone inference choices
 
@@ -150,4 +172,4 @@ A future reply pipeline should:
 6. archive only approved structured records;
 7. provide undo, correct, forget, and “do not infer this” controls.
 
-Email delivery and reply ingestion are not implemented in this repository. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md), followed by [`briefings/2026-07-30-daily-briefing.md`](briefings/2026-07-30-daily-briefing.md).
+Automated Gmail delivery and inbox ingestion are not implemented in this repository. The demo now prepares Gmail compose drafts and previews pasted numbered reply answers before an explicit local import. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md), followed by [`briefings/2026-07-30-daily-briefing.md`](briefings/2026-07-30-daily-briefing.md) and [`briefings/2026-08-05-daily-briefing.md`](briefings/2026-08-05-daily-briefing.md).
