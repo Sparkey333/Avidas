@@ -49,7 +49,7 @@ test('email renderers include the complete bank and bounded daily brief', () => 
   const daily = data.renderDailyEmail();
   assert.match(first, /1\. ★ What is the main reason/);
   assert.match(first, /100\. How should you review/);
-  assert.equal((first.match(/★/g) || []).length, 12);
+  assert.equal((first.match(/^\d+\. ★ /gm) || []).length, 12);
   assert.match(daily, /Yesterday:/);
   assert.match(daily, /Today:/);
   assert.match(daily, /Do not reply with passwords/);
