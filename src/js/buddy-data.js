@@ -2,7 +2,7 @@
    Avidas Buddy — demo briefing and 100-question discovery bank
    ============================================================ */
 const BuddyData = {
-  generated: '2026-08-05',
+  generated: '2026-08-11',
   modules: [
     {
       id: 'outcomes',
@@ -180,45 +180,45 @@ const BuddyData = {
   quickStart: [1, 4, 6, 10, 17, 22, 23, 50, 81, 91, 93, 99],
   mail: {
     firstSubject: 'Avidas Morning Buddy · first briefing + 100 questions',
-    dailySubject: 'Avidas Morning Buddy · August 5 daily briefing',
+    dailySubject: 'Avidas Morning Buddy · August 11 daily briefing',
     privacyNote: 'Do not reply with passwords, API keys, account numbers, medical records, or another person’s private information.'
   },
   today: {
-    greeting: 'Good morning. Turn direction into one native proof.',
-    date: 'Wednesday · August 5',
-    runtime: 'Email-ready demo · answers stay in this browser',
+    greeting: 'Good morning. Choose the memory contract before the model.',
+    date: 'Tuesday · August 11',
+    runtime: 'Daily archive · answers stay in this browser',
     priorities: [
       {
         icon: '01',
-        title: 'Send the first 100-question briefing, then answer 12',
-        detail: 'The complete discovery bank belongs in the first Gmail draft for reference. The starred 12 remain the practical reply path.',
+        title: 'Answer the 12 starred questions before adding a connector',
+        detail: 'The full 100-question bank remains the design map. The starred subset defines the first job, hard boundaries, delivery ritual, and confirmation rules.',
         source: 'Discovery bank · questions 1–100',
         action: 'Open email loop'
       },
       {
         icon: '02',
-        title: 'Prototype brief + capture, not general agency',
-        detail: 'Generate a typed three-item brief, capture one note for tomorrow, and show the source and memory status for each item.',
-        source: 'FoundationChat · Prysm · Palvia',
+        title: 'Prototype brief + capture + review, not general agency',
+        detail: 'Generate a typed three-item brief, capture one explicit note for tomorrow, and expose the source, scope, expiry, and correction path for every memory.',
+        source: 'Lumen · Hal Universal · LoopHarness',
         action: 'Review inspiration'
       },
       {
         icon: '03',
-        title: 'Run the native availability spike on a real iPhone',
-        detail: 'Prove Foundation Models availability, structured generation, local persistence, and the deterministic fallback before adding connectors.',
-        source: 'Apple Foundation Models · SwiftData',
+        title: 'Prove the provider boundary on a physical iPhone',
+        detail: 'Start with the on-device system model and deterministic fallback. Treat Private Cloud Compute, MLX, and future Dynamic Profiles as visibly different modes.',
+        source: 'Apple Foundation Models · iOS 26.4 and iOS 27',
         action: 'Open architecture'
       }
     ],
     yesterday: [
-      'No Avidas briefing update was recorded on August 4; the last archived build was July 30.',
-      'That baseline already included the 100-question bank, 12-question quick start, and first 3D buddy study.',
-      'The open decision remained SwiftUI versus Tauri and which single native capability should lead.'
+      'No Avidas briefing update was recorded on August 10; the previous archive is August 5.',
+      'That baseline added the complete Gmail compose/reply-review loop, the 12-question quick start, and two integrated 3D studies.',
+      'The open decision remains the shell, physical iPhone target, and first approved data source.'
     ],
     todaySummary: [
-      'Added an email loop that prepares Gmail drafts and previews numbered reply answers before local import.',
-      'Expanded the research set with FoundationChat, Prysm, Palvia, and Ba-Chan, while rejecting an unverifiable reference.',
-      'Generated a second 3D study that makes consent, sourced memory, and bounded action visible.'
+      'Revalidated the 2026 native landscape with Lumen, LoopHarness, Hal Universal, Palvia, and Pegasus.',
+      'Sharpened the architecture around visible local/cloud modes, measured context, typed output, and reviewable memory.',
+      'Kept Gmail as a user-controlled draft handoff; automated sending and inbox ingestion remain intentionally unimplemented.'
     ]
   },
   research: [
@@ -230,9 +230,27 @@ const BuddyData = {
     },
     {
       name: 'Lumen',
-      pattern: 'Open-source SwiftUI assistant with Foundation Models, SwiftData, voice, tools, and optional Ollama.',
-      lesson: 'Strong reference for a no-backend architecture, typed local persistence, Keychain secrets, and graceful provider choice.',
+      pattern: 'Public-reference, closed-source SwiftUI assistant with Foundation Models, SwiftData, voice, tools, and optional Ollama.',
+      lesson: 'Study its no-backend architecture, typed local persistence, Keychain secrets, provider choice, and explicit unavailable states without copying proprietary code.',
       url: 'https://github.com/eulicesl/lumen'
+    },
+    {
+      name: 'LoopHarness',
+      pattern: 'Open local-first Swift agent harness with a turn loop, Keychain-backed BYOK, Markdown memory, skills, sub-agents, voice, and share extensions.',
+      lesson: 'Borrow its clear runtime and skill boundaries, but validate the morning ritual before adding autonomous sub-agents or broad scheduling.',
+      url: 'https://github.com/getathelas/LoopHarness'
+    },
+    {
+      name: 'Hal Universal',
+      pattern: 'SwiftUI companion combining Foundation Models and MLX with visible prompts, token budgets, retrieval, memory decay, and a privacy-lock indicator.',
+      lesson: 'Make model routing, prompt composition, context compression, and why a memory was retrieved inspectable at the moment of use.',
+      url: 'https://github.com/markfriedlander/Hal-Universal'
+    },
+    {
+      name: 'Pegasus',
+      pattern: 'Sideloaded iOS agent with local llama.cpp inference, embedded Python, atomic file IPC, broad tools, memory, and scheduled jobs.',
+      lesson: 'Study its explicit runtime boundaries and local inference, but reject its private-API and silent-audio keep-alive patterns for an App Store product.',
+      url: 'https://github.com/phoenixstrategyresearch/pegasus'
     },
     {
       name: 'Localight',

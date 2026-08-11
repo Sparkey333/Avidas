@@ -170,7 +170,7 @@ function buddyMail(){
       </article>
       <article class="card buddy-mail-card">
         <div class="buddy-eyebrow">Today’s message</div>
-        <h3>August 5 continuity brief</h3>
+        <h3>August 11 continuity brief</h3>
         <p>An honest yesterday/today summary, three decisions, and the safe reply format.</p>
         <div class="buddy-mail-actions">
           <button class="btn primary" data-buddy-mail="daily">Open Gmail draft</button>
@@ -214,7 +214,7 @@ function buddyResearch(){
   return `
     <div class="buddy-discover-head">
       <div>
-        <div class="buddy-kicker">Research synthesis · August 5, 2026</div>
+        <div class="buddy-kicker">Research synthesis · August 11, 2026</div>
         <h2>Borrow the behavior, not the surveillance.</h2>
         <p>The best opening is a trustworthy daily ritual: selected context, memory with receipts, visible model availability, and helpful drafts that never take consequential action alone.</p>
       </div>
@@ -247,12 +247,12 @@ function buddyArchitecture(){
     <div class="grid cols-2 buddy-architecture-grid">
       <div class="card">
         <div class="buddy-eyebrow">MVP recommendation</div>
-        <h3>Build the iOS 26 path, enhance for iOS 27</h3>
+        <h3>Ship a stable iOS 26 path, enhance for iOS 27</h3>
         <ul class="buddy-checks">
           <li>Foundation Models on eligible Apple Intelligence devices</li>
-          <li>Small retrieved context instead of an endless transcript</li>
+          <li>Measured context and small retrieval instead of an endless transcript</li>
           <li>Local notifications for user-approved morning reminders</li>
-          <li>App Intents now; newer App Schemas when available</li>
+          <li>Visible provider modes; Dynamic Profiles only when available</li>
         </ul>
       </div>
       <div class="card">

@@ -35,13 +35,16 @@ test('sensitive modules are explicitly marked', () => {
 });
 
 test('research references use secure source URLs', () => {
-  assert.equal(data.generated, '2026-08-05');
-  assert.ok(data.research.length >= 13);
+  assert.equal(data.generated, '2026-08-11');
+  assert.ok(data.research.length >= 16);
   assert.ok(data.research.every(item=>item.url.startsWith('https://')));
   assert.ok(data.research.some(item=>item.name === 'Lumen'));
   assert.ok(data.research.some(item=>item.name === 'Localight'));
   assert.ok(data.research.some(item=>item.name === 'FoundationChat'));
   assert.ok(data.research.some(item=>item.name === 'Palvia'));
+  assert.ok(data.research.some(item=>item.name === 'LoopHarness'));
+  assert.ok(data.research.some(item=>item.name === 'Hal Universal'));
+  assert.ok(data.research.some(item=>item.name === 'Pegasus'));
 });
 
 test('email renderers include the complete bank and bounded daily brief', () => {
@@ -52,6 +55,8 @@ test('email renderers include the complete bank and bounded daily brief', () => 
   assert.equal((first.match(/^\d+\. ★ /gm) || []).length, 12);
   assert.match(daily, /Yesterday:/);
   assert.match(daily, /Today:/);
+  assert.match(data.mail.dailySubject, /August 11/);
+  assert.match(daily, /provider boundary on a physical iPhone/);
   assert.match(daily, /Do not reply with passwords/);
 });
 
