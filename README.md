@@ -53,6 +53,8 @@ The July 30 follow-up is at
 [`docs/briefings/2026-07-30-daily-briefing.md`](docs/briefings/2026-07-30-daily-briefing.md).
 The August 5 research and email-loop update is at
 [`docs/briefings/2026-08-05-daily-briefing.md`](docs/briefings/2026-08-05-daily-briefing.md).
+The August 11 provider-boundary and current landscape update is at
+[`docs/briefings/2026-08-11-daily-briefing.md`](docs/briefings/2026-08-11-daily-briefing.md).
 The supporting technical and product research is in
 [`docs/PERSONAL-AI-BUDDY-RESEARCH.md`](docs/PERSONAL-AI-BUDDY-RESEARCH.md).
 
