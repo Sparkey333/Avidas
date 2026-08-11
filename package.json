@@ -9,7 +9,8 @@
     "tauri": "tauri",
     "dev": "tauri dev",
     "build": "tauri build",
-    "icon": "tauri icon src/assets/icon-source.png"
+    "icon": "tauri icon src/assets/icon-source.png",
+    "test": "node --test"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2"

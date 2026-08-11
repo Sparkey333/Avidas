@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import vm from 'node:vm';
+
+const source = await readFile(new URL('../src/js/buddy-data.js', import.meta.url), 'utf8');
+const context = vm.createContext({});
+vm.runInContext(`${source}\nthis.__buddyData = BuddyData;`, context);
+const data = context.__buddyData;
+
+test('discovery bank contains ten complete modules', () => {
+  assert.equal(data.modules.length, 10);
+  assert.deepEqual(Array.from(data.modules, module=>module.questions.length), Array(10).fill(10));
+  assert.equal(data.questions.length, 100);
+});
+
+test('question identifiers are unique and sequential', () => {
+  const ids = Array.from(data.questions, question=>question.id);
+  assert.deepEqual(ids, Array.from({ length: 100 }, (_, index)=>index + 1));
+  assert.equal(new Set(ids).size, 100);
+});
+
+test('quick start is a valid twelve-question subset', () => {
+  assert.equal(data.quickStart.length, 12);
+  assert.equal(new Set(data.quickStart).size, 12);
+  assert.ok(data.quickStart.every(id=>data.questions.some(question=>question.id===id)));
+  assert.ok(data.quickStart.includes(91), 'quick start includes explicit memory consent');
+  assert.ok(data.quickStart.includes(99), 'quick start includes action confirmation');
+});
+
+test('sensitive modules are explicitly marked', () => {
+  const sensitive = data.modules.filter(module=>module.sensitive).map(module=>module.id);
+  assert.deepEqual(Array.from(sensitive), ['wellbeing', 'life-admin']);
+  assert.equal(data.questions.filter(question=>question.sensitive).length, 20);
+});
+
+test('research references use secure source URLs', () => {
+  assert.equal(data.generated, '2026-08-05');
+  assert.ok(data.research.length >= 13);
+  assert.ok(data.research.every(item=>item.url.startsWith('https://')));
+  assert.ok(data.research.some(item=>item.name === 'Lumen'));
+  assert.ok(data.research.some(item=>item.name === 'Localight'));
+  assert.ok(data.research.some(item=>item.name === 'FoundationChat'));
+  assert.ok(data.research.some(item=>item.name === 'Palvia'));
+});
+
+test('email renderers include the complete bank and bounded daily brief', () => {
+  const first = data.renderFirstEmail();
+  const daily = data.renderDailyEmail();
+  assert.match(first, /1\. ★ What is the main reason/);
+  assert.match(first, /100\. How should you review/);
+  assert.equal((first.match(/^\d+\. ★ /gm) || []).length, 12);
+  assert.match(daily, /Yesterday:/);
+  assert.match(daily, /Today:/);
+  assert.match(daily, /Do not reply with passwords/);
+});
+
+test('reply parser extracts explicit answers and ignores quoted content', () => {
+  const parsed = Array.from(data.parseReply([
+    '1: A calm plan for the day',
+    'with no noisy feed',
+    'Q4) Ship the first native proof',
+    '> 6. What must you never miss?',
+    'On Wed, Aug 5, 2026 at 8:00 AM Avidas wrote:',
+    '6: This quoted answer must not import'
+  ].join('\n')), item=>({ ...item }));
+  assert.deepEqual(parsed, [
+    { id: 1, answer: 'A calm plan for the day\nwith no noisy feed' },
+    { id: 4, answer: 'Ship the first native proof' }
+  ]);
+});
+
+test('reply parser rejects question text mistaken for an answer', () => {
+  assert.deepEqual(Array.from(data.parseReply('1. What is the main reason you want a daily briefing?')), []);
+});
+
+test('generated visuals are present in the frontend assets', async () => {
+  const [orb, rings] = await Promise.all([
+    readFile(new URL('../src/assets/buddy-orb.png', import.meta.url)),
+    readFile(new URL('../src/assets/buddy-memory-rings.png', import.meta.url))
+  ]);
+  assert.ok(orb.byteLength > 10_000);
+  assert.ok(rings.byteLength > 10_000);
+});
