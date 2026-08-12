@@ -35,8 +35,8 @@ test('sensitive modules are explicitly marked', () => {
 });
 
 test('research references use secure source URLs', () => {
-  assert.equal(data.generated, '2026-08-11');
-  assert.ok(data.research.length >= 16);
+  assert.equal(data.generated, '2026-08-12');
+  assert.ok(data.research.length >= 20);
   assert.ok(data.research.every(item=>item.url.startsWith('https://')));
   assert.ok(data.research.some(item=>item.name === 'Lumen'));
   assert.ok(data.research.some(item=>item.name === 'Localight'));
@@ -45,6 +45,10 @@ test('research references use secure source URLs', () => {
   assert.ok(data.research.some(item=>item.name === 'LoopHarness'));
   assert.ok(data.research.some(item=>item.name === 'Hal Universal'));
   assert.ok(data.research.some(item=>item.name === 'Pegasus'));
+  assert.ok(data.research.some(item=>item.name === 'SafeThink'));
+  assert.ok(data.research.some(item=>item.name === 'MLXChat'));
+  assert.ok(data.research.some(item=>item.name === 'VoiceGenius'));
+  assert.ok(data.research.some(item=>item.name === 'Axon'));
 });
 
 test('email renderers include the complete bank and bounded daily brief', () => {
@@ -55,8 +59,8 @@ test('email renderers include the complete bank and bounded daily brief', () => 
   assert.equal((first.match(/^\d+\. ★ /gm) || []).length, 12);
   assert.match(daily, /Yesterday:/);
   assert.match(daily, /Today:/);
-  assert.match(data.mail.dailySubject, /August 11/);
-  assert.match(daily, /provider boundary on a physical iPhone/);
+  assert.match(data.mail.dailySubject, /August 12/);
+  assert.match(daily, /Benchmark one system-model path and one custom-local path/);
   assert.match(daily, /Do not reply with passwords/);
 });
 
