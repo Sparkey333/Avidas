@@ -2,7 +2,7 @@
    Avidas Buddy — demo briefing and 100-question discovery bank
    ============================================================ */
 const BuddyData = {
-  generated: '2026-08-11',
+  generated: '2026-08-12',
   modules: [
     {
       id: 'outcomes',
@@ -180,12 +180,12 @@ const BuddyData = {
   quickStart: [1, 4, 6, 10, 17, 22, 23, 50, 81, 91, 93, 99],
   mail: {
     firstSubject: 'Avidas Morning Buddy · first briefing + 100 questions',
-    dailySubject: 'Avidas Morning Buddy · August 11 daily briefing',
+    dailySubject: 'Avidas Morning Buddy · August 12 daily briefing',
     privacyNote: 'Do not reply with passwords, API keys, account numbers, medical records, or another person’s private information.'
   },
   today: {
-    greeting: 'Good morning. Choose the memory contract before the model.',
-    date: 'Tuesday · August 11',
+    greeting: 'Good morning. Build the memory review before broadening the agent.',
+    date: 'Wednesday · August 12',
     runtime: 'Daily archive · answers stay in this browser',
     priorities: [
       {
@@ -197,28 +197,28 @@ const BuddyData = {
       },
       {
         icon: '02',
-        title: 'Prototype brief + capture + review, not general agency',
-        detail: 'Generate a typed three-item brief, capture one explicit note for tomorrow, and expose the source, scope, expiry, and correction path for every memory.',
-        source: 'Lumen · Hal Universal · LoopHarness',
-        action: 'Review inspiration'
+        title: 'Make memory review the second screen',
+        detail: 'After a typed three-item brief, capture one explicit note for tomorrow and immediately prove correct, expire, forget, and “why was this used?” controls.',
+        source: 'Hal Universal · SafeThink · Palvia',
+        action: 'Open architecture'
       },
       {
         icon: '03',
-        title: 'Prove the provider boundary on a physical iPhone',
-        detail: 'Start with the on-device system model and deterministic fallback. Treat Private Cloud Compute, MLX, and future Dynamic Profiles as visibly different modes.',
-        source: 'Apple Foundation Models · iOS 26.4 and iOS 27',
-        action: 'Open architecture'
+        title: 'Benchmark one system-model path and one custom-local path',
+        detail: 'Use Foundation Models where available, then compare a small MLX or llama.cpp model on the actual phone. Record storage, warm-up, memory pressure, latency, and battery—not just answer quality.',
+        source: 'Apple Foundation Models · MLXChat · SafeThink',
+        action: 'Review inspiration'
       }
     ],
     yesterday: [
-      'No Avidas briefing update was recorded on August 10; the previous archive is August 5.',
-      'That baseline added the complete Gmail compose/reply-review loop, the 12-question quick start, and two integrated 3D studies.',
-      'The open decision remains the shell, physical iPhone target, and first approved data source.'
+      'August 11 established the provider boundary: deterministic fallback, on-device system model, separately labeled private cloud, and future custom-local models.',
+      'The archive recommended a native SwiftUI brief + capture + review proof and rejected always-awake or silent-audio background claims.',
+      'Gmail remained a user-controlled compose-and-paste handoff because this automation has no mail or inbox authorization.'
     ],
     todaySummary: [
-      'Revalidated the 2026 native landscape with Lumen, LoopHarness, Hal Universal, Palvia, and Pegasus.',
-      'Sharpened the architecture around visible local/cloud modes, measured context, typed output, and reviewable memory.',
-      'Kept Gmail as a user-controlled draft handoff; automated sending and inbox ingestion remain intentionally unimplemented.'
+      'Added primary-source findings from SafeThink, MLXChat, Axon, and VoiceGenius: model downloads, memory pressure, cancellation, context budgets, network logs, and real-device tests are product requirements.',
+      'Updated the Limitless lesson after its Meta acquisition and Rewind sunset: exportability and a usable no-service fallback are continuity features, not settings-page extras.',
+      'Kept the build order narrow: answer the quick start, prove three-item briefing, prove reviewable memory, then evaluate one approved connector.'
     ]
   },
   research: [
@@ -245,6 +245,30 @@ const BuddyData = {
       pattern: 'SwiftUI companion combining Foundation Models and MLX with visible prompts, token budgets, retrieval, memory decay, and a privacy-lock indicator.',
       lesson: 'Make model routing, prompt composition, context compression, and why a memory was retrieved inspectable at the moment of use.',
       url: 'https://github.com/markfriedlander/Hal-Universal'
+    },
+    {
+      name: 'SafeThink',
+      pattern: 'iPhone-only SwiftUI assistant using a downloaded Qwen 3.5 4B GGUF through llama.cpp, local embeddings, GRDB/FTS5, biometric lock, bounded context, and a visible outbound-network log.',
+      lesson: 'Treat model size, RAM, disk, context budgeting, export, and every network request as first-class UX; verify its broad feature set independently on the target phone.',
+      url: 'https://github.com/mfaizanshaikh/SafeThink'
+    },
+    {
+      name: 'MLXChat',
+      pattern: 'Focused SwiftUI Qwen 3.5 runner with cancellable model downloads, text/image runtime separation, conservative app-driven tool prefetch, and a macOS prompt/tool harness.',
+      lesson: 'Keep ordinary turns tool-free, test prompts outside the phone UI, expose download and memory limits, and measure preprocessing separately from generation.',
+      url: 'https://github.com/Incept5/mlxchat'
+    },
+    {
+      name: 'VoiceGenius',
+      pattern: 'Small voice-to-voice SwiftUI demo with local MLX inference on device and a Python sidecar only for simulator iteration.',
+      lesson: 'Use explicit listening/thinking/speaking states and separate simulator convenience from physical-device proof; voice can follow the briefing loop instead of defining it.',
+      url: 'https://github.com/apptitude-io/voicegenius-ios'
+    },
+    {
+      name: 'Axon',
+      pattern: 'Broad Swift 6 local-first assistant with provider abstraction, MLX, encrypted local conversations, optional sync, memory silos, approval-gated jobs, and real-time voice.',
+      lesson: 'Borrow actor isolation, provider boundaries, memory scopes, and proposed-versus-approved job states; defer its orchestration, bridges, sync, and generative UI breadth.',
+      url: 'https://github.com/theMethodolojeeOrg/Axon'
     },
     {
       name: 'Pegasus',
@@ -296,8 +320,8 @@ const BuddyData = {
     },
     {
       name: 'Limitless / Rewind',
-      pattern: 'Searchable daily memory, summaries, and action extraction.',
-      lesson: 'Proven recall value, but passive capture creates bystander and product-continuity risk.',
+      pattern: 'Searchable daily memory, summaries, and action extraction; acquired by Meta in 2025, with Rewind capture sunset and existing Pendant support promised only through 2026.',
+      lesson: 'Recall has proven value, but passive capture creates bystander risk; durable export and a useful offline/no-service fallback protect users from product discontinuity.',
       url: 'https://www.limitless.ai/'
     },
     {
