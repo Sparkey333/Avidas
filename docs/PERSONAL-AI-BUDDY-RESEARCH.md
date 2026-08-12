@@ -1,6 +1,6 @@
 # Personal AI Buddy research
 
-Research snapshot: updated August 11, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
+Research snapshot: updated August 12, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
 
 ## Product thesis
 
@@ -37,6 +37,10 @@ The product should optimize for useful follow-through, corrected memories, and r
 | [LoopHarness](https://github.com/getathelas/LoopHarness) | Open Swift agent harness with a turn loop, Keychain-backed BYOK, Markdown memory, skills, voice, sub-agents, and share extensions | Its explicit runtime and skill boundaries are useful; autonomous sub-agents and broad scheduling are premature for the first morning loop |
 | [Hal Universal](https://github.com/markfriedlander/Hal-Universal) | Foundation Models plus downloadable MLX models, visible prompt composition, token budgets, semantic retrieval, memory decay, and a privacy-lock indicator | The most useful pattern is inspectability: show the active model, whether data can leave the device, why memory was retrieved, and when context was compressed |
 | [Pegasus](https://github.com/phoenixstrategyresearch/pegasus) | Sideloaded iOS agent with embedded Python, local llama.cpp inference, atomic JSON file IPC, broad tools, memory, and scheduled jobs | Its own README says its private APIs and silent-audio keep-alive will not pass App Review; treat it as a boundary study, not a production template |
+| [SafeThink](https://github.com/mfaizanshaikh/SafeThink) | iPhone-only SwiftUI app with a downloaded Qwen 3.5 4B GGUF, llama.cpp, local embeddings, GRDB/FTS5, bounded context, biometrics, export, and an outbound-network log | Its README estimates 6 GB RAM and roughly 3 GB storage. Treat hardware eligibility, download lifecycle, memory pressure, context limits, export, and network visibility as core UX, then verify the claims on the target phone |
+| [MLXChat](https://github.com/Incept5/mlxchat) | Focused SwiftUI runner for downloadable Qwen 3.5 MLX models, with cancellation, configurable limits, separate text/image paths, conservative app-driven tool prefetch, and a macOS test harness | Ordinary chat should not pay the token and latency cost of tool schemas. Measure pre-processing, tools, and generation separately; test cancellation and reasoning leakage on a physical device |
+| [VoiceGenius](https://github.com/apptitude-io/voicegenius-ios) | Small voice-to-voice app with explicit listening/thinking/speaking states, MLX on a physical iPhone, and a Python sidecar for simulator iteration | The simulator sidecar is a development aid, not proof of phone performance. Add voice only after the brief/capture/review loop, with an unmistakable capture state |
+| [Axon](https://github.com/theMethodolojeeOrg/Axon) | Broad Swift 6 assistant with provider abstraction, MLX, encrypted local conversations, optional sync, memory silos, approval-gated jobs, voice, bridges, and sub-agents | Borrow actor isolation, scoped memory, and proposed-versus-approved action states. Its orchestration, sync, bridge, and generative-UI breadth should not enter the first proof |
 
 ## July 30 platform update
 
@@ -97,6 +101,31 @@ custom-local   future MLX/Core AI provider; downloaded model and storage budget
 ```
 
 Every generated item should record `provider_mode`, source identifiers, prompt-policy version, and whether any context crossed a device boundary. Dynamic Profiles are an orchestration aid, not a substitute for this audit record.
+
+## August 12 implementation update
+
+Today’s primary-source review sharpened the difference between a model demo and a dependable personal product:
+
+- **Downloads are a product flow.** MLXChat exposes progress, cancellation, retry, disk limits, and GPU memory limits. Avidas should record model source, version, size, license, checksum, install status, last use, and deletion state.
+- **Hardware eligibility is not one Boolean.** SafeThink’s stated Qwen 3.5 4B path requires at least 6 GB RAM and roughly 3 GB of storage. Apple Foundation Models separately depends on Apple Intelligence support, settings, locale, assets, and runtime availability. The buddy needs per-provider diagnostics and an honest deterministic fallback.
+- **Context safety needs layered enforcement.** SafeThink builds within a budget, caps every injected source, and retains a hard final truncation. Apple now exposes context measurement. Avidas should reject oversized source packets before generation and preserve which records were omitted.
+- **Tools should be sparse and deterministic.** MLXChat prefetches obvious current-information and URL requests in app code and omits tool schemas from normal turns. For the first buddy, deterministic ranking and one user-approved capture tool are enough.
+- **Simulator success is not device proof.** VoiceGenius uses a Python sidecar for the simulator and MLX only on device. Avidas must profile warm-up, first token, total generation, peak memory, thermal behavior, battery, cancellation, and app-resume behavior on the user’s actual iPhone.
+- **Broad architecture can still teach narrow patterns.** Axon’s Swift 6 actor isolation, provider abstraction, memory silos, encrypted storage, and approval-gated job lifecycle are useful seams. Its sub-agents, bridges, sync, and generative UI are out of scope until the morning loop proves value.
+
+The continuity warning also became concrete. [Limitless was acquired by Meta](https://www.limitless.ai/), stopped new Pendant sales, sunset Rewind capture, and promises support for existing Pendant customers only through 2026. Personal memory products should therefore offer a complete structured export, documented local format, deletion controls, and a useful no-service mode from the beginning.
+
+This does not change the first slice:
+
+```text
+open notification
+  → deterministic or on-device three-item brief
+  → inspect source/provider badge
+  → capture one explicit note for tomorrow
+  → review/correct/expire/forget
+```
+
+Only after that loop passes device tests should Avidas evaluate one approved connector.
 
 ## iPhone inference choices
 
@@ -205,4 +234,4 @@ A future reply pipeline should:
 6. archive only approved structured records;
 7. provide undo, correct, forget, and “do not infer this” controls.
 
-Automated Gmail delivery and inbox ingestion are not implemented in this repository. The demo prepares Gmail compose drafts and previews pasted numbered reply answers before an explicit local import. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md), followed by [`briefings/2026-07-30-daily-briefing.md`](briefings/2026-07-30-daily-briefing.md), [`briefings/2026-08-05-daily-briefing.md`](briefings/2026-08-05-daily-briefing.md), and [`briefings/2026-08-11-daily-briefing.md`](briefings/2026-08-11-daily-briefing.md).
+Automated Gmail delivery and inbox ingestion are not implemented in this repository. The demo prepares Gmail compose drafts and previews pasted numbered reply answers before an explicit local import. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md), followed by [`briefings/2026-07-30-daily-briefing.md`](briefings/2026-07-30-daily-briefing.md), [`briefings/2026-08-05-daily-briefing.md`](briefings/2026-08-05-daily-briefing.md), [`briefings/2026-08-11-daily-briefing.md`](briefings/2026-08-11-daily-briefing.md), and [`briefings/2026-08-12-daily-briefing.md`](briefings/2026-08-12-daily-briefing.md).
