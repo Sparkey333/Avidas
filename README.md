@@ -18,6 +18,9 @@ Part of the **DarkHearts** fleet · `com.darkhearts.avidas` · **local & private
   and never committed** (`src/data/keys.local.json` is gitignored). Nothing works from a
   bundled key.
 - **Ship pipeline** — the build → Developer-ID sign → notarize → dmg lane, surfaced in-app.
+- **Morning Buddy demo** — an iPhone-first daily briefing concept, 100-question
+  discovery bank, Gmail compose/reply-review loop, comparable-product research, and
+  an honest local-first architecture. Answers stay in browser storage in this prototype.
 
 ## Stack
 
@@ -40,8 +43,26 @@ DESIGN-TOKENS.md   the token architecture
 ```bash
 npm install
 npm run dev     # live dev window (tauri dev)
+npm test        # validate the Buddy discovery bank and assets
 npm run build   # → src-tauri/target/release/bundle/dmg/
 ```
+
+The first email-ready briefing is archived at
+[`docs/briefings/2026-07-29-first-briefing.md`](docs/briefings/2026-07-29-first-briefing.md).
+The July 30 follow-up is at
+[`docs/briefings/2026-07-30-daily-briefing.md`](docs/briefings/2026-07-30-daily-briefing.md).
+The August 5 research and email-loop update is at
+[`docs/briefings/2026-08-05-daily-briefing.md`](docs/briefings/2026-08-05-daily-briefing.md).
+The August 11 provider-boundary and current landscape update is at
+[`docs/briefings/2026-08-11-daily-briefing.md`](docs/briefings/2026-08-11-daily-briefing.md).
+The August 12 model-runtime and continuity update is at
+[`docs/briefings/2026-08-12-daily-briefing.md`](docs/briefings/2026-08-12-daily-briefing.md).
+The supporting technical and product research is in
+[`docs/PERSONAL-AI-BUDDY-RESEARCH.md`](docs/PERSONAL-AI-BUDDY-RESEARCH.md).
+
+> The Morning Buddy is currently a UX prototype. It does not yet run an on-device
+> model, read Apple data, send email automatically, read Gmail replies, or provide
+> production-grade secret storage.
 
 For a sellable, notarized build, use the `ship-notarized` skill.
 
