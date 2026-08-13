@@ -2,7 +2,7 @@
    Avidas Buddy — demo briefing and 100-question discovery bank
    ============================================================ */
 const BuddyData = {
-  generated: '2026-08-12',
+  generated: '2026-08-13',
   modules: [
     {
       id: 'outcomes',
@@ -180,48 +180,78 @@ const BuddyData = {
   quickStart: [1, 4, 6, 10, 17, 22, 23, 50, 81, 91, 93, 99],
   mail: {
     firstSubject: 'Avidas Morning Buddy · first briefing + 100 questions',
-    dailySubject: 'Avidas Morning Buddy · August 12 daily briefing',
+    dailySubject: 'Avidas Morning Buddy · August 13 daily briefing',
     privacyNote: 'Do not reply with passwords, API keys, account numbers, medical records, or another person’s private information.'
   },
   today: {
-    greeting: 'Good morning. Build the memory review before broadening the agent.',
-    date: 'Wednesday · August 12',
+    greeting: 'Good morning. Turn your answers into tests before adding more AI.',
+    date: 'Thursday · August 13',
     runtime: 'Daily archive · answers stay in this browser',
     priorities: [
       {
         icon: '01',
-        title: 'Answer the 12 starred questions before adding a connector',
-        detail: 'The full 100-question bank remains the design map. The starred subset defines the first job, hard boundaries, delivery ritual, and confirmation rules.',
+        title: 'Turn the 12 starred answers into an acceptance sheet',
+        detail: 'For each answer, write one observable pass condition: what belongs in the brief, what stays out, when it appears, where it came from, and which actions still require confirmation.',
         source: 'Discovery bank · questions 1–100',
         action: 'Open email loop'
       },
       {
         icon: '02',
-        title: 'Make memory review the second screen',
-        detail: 'After a typed three-item brief, capture one explicit note for tomorrow and immediately prove correct, expire, forget, and “why was this used?” controls.',
-        source: 'Hal Universal · SafeThink · Palvia',
+        title: 'Build the deterministic briefing spine first',
+        detail: 'Rank a static fixture in Swift, format three typed items, and use it as both the no-model fallback and the oracle for tests. Let a model phrase verified facts, never invent schedule logic.',
+        source: 'DailyMind · Apple evaluation guidance',
         action: 'Open architecture'
       },
       {
         icon: '03',
-        title: 'Benchmark one system-model path and one custom-local path',
-        detail: 'Use Foundation Models where available, then compare a small MLX or llama.cpp model on the actual phone. Record storage, warm-up, memory pressure, latency, and battery—not just answer quality.',
-        source: 'Apple Foundation Models · MLXChat · SafeThink',
+        title: 'Make the actual iPhone the release gate',
+        detail: 'Run the same brief fixture against deterministic, Foundation Models, and later custom-local paths. Gate by OS version and record availability, prewarm, context use, latency, rate limits, memory, thermal state, battery, cancellation, and source fidelity.',
+        source: 'Apple ML & AI Group Lab · Chatz · MLXChat',
         action: 'Review inspiration'
       }
     ],
     yesterday: [
-      'August 11 established the provider boundary: deterministic fallback, on-device system model, separately labeled private cloud, and future custom-local models.',
-      'The archive recommended a native SwiftUI brief + capture + review proof and rejected always-awake or silent-audio background claims.',
+      'August 12 made model downloads, RAM and storage eligibility, cancellation, bounded context, network visibility, and physical-device profiling explicit product requirements.',
+      'The build order stayed narrow: three sourced brief items, one explicit capture, then correct, expire, forget, and “why was this used?” controls.',
       'Gmail remained a user-controlled compose-and-paste handoff because this automation has no mail or inbox authorization.'
     ],
     todaySummary: [
-      'Added primary-source findings from SafeThink, MLXChat, Axon, and VoiceGenius: model downloads, memory pressure, cancellation, context budgets, network logs, and real-device tests are product requirements.',
-      'Updated the Limitless lesson after its Meta acquisition and Rewind sunset: exportability and a usable no-service fallback are continuity features, not settings-page extras.',
-      'Kept the build order narrow: answer the quick start, prove three-item briefing, prove reviewable memory, then evaluate one approved connector.'
+      'Apple’s 2026 lab guidance sharpened the evaluation contract: the on-device model has a 4K context, PCC has 32K, OS releases can change behavior, background work is best effort, and availability plus prewarm need explicit handling.',
+      'DailyMind showed the strongest first-tool pattern: compute calendar truth deterministically and use a small local model only as a language layer. Chatz added protocol seams, accessible failure states, and streaming-race tests.',
+      'Wax makes portable, crash-resilient local retrieval plausible, while MLX Outil demonstrates the permission cost of broad tools. Start with typed lifecycle-aware memory and one read-only or approval-gated capability.'
     ]
   },
   research: [
+    {
+      name: 'Apple ML & AI Group Lab · WWDC26',
+      pattern: 'Primary-source guidance compares a 4K on-device context with 32K Private Cloud Compute, recommends OS-version evaluation gates, availability checks, prewarming, and best-effort background retries.',
+      lesson: 'Create a fixed briefing evaluation set before prompt work, keep provider modes visibly separate, and treat availability as a capability probe rather than a promise that generation will succeed.',
+      url: 'https://developer.apple.com/videos/play/wwdc2026/8016/'
+    },
+    {
+      name: 'DailyMind',
+      pattern: 'Small SwiftUI and MLX agenda assistant that computes EventKit facts with deterministic Swift logic, then uses a 1B local model as a natural-language layer.',
+      lesson: 'Make ranking, dates, and schedule truth deterministic. Independently benchmark its self-reported model size, memory, accuracy, and device recommendations before adopting them.',
+      url: 'https://github.com/egeoguzz/local-intelligence'
+    },
+    {
+      name: 'Chatz',
+      pattern: 'Focused Foundation Models app with protocol-based services, stubs, file persistence, accessibility states, typed errors, prewarming, and tests for streaming, retries, and race conditions.',
+      lesson: 'Design unavailable and provisioned-but-failing states separately, keep model code behind a test seam, and test clear/cancel/retry while a response is still streaming.',
+      url: 'https://github.com/OGSarah/Apple-Foundation-Models-Practice'
+    },
+    {
+      name: 'Wax',
+      pattern: 'Swift-native single-file local memory with text and vector retrieval, explicit effective-mode diagnostics, portable backup, and crash recovery.',
+      lesson: 'A portable local index is useful only behind Avidas lifecycle rules: explicit capture, provenance, scope, expiry, correction, and deletion. Never equate retrieval with permission to remember.',
+      url: 'https://github.com/christopherkarani/Wax'
+    },
+    {
+      name: 'MLX Outil',
+      pattern: 'Reusable Swift package demonstrating local Qwen tool calls across Calendar, Reminders, Contacts, Health, Location, Music, weather, and search.',
+      lesson: 'Use its manager boundaries as inspiration, but do not expose the whole tool list. Split read from mutation, request each entitlement just in time, and confirm every write.',
+      url: 'https://github.com/rudrankriyam/MLX-Outil'
+    },
     {
       name: 'Apple Foundation Models · 2026',
       pattern: 'On-device generation and tools today; token inspection, Dynamic Profiles, and broader model routing are evolving.',
