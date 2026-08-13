@@ -170,7 +170,7 @@ function buddyMail(){
       </article>
       <article class="card buddy-mail-card">
         <div class="buddy-eyebrow">Today’s message</div>
-        <h3>August 12 continuity brief</h3>
+        <h3>${esc(BuddyData.today.date)} continuity brief</h3>
         <p>An honest yesterday/today summary, three decisions, and the safe reply format.</p>
         <div class="buddy-mail-actions">
           <button class="btn primary" data-buddy-mail="daily">Open Gmail draft</button>
@@ -214,7 +214,7 @@ function buddyResearch(){
   return `
     <div class="buddy-discover-head">
       <div>
-        <div class="buddy-kicker">Research synthesis · August 12, 2026</div>
+        <div class="buddy-kicker">Research synthesis · ${esc(BuddyData.generated)}</div>
         <h2>Borrow the behavior, not the surveillance.</h2>
         <p>The best opening is a trustworthy daily ritual: selected context, memory with receipts, visible model availability, and helpful drafts that never take consequential action alone.</p>
       </div>

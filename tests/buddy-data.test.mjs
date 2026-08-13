@@ -35,9 +35,14 @@ test('sensitive modules are explicitly marked', () => {
 });
 
 test('research references use secure source URLs', () => {
-  assert.equal(data.generated, '2026-08-12');
-  assert.ok(data.research.length >= 20);
+  assert.equal(data.generated, '2026-08-13');
+  assert.ok(data.research.length >= 25);
   assert.ok(data.research.every(item=>item.url.startsWith('https://')));
+  assert.ok(data.research.some(item=>item.name === 'Apple ML & AI Group Lab · WWDC26'));
+  assert.ok(data.research.some(item=>item.name === 'DailyMind'));
+  assert.ok(data.research.some(item=>item.name === 'Chatz'));
+  assert.ok(data.research.some(item=>item.name === 'Wax'));
+  assert.ok(data.research.some(item=>item.name === 'MLX Outil'));
   assert.ok(data.research.some(item=>item.name === 'Lumen'));
   assert.ok(data.research.some(item=>item.name === 'Localight'));
   assert.ok(data.research.some(item=>item.name === 'FoundationChat'));
@@ -59,8 +64,8 @@ test('email renderers include the complete bank and bounded daily brief', () => 
   assert.equal((first.match(/^\d+\. ★ /gm) || []).length, 12);
   assert.match(daily, /Yesterday:/);
   assert.match(daily, /Today:/);
-  assert.match(data.mail.dailySubject, /August 12/);
-  assert.match(daily, /Benchmark one system-model path and one custom-local path/);
+  assert.match(data.mail.dailySubject, /August 13/);
+  assert.match(daily, /Make the actual iPhone the release gate/);
   assert.match(daily, /Do not reply with passwords/);
 });
 

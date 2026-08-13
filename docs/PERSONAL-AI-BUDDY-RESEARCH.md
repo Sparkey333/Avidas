@@ -1,6 +1,6 @@
 # Personal AI Buddy research
 
-Research snapshot: updated August 12, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
+Research snapshot: updated August 13, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
 
 ## Product thesis
 
@@ -41,6 +41,10 @@ The product should optimize for useful follow-through, corrected memories, and r
 | [MLXChat](https://github.com/Incept5/mlxchat) | Focused SwiftUI runner for downloadable Qwen 3.5 MLX models, with cancellation, configurable limits, separate text/image paths, conservative app-driven tool prefetch, and a macOS test harness | Ordinary chat should not pay the token and latency cost of tool schemas. Measure pre-processing, tools, and generation separately; test cancellation and reasoning leakage on a physical device |
 | [VoiceGenius](https://github.com/apptitude-io/voicegenius-ios) | Small voice-to-voice app with explicit listening/thinking/speaking states, MLX on a physical iPhone, and a Python sidecar for simulator iteration | The simulator sidecar is a development aid, not proof of phone performance. Add voice only after the brief/capture/review loop, with an unmistakable capture state |
 | [Axon](https://github.com/theMethodolojeeOrg/Axon) | Broad Swift 6 assistant with provider abstraction, MLX, encrypted local conversations, optional sync, memory silos, approval-gated jobs, voice, bridges, and sub-agents | Borrow actor isolation, scoped memory, and proposed-versus-approved action states. Its orchestration, sync, bridge, and generative-UI breadth should not enter the first proof |
+| [DailyMind](https://github.com/egeoguzz/local-intelligence) | Small SwiftUI agenda assistant that computes EventKit facts with deterministic Swift logic, then uses a 1B MLX model as a language layer | This is the best first-connector shape: deterministic dates, filters, and ranking; model phrasing only. Its performance and accuracy figures are self-reported and still need device verification |
+| [Chatz](https://github.com/OGSarah/Apple-Foundation-Models-Practice) | Focused Foundation Models chat with protocol seams, stubs, local file persistence, prewarming, accessible availability states, typed errors, and streaming-race tests | Availability may report ready while model provisioning still fails. Separate capability, readiness, execution, and retry states; test clear, cancel, and retry during streaming |
+| [Wax](https://github.com/christopherkarani/Wax) | Swift-native single-file memory with local text/vector retrieval, effective-mode diagnostics, portable backup, and crash recovery | Portability is valuable, but “never forgets” is not an acceptable personal-memory policy. Put provenance, scope, approval, expiry, correction, and deletion above any retrieval engine |
+| [MLX Outil](https://github.com/rudrankriyam/MLX-Outil) | Reusable Swift package demonstrating a local Qwen tool layer across Calendar, Reminders, Contacts, Health, Location, Music, weather, and search | Its breadth exposes the entitlement and consent cost of tools. Start with one capability, split reads from mutations, request access just in time, and confirm writes |
 
 ## July 30 platform update
 
@@ -126,6 +130,47 @@ open notification
 ```
 
 Only after that loop passes device tests should Avidas evaluate one approved connector.
+
+## August 13 evaluation update
+
+Today’s research changes the next engineering artifact from “another model demo” to a repeatable evaluation harness.
+
+Apple’s [WWDC26 Machine Learning & AI Group Lab](https://developer.apple.com/videos/play/wwdc2026/8016/) gives several concrete constraints:
+
+- the on-device system model has a 4K context, while Private Cloud Compute offers 32K and stronger reasoning;
+- model behavior should be gated and re-evaluated by OS version because the system model changes with OS updates;
+- availability checks and prewarming improve startup UX, but availability is not a guarantee that a request will succeed;
+- background inference can be rate-limited under system or thermal load and must be treated as best effort with retry;
+- the provider can sit behind the shared `LanguageModel` interface, but a common API does not erase different privacy boundaries.
+
+[Chatz](https://github.com/OGSarah/Apple-Foundation-Models-Practice) makes the readiness problem concrete: its README documents a provisioning failure even when framework availability reports `available`. Its most reusable pattern is therefore not chat UI; it is a protocol-isolated service with deterministic stubs and tests for partial streams, clear-mid-stream, retry, persistence recovery, and inaccessible-model states.
+
+[DailyMind](https://github.com/egeoguzz/local-intelligence) provides a stronger direction for the first personal tool. It computes temporal and EventKit facts in Swift and uses a small local model as a natural-language interface. Avidas should apply that split even when using Apple’s system model:
+
+```text
+approved typed inputs
+  → deterministic filter, date math, and ranking
+  → three factual BriefItem records
+  → optional model phrasing within a measured budget
+  → source/provider audit record
+```
+
+The model must not become the authority for dates, schedule conflicts, permissions, or whether an action ran.
+
+[Wax](https://github.com/christopherkarani/Wax) shows that local, portable, crash-resilient retrieval can fit a Swift app without a hosted vector database. Its single-file format and explicit effective retrieval diagnostics are useful inspiration. Avidas should not adopt its marketing premise that memory “never forgets”: user-controlled expiry and deletion are core requirements, and free-text retrieval does not replace typed memory records.
+
+[MLX Outil](https://github.com/rudrankriyam/MLX-Outil) demonstrates useful native manager boundaries for Calendar, Reminders, Contacts, Health, Location, Music, weather, and search. It also shows why adding all tools at once is the wrong first step: each entitlement, network fallback, read path, and mutation path needs separate consent, denial, error, and confirmation behavior.
+
+The next native proof should include:
+
+1. a versioned fixture of approved inputs and expected three-item output;
+2. a deterministic `BriefComposer` that is both fallback and test oracle;
+3. a provider adapter with availability, readiness, prewarm, cancellation, and rate-limit states;
+4. instrumentation for context size, first token, completion, memory pressure, thermal state, battery, and source fidelity;
+5. OS-version-keyed evaluations on the actual target iPhone;
+6. one explicit capture action before any Apple-data connector.
+
+The 12 starred discovery answers should become this fixture’s acceptance criteria. Without those answers, “amazing” is not measurable and adding connectors only increases the untested privacy surface.
 
 ## iPhone inference choices
 
@@ -234,4 +279,4 @@ A future reply pipeline should:
 6. archive only approved structured records;
 7. provide undo, correct, forget, and “do not infer this” controls.
 
-Automated Gmail delivery and inbox ingestion are not implemented in this repository. The demo prepares Gmail compose drafts and previews pasted numbered reply answers before an explicit local import. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md), followed by [`briefings/2026-07-30-daily-briefing.md`](briefings/2026-07-30-daily-briefing.md), [`briefings/2026-08-05-daily-briefing.md`](briefings/2026-08-05-daily-briefing.md), [`briefings/2026-08-11-daily-briefing.md`](briefings/2026-08-11-daily-briefing.md), and [`briefings/2026-08-12-daily-briefing.md`](briefings/2026-08-12-daily-briefing.md).
+Automated Gmail delivery and inbox ingestion are not implemented in this repository. The demo prepares Gmail compose drafts and previews pasted numbered reply answers before an explicit local import. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md), followed by [`briefings/2026-07-30-daily-briefing.md`](briefings/2026-07-30-daily-briefing.md), [`briefings/2026-08-05-daily-briefing.md`](briefings/2026-08-05-daily-briefing.md), [`briefings/2026-08-11-daily-briefing.md`](briefings/2026-08-11-daily-briefing.md), [`briefings/2026-08-12-daily-briefing.md`](briefings/2026-08-12-daily-briefing.md), and [`briefings/2026-08-13-daily-briefing.md`](briefings/2026-08-13-daily-briefing.md).
