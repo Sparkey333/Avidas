@@ -35,9 +35,11 @@ test('sensitive modules are explicitly marked', () => {
 });
 
 test('research references use secure source URLs', () => {
-  assert.equal(data.generated, '2026-08-13');
-  assert.ok(data.research.length >= 25);
+  assert.equal(data.generated, '2026-08-14');
+  assert.ok(data.research.length >= 27);
   assert.ok(data.research.every(item=>item.url.startsWith('https://')));
+  assert.ok(data.research.some(item=>item.name === 'Apple Evaluations framework · WWDC26'));
+  assert.ok(data.research.some(item=>item.name === 'Foundation Models Framework Lab'));
   assert.ok(data.research.some(item=>item.name === 'Apple ML & AI Group Lab · WWDC26'));
   assert.ok(data.research.some(item=>item.name === 'DailyMind'));
   assert.ok(data.research.some(item=>item.name === 'Chatz'));
@@ -64,8 +66,9 @@ test('email renderers include the complete bank and bounded daily brief', () => 
   assert.equal((first.match(/^\d+\. ★ /gm) || []).length, 12);
   assert.match(daily, /Yesterday:/);
   assert.match(daily, /Today:/);
-  assert.match(data.mail.dailySubject, /August 13/);
-  assert.match(daily, /Make the actual iPhone the release gate/);
+  assert.match(data.mail.dailySubject, /August 14/);
+  assert.match(daily, /Create two test lanes/);
+  assert.match(daily, /Apple’s new Evaluations framework/);
   assert.match(daily, /Do not reply with passwords/);
 });
 
@@ -89,10 +92,12 @@ test('reply parser rejects question text mistaken for an answer', () => {
 });
 
 test('generated visuals are present in the frontend assets', async () => {
-  const [orb, rings] = await Promise.all([
+  const [orb, rings, lattice] = await Promise.all([
     readFile(new URL('../src/assets/buddy-orb.png', import.meta.url)),
-    readFile(new URL('../src/assets/buddy-memory-rings.png', import.meta.url))
+    readFile(new URL('../src/assets/buddy-memory-rings.png', import.meta.url)),
+    readFile(new URL('../src/assets/buddy-evaluation-lattice.png', import.meta.url))
   ]);
   assert.ok(orb.byteLength > 10_000);
   assert.ok(rings.byteLength > 10_000);
+  assert.ok(lattice.byteLength > 10_000);
 });

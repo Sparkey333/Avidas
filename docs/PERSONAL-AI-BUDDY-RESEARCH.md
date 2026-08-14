@@ -1,6 +1,6 @@
 # Personal AI Buddy research
 
-Research snapshot: updated August 13, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
+Research snapshot: updated August 14, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
 
 ## Product thesis
 
@@ -45,6 +45,8 @@ The product should optimize for useful follow-through, corrected memories, and r
 | [Chatz](https://github.com/OGSarah/Apple-Foundation-Models-Practice) | Focused Foundation Models chat with protocol seams, stubs, local file persistence, prewarming, accessible availability states, typed errors, and streaming-race tests | Availability may report ready while model provisioning still fails. Separate capability, readiness, execution, and retry states; test clear, cancel, and retry during streaming |
 | [Wax](https://github.com/christopherkarani/Wax) | Swift-native single-file memory with local text/vector retrieval, effective-mode diagnostics, portable backup, and crash recovery | Portability is valuable, but “never forgets” is not an acceptable personal-memory policy. Put provenance, scope, approval, expiry, correction, and deletion above any retrieval engine |
 | [MLX Outil](https://github.com/rudrankriyam/MLX-Outil) | Reusable Swift package demonstrating a local Qwen tool layer across Calendar, Reminders, Contacts, Health, Location, Music, weather, and search | Its breadth exposes the entitlement and consent cost of tools. Start with one capability, split reads from mutations, request access just in time, and confirm writes |
+| [Apple Evaluations framework](https://developer.apple.com/videos/play/wwdc2026/298/) | Swift Testing integration for datasets, quantitative and model-judge evaluators, per-sample reports, comparisons, safety checks, and tool-trajectory expectations | Keep exact product rules in deterministic tests; use statistical evaluation for variable model behavior, version every dataset and rubric, and disclose any judge that runs beyond the device |
+| [Foundation Models Framework Lab](https://github.com/rudrankriyam/Foundation-Models-Framework-Lab) | Native workbench that persists prompts, configuration, transcript events, tool calls, timing, token use, saved experiments, and exports | Borrow the run-evidence shape, not its broad tool catalog. A buddy evaluation should preserve enough evidence to reproduce a result without retaining unrelated personal context |
 
 ## July 30 platform update
 
@@ -172,6 +174,41 @@ The next native proof should include:
 
 The 12 starred discovery answers should become this fixture’s acceptance criteria. Without those answers, “amazing” is not measurable and adding connectors only increases the untested privacy surface.
 
+## August 14 evaluation-contract update
+
+Apple’s new [Evaluations framework](https://developer.apple.com/videos/play/wwdc2026/298/) gives the native proof a concrete quality system, but it should not replace ordinary tests. The buddy needs two explicit lanes:
+
+```text
+deterministic contract
+  exact ranking, consent, expiry, source inclusion, fallback output, confirmation
+
+model evaluation
+  relevance, usefulness, safety, source fidelity, omission rate, tool trajectory
+```
+
+The first lane must pass without any model. It makes privacy and product invariants reproducible and keeps the app useful when Apple Intelligence is unavailable. The second lane accepts that generations vary and measures distributions across a versioned dataset rather than approving one attractive screenshot.
+
+Apple’s framework can run quantitative evaluators, custom evaluators, and model judges through Swift Testing, then report prompts, responses, measurements, and rationales per sample. For later tool use, trajectory expectations can verify which tools ran, with which arguments, and in which order. A plausible sentence is not enough if the model reached it through the wrong source or an unapproved capability.
+
+Model judges add a separate trust boundary. A Private Cloud Compute or other server judge may be more capable than the on-device model, but personal fixtures must not leave the phone by default. Begin with redacted synthetic or developer-authored fixtures, label the judge and provider mode, preserve the rubric version, and require an explicit decision before evaluating any user-derived sample remotely.
+
+[Foundation Models Framework Lab](https://github.com/rudrankriyam/Foundation-Models-Framework-Lab) demonstrates a useful evidence surface: persisted configuration, transcript events, tool calls, timings, token usage, experiment history, and export. The Avidas proof needs a much smaller ledger:
+
+```text
+fixture_version
+policy_version
+provider_mode
+device_model + os_version
+prompt_budget
+included_source_ids + omitted_source_ids
+tool_trajectory
+prewarm + first_token + completion
+cancellation + availability_outcome
+evaluator_versions + measurements
+```
+
+Today’s build target is therefore not Gmail OAuth or a wider agent. It is one versioned 12-answer fixture, an exact deterministic three-item brief, and an evaluation record that can compare that baseline with an on-device rephrasing on the actual iPhone.
+
 ## iPhone inference choices
 
 ### Recommended first provider: Apple Foundation Models
@@ -279,4 +316,4 @@ A future reply pipeline should:
 6. archive only approved structured records;
 7. provide undo, correct, forget, and “do not infer this” controls.
 
-Automated Gmail delivery and inbox ingestion are not implemented in this repository. The demo prepares Gmail compose drafts and previews pasted numbered reply answers before an explicit local import. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md), followed by [`briefings/2026-07-30-daily-briefing.md`](briefings/2026-07-30-daily-briefing.md), [`briefings/2026-08-05-daily-briefing.md`](briefings/2026-08-05-daily-briefing.md), [`briefings/2026-08-11-daily-briefing.md`](briefings/2026-08-11-daily-briefing.md), [`briefings/2026-08-12-daily-briefing.md`](briefings/2026-08-12-daily-briefing.md), and [`briefings/2026-08-13-daily-briefing.md`](briefings/2026-08-13-daily-briefing.md).
+Automated Gmail delivery and inbox ingestion are not implemented in this repository. The demo prepares Gmail compose drafts and previews pasted numbered reply answers before an explicit local import. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md), followed by [`briefings/2026-07-30-daily-briefing.md`](briefings/2026-07-30-daily-briefing.md), [`briefings/2026-08-05-daily-briefing.md`](briefings/2026-08-05-daily-briefing.md), [`briefings/2026-08-11-daily-briefing.md`](briefings/2026-08-11-daily-briefing.md), [`briefings/2026-08-12-daily-briefing.md`](briefings/2026-08-12-daily-briefing.md), [`briefings/2026-08-13-daily-briefing.md`](briefings/2026-08-13-daily-briefing.md), and [`briefings/2026-08-14-daily-briefing.md`](briefings/2026-08-14-daily-briefing.md).

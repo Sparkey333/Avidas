@@ -194,8 +194,8 @@ function buddyMail(){
         </div>
       </div>
       <figure class="buddy-art-study">
-        <img src="assets/buddy-memory-rings.png" alt="3D concept of a glass buddy orb surrounded by luminous consent, memory, and action rings" />
-        <figcaption><b>Memory rings · study 02</b><span>Consent · sourced memory · bounded action</span></figcaption>
+        <img src="assets/buddy-evaluation-lattice.png" alt="3D concept of a glass buddy orb surrounded by a twelve-node evaluation lattice" />
+        <figcaption><b>Evaluation lattice · study 03</b><span>12 answers · versioned fixtures · measurable direction</span></figcaption>
       </figure>
     </div>
     <div class="note buddy-mail-note">
@@ -288,8 +288,8 @@ Views.buddy = function(){
         </div>
       </div>
       <div class="buddy-visual" aria-hidden="true">
-        <img src="assets/buddy-memory-rings.png" alt="" />
-        <span class="buddy-visual-label">AVIDAS · MEMORY RINGS 02</span>
+        <img src="assets/buddy-evaluation-lattice.png" alt="" />
+        <span class="buddy-visual-label">AVIDAS · EVALUATION LATTICE 03</span>
       </div>
     </div>
     <nav class="buddy-tabs" aria-label="Morning Buddy sections">
