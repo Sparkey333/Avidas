@@ -59,6 +59,8 @@ The August 12 model-runtime and continuity update is at
 [`docs/briefings/2026-08-12-daily-briefing.md`](docs/briefings/2026-08-12-daily-briefing.md).
 The August 13 deterministic-spine and evaluation update is at
 [`docs/briefings/2026-08-13-daily-briefing.md`](docs/briefings/2026-08-13-daily-briefing.md).
+The August 14 evaluation-contract and run-evidence update is at
+[`docs/briefings/2026-08-14-daily-briefing.md`](docs/briefings/2026-08-14-daily-briefing.md).
 The supporting technical and product research is in
 [`docs/PERSONAL-AI-BUDDY-RESEARCH.md`](docs/PERSONAL-AI-BUDDY-RESEARCH.md).
 

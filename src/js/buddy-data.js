@@ -2,7 +2,7 @@
    Avidas Buddy — demo briefing and 100-question discovery bank
    ============================================================ */
 const BuddyData = {
-  generated: '2026-08-13',
+  generated: '2026-08-14',
   modules: [
     {
       id: 'outcomes',
@@ -180,48 +180,60 @@ const BuddyData = {
   quickStart: [1, 4, 6, 10, 17, 22, 23, 50, 81, 91, 93, 99],
   mail: {
     firstSubject: 'Avidas Morning Buddy · first briefing + 100 questions',
-    dailySubject: 'Avidas Morning Buddy · August 13 daily briefing',
+    dailySubject: 'Avidas Morning Buddy · August 14 daily briefing',
     privacyNote: 'Do not reply with passwords, API keys, account numbers, medical records, or another person’s private information.'
   },
   today: {
-    greeting: 'Good morning. Turn your answers into tests before adding more AI.',
-    date: 'Thursday · August 13',
-    runtime: 'Daily archive · answers stay in this browser',
+    greeting: 'Good morning. Make the briefing measurable before making it intelligent.',
+    date: 'Friday · August 14',
+    runtime: 'Evaluation brief · answers stay in this browser',
     priorities: [
       {
         icon: '01',
-        title: 'Turn the 12 starred answers into an acceptance sheet',
-        detail: 'For each answer, write one observable pass condition: what belongs in the brief, what stays out, when it appears, where it came from, and which actions still require confirmation.',
-        source: 'Discovery bank · questions 1–100',
+        title: 'Freeze a versioned fixture from the 12 starred answers',
+        detail: 'Convert each answer into approved input, expected inclusion or exclusion, source evidence, and an action-confirmation rule. Keep this small dataset stable so tomorrow’s build can be compared with today’s.',
+        source: 'Discovery bank · 12-question quick start',
         action: 'Open email loop'
       },
       {
         icon: '02',
-        title: 'Build the deterministic briefing spine first',
-        detail: 'Rank a static fixture in Swift, format three typed items, and use it as both the no-model fallback and the oracle for tests. Let a model phrase verified facts, never invent schedule logic.',
-        source: 'DailyMind · Apple evaluation guidance',
-        action: 'Open architecture'
+        title: 'Create two test lanes, not one blended score',
+        detail: 'Use ordinary Swift tests for ranking, expiry, consent, source fidelity, and the exact fallback. Use Apple Evaluations only for variable phrasing quality, safety, and later tool trajectories.',
+        source: 'Apple Evaluations framework · Swift Testing',
+        action: 'Review inspiration'
       },
       {
         icon: '03',
-        title: 'Make the actual iPhone the release gate',
-        detail: 'Run the same brief fixture against deterministic, Foundation Models, and later custom-local paths. Gate by OS version and record availability, prewarm, context use, latency, rate limits, memory, thermal state, battery, cancellation, and source fidelity.',
-        source: 'Apple ML & AI Group Lab · Chatz · MLXChat',
-        action: 'Review inspiration'
+        title: 'Preserve the run evidence on the actual iPhone',
+        detail: 'Record fixture and policy versions, provider mode, OS and device, prompt budget, included and omitted sources, tool trajectory, first token, completion, cancellation, thermal state, and every evaluator result.',
+        source: 'Foundation Models Framework Lab · Apple Group Lab',
+        action: 'Open architecture'
       }
     ],
     yesterday: [
-      'August 12 made model downloads, RAM and storage eligibility, cancellation, bounded context, network visibility, and physical-device profiling explicit product requirements.',
-      'The build order stayed narrow: three sourced brief items, one explicit capture, then correct, expire, forget, and “why was this used?” controls.',
+      'August 13 changed the next artifact from another chat demo into a deterministic BriefComposer, a fixed three-item fixture, and an OS-versioned physical-device evaluation gate.',
+      'DailyMind, Chatz, Wax, and MLX Outil reinforced deterministic date logic, protocol seams, lifecycle-aware memory, and one narrowly permissioned capability.',
       'Gmail remained a user-controlled compose-and-paste handoff because this automation has no mail or inbox authorization.'
     ],
     todaySummary: [
-      'Apple’s 2026 lab guidance sharpened the evaluation contract: the on-device model has a 4K context, PCC has 32K, OS releases can change behavior, background work is best effort, and availability plus prewarm need explicit handling.',
-      'DailyMind showed the strongest first-tool pattern: compute calendar truth deterministically and use a small local model only as a language layer. Chatz added protocol seams, accessible failure states, and streaming-race tests.',
-      'Wax makes portable, crash-resilient local retrieval plausible, while MLX Outil demonstrates the permission cost of broad tools. Start with typed lifecycle-aware memory and one read-only or approval-gated capability.'
+      'Apple’s new Evaluations framework separates statistical model-quality checks from deterministic unit tests and can inspect response metrics, safety, and later the exact trajectory of tool calls.',
+      'Foundation Models Framework Lab shows the right evidence surface: persist configuration, transcript events, tool calls, timings, token use, and exports instead of judging a polished response by sight.',
+      'A model judge can improve qualitative scoring but creates its own provider and privacy boundary. Keep the exact no-model brief as the local baseline, disclose every judge, and never send personal fixtures to a server by default.'
     ]
   },
   research: [
+    {
+      name: 'Apple Evaluations framework · WWDC26',
+      pattern: 'Swift Testing integration for datasets, quantitative and model-judge evaluators, per-sample reports, safety checks, comparisons, and tool-trajectory expectations.',
+      lesson: 'Keep deterministic product rules in ordinary tests. Use evaluations for non-deterministic phrasing and agent behavior, version the dataset, inspect failures per sample, and disclose when a judge uses Private Cloud Compute or another server model.',
+      url: 'https://developer.apple.com/videos/play/wwdc2026/298/'
+    },
+    {
+      name: 'Foundation Models Framework Lab',
+      pattern: 'Native iOS and macOS workbench that persists prompts, configuration, transcripts, tool calls, timing, token usage, experiments, and exported Swift across focused Foundation Models labs.',
+      lesson: 'Build a small run ledger into the buddy proof: fixture, policy, provider, device and OS, included sources, omissions, trajectory, latency, cancellation, and evaluator results.',
+      url: 'https://github.com/rudrankriyam/Foundation-Models-Framework-Lab'
+    },
     {
       name: 'Apple ML & AI Group Lab · WWDC26',
       pattern: 'Primary-source guidance compares a 4K on-device context with 32K Private Cloud Compute, recommends OS-version evaluation gates, availability checks, prewarming, and best-effort background retries.',
