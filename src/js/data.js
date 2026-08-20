@@ -23,6 +23,7 @@ const AvidasData = {
   ],
 
   actions: [
+    { id:'a_buddy',    title:'Shape your Morning Buddy',      desc:'Answer the 12 quick-start prompts, preview the daily ritual, and inspect the local-first architecture.', tags:['buddy','★ new'], view:'buddy' },
     { id:'a_research', title:'Run the deep-research engine', desc:'Scan for the newest, highest-rated Claude Code power-ups and creative tools to test.', tags:['research','★ start here'], view:'research' },
     { id:'a_gemini',   title:'Add your Gemini key',          desc:'Drop your Imagen 4 / Nano Banana key into the Vault so Studio can generate art & icons.', tags:['vault','setup'], view:'vault' },
     { id:'a_icon',     title:'Generate the Avidas app icon', desc:'Use Studio to mint a 1024×1024 icon, then wire it with `npm run icon`.', tags:['studio','design'], view:'studio' },
