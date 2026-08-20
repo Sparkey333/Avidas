@@ -2,7 +2,7 @@
    Avidas Buddy — demo briefing and 100-question discovery bank
    ============================================================ */
 const BuddyData = {
-  generated: '2026-08-14',
+  generated: '2026-08-20',
   modules: [
     {
       id: 'outcomes',
@@ -180,48 +180,66 @@ const BuddyData = {
   quickStart: [1, 4, 6, 10, 17, 22, 23, 50, 81, 91, 93, 99],
   mail: {
     firstSubject: 'Avidas Morning Buddy · first briefing + 100 questions',
-    dailySubject: 'Avidas Morning Buddy · August 14 daily briefing',
+    dailySubject: 'Avidas Morning Buddy · August 20 daily briefing',
     privacyNote: 'Do not reply with passwords, API keys, account numbers, medical records, or another person’s private information.'
   },
   today: {
-    greeting: 'Good morning. Make the briefing measurable before making it intelligent.',
-    date: 'Friday · August 14',
-    runtime: 'Evaluation brief · answers stay in this browser',
+    greeting: 'Good morning. Turn the questions into a proof you can inspect.',
+    date: 'Thursday · August 20',
+    runtime: 'Deterministic proof · answers stay in this browser',
     priorities: [
       {
         icon: '01',
-        title: 'Freeze a versioned fixture from the 12 starred answers',
-        detail: 'Convert each answer into approved input, expected inclusion or exclusion, source evidence, and an action-confirmation rule. Keep this small dataset stable so tomorrow’s build can be compared with today’s.',
-        source: 'Discovery bank · 12-question quick start',
-        action: 'Open email loop'
+        title: 'Run the exact three-item composer',
+        detail: 'The demo now turns questions 4, 6, and 22 into a stable outcome, protection, and delivery brief. Missing answers become visible setup prompts instead of invented personal facts.',
+        source: 'Brief policy v1 · no model',
+        action: 'Answer quick start'
       },
       {
         icon: '02',
-        title: 'Create two test lanes, not one blended score',
-        detail: 'Use ordinary Swift tests for ranking, expiry, consent, source fidelity, and the exact fallback. Use Apple Evaluations only for variable phrasing quality, safety, and later tool trajectories.',
-        source: 'Apple Evaluations framework · Swift Testing',
+        title: 'Keep the product narrower than the agent landscape',
+        detail: 'Aside, Lumen, Nexus, and Sovereign converge on native persistence, visible provider boundaries, and confirmation. Their broad chat, Gmail, MCP, and knowledge-graph surfaces are evidence to sequence features, not copy them all.',
+        source: 'August 20 comparable-build review',
         action: 'Review inspiration'
       },
       {
         icon: '03',
-        title: 'Preserve the run evidence on the actual iPhone',
-        detail: 'Record fixture and policy versions, provider mode, OS and device, prompt budget, included and omitted sources, tool trajectory, first token, completion, cancellation, thermal state, and every evaluator result.',
-        source: 'Foundation Models Framework Lab · Apple Group Lab',
+        title: 'Move the deterministic contract to native Swift',
+        detail: 'Rebuild this exact output as typed BriefItem records, persist the ledger locally, and test unavailable Apple Intelligence before allowing optional on-device rephrasing on a physical iPhone.',
+        source: 'Foundation Models · SwiftData · Swift Testing',
         action: 'Open architecture'
       }
     ],
     yesterday: [
-      'August 13 changed the next artifact from another chat demo into a deterministic BriefComposer, a fixed three-item fixture, and an OS-versioned physical-device evaluation gate.',
-      'DailyMind, Chatz, Wax, and MLX Outil reinforced deterministic date logic, protocol seams, lifecycle-aware memory, and one narrowly permissioned capability.',
-      'Gmail remained a user-controlled compose-and-paste handoff because this automation has no mail or inbox authorization.'
+      'No August 19 archive or user reply is present, so this brief resumes from the last verified archive on August 14 instead of inventing continuity.',
+      'The August 14 contract separated exact ranking, consent, expiry, sources, fallback, and confirmation from statistical evaluation of model phrasing.',
+      'Gmail remained a user-controlled compose-and-paste handoff because this automation still has no mail or inbox authorization.'
     ],
     todaySummary: [
-      'Apple’s new Evaluations framework separates statistical model-quality checks from deterministic unit tests and can inspect response metrics, safety, and later the exact trajectory of tool calls.',
-      'Foundation Models Framework Lab shows the right evidence surface: persist configuration, transcript events, tool calls, timings, token use, and exports instead of judging a polished response by sight.',
-      'A model judge can improve qualitative scoring but creates its own provider and privacy boundary. Keep the exact no-model brief as the local baseline, disclose every judge, and never send personal fixtures to a server by default.'
+      'A versioned, developer-authored 12-answer fixture and brief-policy v1 now produce an exact three-item baseline plus included and omitted source IDs.',
+      'Aside demonstrates one-feature-per-build discipline; Nexus demonstrates propose-confirm writes and a modular data graph; Sovereign demonstrates the value and added risk of local Gmail classification and encrypted export.',
+      'The strongest v1 remains a native three-item ritual with one explicit capture action. Chat, broad tools, Gmail OAuth, and cloud routing remain separate later decisions.'
     ]
   },
   research: [
+    {
+      name: 'Aside · 13-build on-device case study',
+      pattern: 'A small SwiftUI and Foundation Models chat app with SwiftData, Speech, Vision text extraction, Apple Intelligence surfaces, no chat-path network calls, and one focused feature per TestFlight build.',
+      lesson: 'Use its release discipline and small AI service boundary. Avidas should validate the three-item ritual before adding chat, and should not copy the paid closed-source implementation.',
+      url: 'https://tonysoftware.com/blog/building-aside-on-device-ai-chat'
+    },
+    {
+      name: 'Nexus · local-first Apple productivity graph',
+      pattern: 'Apache-2.0 modular Swift app spanning tasks, notes, meetings, calendar, people, CloudKit private sync, an experimental MLX assistant, daily briefs, and propose-confirm writes through a broad MCP surface.',
+      lesson: 'Typed linked records, Markdown export, protocol-isolated AI, and propose-confirm are strong patterns. Its 100-plus tools are a mature integration surface, not an appropriate first-buddy scope.',
+      url: 'https://github.com/kacperpietrzyk/Nexus'
+    },
+    {
+      name: 'Sovereign · on-device second brain',
+      pattern: 'App Store product claiming local Gemma inference across journal, tasks, OCR, knowledge graph, daily briefing, encrypted export and sync, plus on-device Gmail classification.',
+      lesson: 'Study daily-brief and export value, but treat model performance, encryption, Gmail OAuth, message storage, and developer privacy claims as separate items to verify on the target device.',
+      url: 'https://apps.apple.com/us/app/sovereign-app/id6762365626'
+    },
     {
       name: 'Apple Evaluations framework · WWDC26',
       pattern: 'Swift Testing integration for datasets, quantitative and model-judge evaluators, per-sample reports, safety checks, comparisons, and tool-trajectory expectations.',
@@ -396,6 +414,93 @@ BuddyData.questions = BuddyData.modules.flatMap((module, moduleIndex) =>
     prompt
   }))
 );
+
+BuddyData.demoFixture = {
+  version: 'buddy-fixture-2026-08-20-v1',
+  kind: 'developer-authored demonstration; contains no user data',
+  answers: {
+    1: 'Begin each day with a calm, bounded plan.',
+    4: 'Complete one meaningful task before opening an infinite feed.',
+    6: 'Never miss a fixed commitment or a promised follow-up.',
+    10: 'Ignore health, finances, and other people’s private information unless explicitly selected.',
+    17: 'Keep work and personal context in separate scopes.',
+    22: 'Show the brief at 7:30 AM after I open the app.',
+    23: 'Use a later, lighter weekend brief.',
+    50: 'Summarize approved work inputs for this brief, but do not retain their raw text.',
+    81: 'Three concise items that fit on one phone screen.',
+    91: 'Yes, but only explicit answers after review.',
+    93: 'Yes. Every inferred memory must be approved before use.',
+    99: 'Sending, purchasing, deleting, sharing, permission changes, and contacting anyone.'
+  }
+};
+
+BuddyData.briefPolicy = {
+  version: 'brief-policy-v1',
+  providerMode: 'fallback',
+  sourceIds: [4, 6, 22],
+  maximumItems: 3
+};
+
+BuddyData.composeBrief = function(rawAnswers){
+  const answers = Object.fromEntries(
+    Object.entries(rawAnswers || {})
+      .map(([id, value]) => [Number(id), String(value || '').trim()])
+      .filter(([id, value]) => BuddyData.quickStart.includes(id) && value)
+  );
+  const item = (id, title, missing) => ({
+    id: `brief-${id}`,
+    title,
+    detail: answers[id] || missing,
+    sourceId: answers[id] ? id : null,
+    source: answers[id] ? `Discovery answer ${id}` : `Question ${id} · answer needed`,
+    status: answers[id] ? 'approved-input' : 'setup-needed'
+  });
+  const items = [
+    item(4, 'Outcome', 'Define what success should look like after 30 days.'),
+    item(6, 'Protect', 'Define the commitment this buddy must never let you miss.'),
+    item(22, 'Deliver', 'Choose when the morning briefing should appear.')
+  ];
+  const answeredIds = Object.keys(answers).map(Number).sort((left, right) => left - right);
+  const includedSourceIds = BuddyData.briefPolicy.sourceIds.filter(id => Boolean(answers[id]));
+  const omittedSourceIds = answeredIds.filter(id => !includedSourceIds.includes(id));
+  const explicitStorageApproved = /^(yes|allow|approved|may)\b/i.test(answers[91] || '');
+
+  return {
+    fixtureVersion: BuddyData.demoFixture.version,
+    policyVersion: BuddyData.briefPolicy.version,
+    providerMode: BuddyData.briefPolicy.providerMode,
+    items,
+    ledger: {
+      includedSourceIds,
+      omittedSourceIds,
+      generatedItemCount: items.length,
+      maximumItemCount: BuddyData.briefPolicy.maximumItems,
+      exactFallbackUsed: true,
+      durableMemoryApproved: false,
+      explicitStorageAnswerPresent: Boolean(answers[91]),
+      explicitStorageApproved,
+      inferredMemoryRequiresReview: true,
+      externalActionsRequireConfirmation: true,
+      retentionBoundary: answers[50] || 'No durable retention until scope and expiry are explicitly defined.'
+    }
+  };
+};
+
+BuddyData.renderRunLedger = function(composed){
+  const ledger = composed.ledger;
+  return [
+    `fixture_version: ${composed.fixtureVersion}`,
+    `policy_version: ${composed.policyVersion}`,
+    `provider_mode: ${composed.providerMode}`,
+    `included_source_ids: ${ledger.includedSourceIds.join(', ') || 'none'}`,
+    `omitted_source_ids: ${ledger.omittedSourceIds.join(', ') || 'none'}`,
+    `generated_items: ${ledger.generatedItemCount}/${ledger.maximumItemCount}`,
+    `exact_fallback: ${ledger.exactFallbackUsed}`,
+    `durable_memory: ${ledger.durableMemoryApproved ? 'approved' : 'not approved'}`,
+    `inferred_memory_review: ${ledger.inferredMemoryRequiresReview ? 'required' : 'not required'}`,
+    `external_action_confirmation: ${ledger.externalActionsRequireConfirmation ? 'required' : 'not required'}`
+  ].join('\n');
+};
 
 BuddyData.renderFirstEmail = function(){
   const sections = BuddyData.modules.map(module => [

@@ -68,6 +68,9 @@ function buddyQuestionCard(question){
 }
 function buddyToday(){
   const brief = BuddyData.today;
+  const savedAnswers = buddyAnswers();
+  const usingDemoFixture = Object.values(savedAnswers).every(value=>!String(value || '').trim());
+  const composed = BuddyData.composeBrief(usingDemoFixture ? BuddyData.demoFixture.answers : savedAnswers);
   const priorities = brief.priorities.map((item, index)=>`
     <article class="buddy-priority">
       <span class="bp-index">${esc(item.icon)}</span>
@@ -78,6 +81,15 @@ function buddyToday(){
           <span>↳ ${esc(item.source)}</span>
           <button class="btn sm ghost" data-buddy-action="${index===0?'mail':index===1?'research':'architecture'}">${esc(item.action)} →</button>
         </div>
+      </div>
+    </article>`).join('');
+  const composedItems = composed.items.map((item, index)=>`
+    <article class="buddy-proof-item ${item.status}">
+      <span>${String(index + 1).padStart(2, '0')}</span>
+      <div>
+        <b>${esc(item.title)}</b>
+        <p>${esc(item.detail)}</p>
+        <small>↳ ${esc(item.source)}</small>
       </div>
     </article>`).join('');
   const summary = (title, items, tone)=>`
@@ -99,6 +111,15 @@ function buddyToday(){
     </section>
     <div class="buddy-section-title"><span>Top of mind</span><small>Three decisions, not an infinite feed</small></div>
     <div class="buddy-priority-list">${priorities}</div>
+    <div class="buddy-section-title"><span>Deterministic proof</span><small>${usingDemoFixture?'developer-authored fixture · no user data':'your explicit local answers'} · no model</small></div>
+    <div class="buddy-proof">
+      <div class="buddy-proof-list">${composedItems}</div>
+      <div class="buddy-ledger">
+        <div class="buddy-eyebrow">Inspectable run ledger</div>
+        <pre>${esc(BuddyData.renderRunLedger(composed))}</pre>
+        <button class="btn sm ghost" data-buddy-action="discover">${usingDemoFixture?'Replace fixture with my answers':'Review source answers'} →</button>
+      </div>
+    </div>
     <div class="buddy-section-title"><span>Continuity</span><small>Daily archive preview</small></div>
     <div class="grid cols-2 buddy-summary-grid">
       ${summary('Yesterday · baseline', brief.yesterday, 'quiet')}

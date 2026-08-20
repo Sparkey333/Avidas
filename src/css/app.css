@@ -263,6 +263,18 @@ a{color:var(--emerald);text-decoration:none}
 .bp-title{font-size:var(--text-md);font-weight:750}
 .bp-body>p{font-size:var(--text-sm);color:var(--ink-dim);line-height:1.55;margin-top:5px}
 .bp-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:9px;color:var(--ink-faint);font-size:var(--text-2xs)}
+.buddy-proof{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);border:1px solid var(--border-cool);border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,var(--tint-accent-weak),var(--panel))}
+.buddy-proof-list{display:flex;flex-direction:column}
+.buddy-proof-item{display:flex;gap:13px;padding:15px 17px;border-bottom:1px solid var(--line-soft)}
+.buddy-proof-item:last-child{border-bottom:0}
+.buddy-proof-item>span{font-family:var(--mono);font-size:9px;color:var(--emerald);padding-top:3px}
+.buddy-proof-item>div{display:flex;flex-direction:column;min-width:0}
+.buddy-proof-item b{font-size:var(--text-sm)}
+.buddy-proof-item p{font-size:var(--text-sm);color:var(--ink-dim);line-height:1.5;margin-top:3px}
+.buddy-proof-item small{font-size:var(--text-2xs);color:var(--ink-faint);margin-top:6px}
+.buddy-proof-item.setup-needed{border-left:2px solid var(--gold)}
+.buddy-ledger{display:flex;flex-direction:column;align-items:flex-start;padding:17px;border-left:1px solid var(--line-soft);background:var(--well)}
+.buddy-ledger pre{width:100%;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:9px;line-height:1.7;color:var(--ink-dim);margin:10px 0 12px;user-select:text}
 .buddy-summary-grid{align-items:stretch}
 .buddy-summary ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .buddy-summary li{font-size:var(--text-sm);color:var(--ink-dim);line-height:1.5;padding-left:16px;position:relative}
@@ -459,6 +471,8 @@ a{color:var(--emerald);text-decoration:none}
   .buddy-section-title{align-items:flex-start;gap:8px}
   .buddy-priority{padding:15px 13px;gap:8px}
   .bp-foot{align-items:flex-start;flex-direction:column}
+  .buddy-proof{grid-template-columns:1fr}
+  .buddy-ledger{border-left:0;border-top:1px solid var(--line-soft)}
   .buddy-trust-strip{align-items:flex-start;flex-wrap:wrap}
   .buddy-trust-strip .btn{margin-left:36px}
   .buddy-module-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}

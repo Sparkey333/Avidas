@@ -35,9 +35,12 @@ test('sensitive modules are explicitly marked', () => {
 });
 
 test('research references use secure source URLs', () => {
-  assert.equal(data.generated, '2026-08-14');
-  assert.ok(data.research.length >= 27);
+  assert.equal(data.generated, '2026-08-20');
+  assert.ok(data.research.length >= 30);
   assert.ok(data.research.every(item=>item.url.startsWith('https://')));
+  assert.ok(data.research.some(item=>item.name === 'Aside · 13-build on-device case study'));
+  assert.ok(data.research.some(item=>item.name === 'Nexus · local-first Apple productivity graph'));
+  assert.ok(data.research.some(item=>item.name === 'Sovereign · on-device second brain'));
   assert.ok(data.research.some(item=>item.name === 'Apple Evaluations framework · WWDC26'));
   assert.ok(data.research.some(item=>item.name === 'Foundation Models Framework Lab'));
   assert.ok(data.research.some(item=>item.name === 'Apple ML & AI Group Lab · WWDC26'));
@@ -66,10 +69,38 @@ test('email renderers include the complete bank and bounded daily brief', () => 
   assert.equal((first.match(/^\d+\. ★ /gm) || []).length, 12);
   assert.match(daily, /Yesterday:/);
   assert.match(daily, /Today:/);
-  assert.match(data.mail.dailySubject, /August 14/);
-  assert.match(daily, /Create two test lanes/);
-  assert.match(daily, /Apple’s new Evaluations framework/);
+  assert.match(data.mail.dailySubject, /August 20/);
+  assert.match(daily, /Run the exact three-item composer/);
+  assert.match(daily, /versioned, developer-authored 12-answer fixture/);
   assert.match(daily, /Do not reply with passwords/);
+});
+
+test('deterministic fixture produces an exact three-item sourced brief', () => {
+  const composed = data.composeBrief(data.demoFixture.answers);
+  assert.equal(composed.fixtureVersion, 'buddy-fixture-2026-08-20-v1');
+  assert.equal(composed.policyVersion, 'brief-policy-v1');
+  assert.equal(composed.providerMode, 'fallback');
+  assert.deepEqual(Array.from(composed.items, item=>item.title), ['Outcome', 'Protect', 'Deliver']);
+  assert.deepEqual(Array.from(composed.ledger.includedSourceIds), [4, 6, 22]);
+  assert.equal(composed.ledger.generatedItemCount, 3);
+  assert.equal(composed.ledger.maximumItemCount, 3);
+  assert.equal(composed.ledger.exactFallbackUsed, true);
+  assert.equal(composed.ledger.durableMemoryApproved, false, 'expiry is not defined, so no durable memory is approved');
+  assert.equal(composed.ledger.externalActionsRequireConfirmation, true);
+});
+
+test('composer ignores non-quick-start input and exposes missing sources', () => {
+  const composed = data.composeBrief({
+    4: 'Ship one tested vertical slice.',
+    5: 'This non-quick-start answer must not enter the proof.',
+    91: 'No durable memory.'
+  });
+  assert.deepEqual(Array.from(composed.ledger.includedSourceIds), [4]);
+  assert.deepEqual(Array.from(composed.ledger.omittedSourceIds), [91]);
+  assert.equal(composed.items[0].detail, 'Ship one tested vertical slice.');
+  assert.equal(composed.items[1].status, 'setup-needed');
+  assert.equal(composed.items[2].status, 'setup-needed');
+  assert.doesNotMatch(data.renderRunLedger(composed), /\b5\b/);
 });
 
 test('reply parser extracts explicit answers and ignores quoted content', () => {

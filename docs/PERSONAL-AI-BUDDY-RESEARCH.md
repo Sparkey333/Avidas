@@ -1,6 +1,6 @@
 # Personal AI Buddy research
 
-Research snapshot: updated August 14, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
+Research snapshot: updated August 20, 2026. This note separates a buildable iPhone MVP from ideas that iOS or current on-device models cannot honestly support.
 
 ## Product thesis
 
@@ -47,6 +47,9 @@ The product should optimize for useful follow-through, corrected memories, and r
 | [MLX Outil](https://github.com/rudrankriyam/MLX-Outil) | Reusable Swift package demonstrating a local Qwen tool layer across Calendar, Reminders, Contacts, Health, Location, Music, weather, and search | Its breadth exposes the entitlement and consent cost of tools. Start with one capability, split reads from mutations, request access just in time, and confirm writes |
 | [Apple Evaluations framework](https://developer.apple.com/videos/play/wwdc2026/298/) | Swift Testing integration for datasets, quantitative and model-judge evaluators, per-sample reports, comparisons, safety checks, and tool-trajectory expectations | Keep exact product rules in deterministic tests; use statistical evaluation for variable model behavior, version every dataset and rubric, and disclose any judge that runs beyond the device |
 | [Foundation Models Framework Lab](https://github.com/rudrankriyam/Foundation-Models-Framework-Lab) | Native workbench that persists prompts, configuration, transcript events, tool calls, timing, token use, saved experiments, and exports | Borrow the run-evidence shape, not its broad tool catalog. A buddy evaluation should preserve enough evidence to reproduce a result without retaining unrelated personal context |
+| [Aside](https://tonysoftware.com/blog/building-aside-on-device-ai-chat) | Small SwiftUI Foundation Models chat with SwiftData, Speech, Vision-based text extraction, Apple Intelligence surfaces, no chat-path network calls, and one focused feature per TestFlight build | Reuse the release discipline and narrow AI-service boundary, not the paid closed-source implementation. Avidas should prove a morning ritual before adding general chat |
+| [Nexus](https://github.com/kacperpietrzyk/Nexus) | Apache-2.0 modular Swift productivity graph with private CloudKit sync, Markdown export, experimental MLX, daily briefs, propose-confirm writes, and a 100-plus-tool MCP surface | Typed linked records, protocols, export, and confirmation are strong mature patterns; the tool breadth is far beyond the first buddy proof |
+| [Sovereign](https://apps.apple.com/us/app/sovereign-app/id6762365626) | App Store product claiming local Gemma inference for notes, journal, tasks, knowledge graph, briefing, encrypted export/sync, and on-device Gmail classification | Validate model performance, encryption, OAuth, message storage, and privacy claims independently. Local classification does not make Gmail access or sync risk-free |
 
 ## July 30 platform update
 
@@ -209,6 +212,36 @@ evaluator_versions + measurements
 
 Today’s build target is therefore not Gmail OAuth or a wider agent. It is one versioned 12-answer fixture, an exact deterministic three-item brief, and an evaluation record that can compare that baseline with an on-device rephrasing on the actual iPhone.
 
+## August 20 deterministic-proof update
+
+The requested morning continuity has a missing-data constraint: there is no August 19 archive or user reply. The correct product behavior is to say that directly and resume from the last verified August 14 state. A personal companion should never fill a gap with plausible-sounding activity.
+
+The web prototype now contains a developer-authored fixture and executable policy:
+
+```text
+buddy-fixture-2026-08-20-v1
+  12 synthetic quick-start answers; explicitly not user data
+
+brief-policy-v1
+  include Q4 + Q6 + Q22
+  emit Outcome + Protect + Deliver
+  cap at three items
+  expose missing sources
+  omit all other answers from generation
+  disable durable memory until scope + expiry are defined
+  require confirmation for every external action
+```
+
+This fixture turns the evaluation contract into an exact test oracle while replies are still absent. The in-app composer accepts only quick-start IDs, records included and omitted source IDs, and uses setup prompts for missing values. It does not call a model or persist a composed result.
+
+The newest comparable-build review adds three complementary lessons:
+
+1. **Aside:** one user-visible feature per build, a small model wrapper, and git-tracked release artifacts are stronger iteration mechanics than a large first feature set.
+2. **Nexus:** a typed modular monolith, Markdown export, protocol-isolated AI, and propose-confirm writes are strong long-term architecture. A 100-plus-tool MCP surface belongs after the data model and consent system mature.
+3. **Sovereign:** daily briefs, encrypted export, and local Gmail classification show user demand, but each security and privacy claim needs independent technical and physical-device verification.
+
+Together with Lumen, these products converge on a native Swift path: the phone is the system of record, provider state is visible, writes are proposed before execution, and export is available. They do not justify adding generalized chat, Gmail OAuth, broad tools, or cloud routing to the first Avidas slice.
+
 ## iPhone inference choices
 
 ### Recommended first provider: Apple Foundation Models
@@ -316,4 +349,4 @@ A future reply pipeline should:
 6. archive only approved structured records;
 7. provide undo, correct, forget, and “do not infer this” controls.
 
-Automated Gmail delivery and inbox ingestion are not implemented in this repository. The demo prepares Gmail compose drafts and previews pasted numbered reply answers before an explicit local import. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md), followed by [`briefings/2026-07-30-daily-briefing.md`](briefings/2026-07-30-daily-briefing.md), [`briefings/2026-08-05-daily-briefing.md`](briefings/2026-08-05-daily-briefing.md), [`briefings/2026-08-11-daily-briefing.md`](briefings/2026-08-11-daily-briefing.md), [`briefings/2026-08-12-daily-briefing.md`](briefings/2026-08-12-daily-briefing.md), [`briefings/2026-08-13-daily-briefing.md`](briefings/2026-08-13-daily-briefing.md), and [`briefings/2026-08-14-daily-briefing.md`](briefings/2026-08-14-daily-briefing.md).
+Automated Gmail delivery and inbox ingestion are not implemented in this repository. The demo prepares Gmail compose drafts and previews pasted numbered reply answers before an explicit local import. The first briefing is archived at [`briefings/2026-07-29-first-briefing.md`](briefings/2026-07-29-first-briefing.md), followed by [`briefings/2026-07-30-daily-briefing.md`](briefings/2026-07-30-daily-briefing.md), [`briefings/2026-08-05-daily-briefing.md`](briefings/2026-08-05-daily-briefing.md), [`briefings/2026-08-11-daily-briefing.md`](briefings/2026-08-11-daily-briefing.md), [`briefings/2026-08-12-daily-briefing.md`](briefings/2026-08-12-daily-briefing.md), [`briefings/2026-08-13-daily-briefing.md`](briefings/2026-08-13-daily-briefing.md), [`briefings/2026-08-14-daily-briefing.md`](briefings/2026-08-14-daily-briefing.md), and [`briefings/2026-08-20-daily-briefing.md`](briefings/2026-08-20-daily-briefing.md).
